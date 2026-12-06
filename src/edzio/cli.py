@@ -149,7 +149,10 @@ def cmd_export_public(args):
     pdf = args.pdf or (allow and allow["publication"]["pdf"])
     if not pdf:
         sys.exit(f"export-public: no public edition named; pass --pdf <file in {folder / 'documents' / 'public'}>")
-    text = public.pdf_text(folder / "documents" / "public" / pdf)
+    try:
+        text = public.pdf_text(public.edition(folder, pdf))
+    except ValueError as e:
+        sys.exit(f"export-public: {e}")
     if args.propose:
         cands = public.propose(claims, text)
         draft = {"study": args.study, "publication": {"url": args.url or (allow and allow["publication"]["url"]) or "https://",

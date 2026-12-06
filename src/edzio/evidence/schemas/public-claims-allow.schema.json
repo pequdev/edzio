@@ -85,7 +85,8 @@
         },
         "pdf": {
           "type": "string",
-          "description": "the public edition, relative to the study's documents/public/"
+          "description": "the public edition's file name, inside the study's documents/public/ (no path)",
+          "pattern": "^[^/\\\\]+\\.pdf$"
         }
       }
     }

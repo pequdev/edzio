@@ -13,7 +13,7 @@ import unicodedata
 from pathlib import Path
 
 from edzio.evidence.envelope import now
-from edzio.report.guard import forms, numbers
+from edzio.report.guard import CITATION, NUMBER, forms
 
 VERDICT = {"support_for": "PASS", "support_against": "FAIL", "conflicting": "FAIL", "neither": "UNKNOWN"}
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9„\"(])")
@@ -53,8 +53,37 @@ def sentences(text: str) -> list[str]:
     return [s.strip() for s in SENTENCE.split(text) if s.strip()]
 
 
+def edition(folder: Path, pdf: str) -> Path:
+    """The public edition's file: a PDF directly inside the study's documents/public/. A name that resolves anywhere
+    else (an absolute path, `..`, a link out) is refused, so private text can never stand in as public evidence."""
+    base = (folder / "documents" / "public").resolve()
+    path = (base / pdf).resolve()
+    if path.parent != base or path.suffix.lower() != ".pdf":
+        raise ValueError(f"the public edition must be a PDF in {base}: {pdf!r}")
+    return path
+
+
+def signed_numbers(text: str) -> list[str]:
+    """Numeric tokens with their sign: '-6.5' and '−6.5' stay negative, so a claim of 5 doesn't match a printed -5 and
+    a claim of -5 does. A hyphen after a letter or digit (a range, a date, a word) is not a sign."""
+    text = CITATION.sub(" ", text).replace("\u2212", "-")
+    out = []
+    for m in NUMBER.finditer(text):
+        i = m.start()
+        signed = i > 0 and text[i - 1] == "-" and (i < 2 or not (text[i - 2].isalnum() or text[i - 2] in "._"))
+        out.append(("-" if signed else "") + m.group(1))
+    return out
+
+
+def _forms(value) -> set[str]:
+    """The guard's spellings of a value, with numbers inside text values read with their sign as well."""
+    if isinstance(value, list):
+        return set().union(*(_forms(v) for v in value)) if value else set()
+    return set(signed_numbers(value)) if isinstance(value, str) else forms(value)
+
+
 def _hits(value, sentence: str) -> set[str]:
-    return forms(value) & set(numbers(sentence))
+    return _forms(value) & set(signed_numbers(sentence))
 
 
 def prose(sentence: str) -> bool:

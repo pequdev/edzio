@@ -57,3 +57,27 @@ def test_export_keeps_reviewed_claims_with_their_verdicts():
 def test_export_refuses_what_the_edition_does_not_say(item, why):
     with pytest.raises(ValueError, match=why):
         public.export("demo", [claim("days", 286)], {**ALLOW, "items": [item]}, TEXT)
+
+
+def test_signs_are_kept_both_ways():
+    text = public.normalise("The swap is -6.5 per lot. Spreads run 12.5-22 days, read on 2021-10-19. There are 5 apps.")
+    out = {c["id"]: c for c in public.propose([claim("neg", -6.5), claim("negtext", "-6.5 (no unit)"),
+                                                claim("pos", 6.5), claim("range", 22)], text)}
+    assert out["neg"]["quote"] == "The swap is -6.5 per lot." and out["negtext"]["matched"] == ["-6.5"]
+    assert "pos" not in out                      # a printed -6.5 is not a claim of 6.5
+    assert out["range"]["matched"] == ["22"]     # a hyphen after a digit is a range, not a sign
+    allow = {**ALLOW, "items": [{"id": "neg", "quote": "The swap is -6.5 per lot."}]}
+    assert public.export("demo", [claim("neg", -6.5)], allow, text)["items"][0]["value"] == -6.5
+
+
+@pytest.mark.parametrize("name", ["../private/report.pdf", "/etc/report.pdf", "sub/report.pdf", "report.txt"])
+def test_the_edition_must_be_a_pdf_inside_documents_public(tmp_path, name):
+    (tmp_path / "documents" / "public").mkdir(parents=True)
+    with pytest.raises(ValueError, match="must be a PDF in"):
+        public.edition(tmp_path, name)
+    assert public.edition(tmp_path, "report.pdf") == (tmp_path / "documents" / "public" / "report.pdf").resolve()
+
+
+def test_the_allow_list_names_a_file_not_a_path():
+    bad = {**ALLOW, "publication": {"url": "https://example.com/p/", "pdf": "../private/report.pdf"}}
+    assert validate_doc(bad, schema_for("public-claims-allow.json"))
