@@ -1,5 +1,5 @@
 # src/edzio/cli.py: the research toolkit command line (BRO-200), installed as the `research` script. From the repo root:
-# uv run edzio test|validate|run|smoke|crawl|brief|bridge|sample-pdf [args]
+# uv run edzio test|validate|run|smoke|crawl|brief|bridge|export-public|sample-pdf [args]
 from __future__ import annotations
 
 import argparse
@@ -134,6 +134,52 @@ def cmd_bridge(args):
     serve(args.port, args.study)
 
 
+def cmd_export_public(args):
+    """The public claim set of a study (pequdev/edzio#1). --propose prints the candidates from the public edition and
+    writes a draft allow-list to the output folder for review; without it, the reviewed allow-list in the study's data
+    is exported to --out (default: the output folder)."""
+    from edzio.evidence import public
+    from edzio.paths import DATA
+    from edzio.evidence.validate import schema_for, validate_doc
+
+    folder = DATA / args.study
+    claims = json.loads((folder / "report-claims.json").read_text())["items"]
+    allow_path = folder / "public-claims-allow.json"
+    allow = json.loads(allow_path.read_text()) if allow_path.exists() else None
+    pdf = args.pdf or (allow and allow["publication"]["pdf"])
+    if not pdf:
+        sys.exit(f"export-public: no public edition named; pass --pdf <file in {folder / 'documents' / 'public'}>")
+    text = public.pdf_text(folder / "documents" / "public" / pdf)
+    if args.propose:
+        cands = public.propose(claims, text)
+        draft = {"study": args.study, "publication": {"url": args.url or (allow and allow["publication"]["url"]) or "https://",
+                                                      "pdf": pdf},
+                 "reviewed": {"by": "draft", "at": "0000-00-00"},
+                 "items": [{"id": c["id"], "quote": c["quote"]} for c in cands]}
+        out = study_out(args.study) / "public-claims-allow.draft.json"
+        out.write_text(json.dumps(draft, indent=1, ensure_ascii=False) + "\n")
+        listed = {a["id"] for a in allow["items"]} if allow else set()
+        for c in cands:
+            flag = "?" if c["ambiguous"] else "~" if not c["prose"] else " "
+            mark = "listed" if c["id"] in listed else "new"
+            print(f"{flag} {c['id']:<28} {str(c['value'])[:16]:<16} {c['verdict']:<7} {mark:<6} {c['quote'][:90]}")
+        left = [c["id"] for c in claims if c["id"] not in {x["id"] for x in cands}]
+        print(f"{len(cands)} of {len(claims)} claims stated in {pdf}; {sum(c['ambiguous'] for c in cands)} on single "
+              f"digits (?), {sum(not c['prose'] and not c['ambiguous'] for c in cands)} only in a table or heading (~); not stated: {', '.join(left) or 'none'}")
+        print(f"draft → {out}")
+        return
+    if allow is None:
+        sys.exit(f"export-public: {allow_path} missing; run with --propose and review the draft first")
+    doc = public.export(args.study, claims, allow, text)
+    errors = validate_doc(doc, schema_for("public-claims.json"))
+    if errors:
+        sys.exit("export-public: " + "; ".join(errors[:10]))
+    out = Path(args.out) if args.out else study_out(args.study) / "public-claims.json"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(doc, indent=1, ensure_ascii=False) + "\n")
+    print(f"export-public: {len(doc['items'])} claims → {out}")
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="edzio")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -166,6 +212,13 @@ def main(argv=None):
     r.add_argument("study")
     r.add_argument("steps", nargs="*")
     r.set_defaults(fn=cmd_run)
+    e = sub.add_parser("export-public")
+    e.add_argument("study")
+    e.add_argument("--propose", action="store_true")
+    e.add_argument("--pdf")
+    e.add_argument("--url")
+    e.add_argument("--out")
+    e.set_defaults(fn=cmd_export_public)
     p = sub.add_parser("sample-pdf")
     p.add_argument("study", nargs="?", default="euro")
     p.set_defaults(fn=cmd_sample_pdf)
