@@ -6,16 +6,24 @@
 #   listed quote is still found verbatim in the public edition and still holds the claim's value.
 # Verdicts come from the ledger's support states: a claim is PASS only when its source supports it (UNKNOWN is
 # never PASS).
+# Evidence: each exported claim names the study records that support it (file, path, the file's sha256 at export),
+# with the value found there when it is a number, a flag or the claim's own value (never a note it was read from), a count when it is a list or object, and the nearest source
+# address and capture time the study recorded. The records themselves stay private; the sha256 commits to them.
 from __future__ import annotations
 
+import hashlib
+import json
 import re
 import unicodedata
 from pathlib import Path
 
 from edzio.evidence.envelope import now
-from edzio.report.guard import CITATION, NUMBER, forms
+from edzio.report.guard import CITATION, NUMBER, STEP, forms
 
 VERDICT = {"support_for": "PASS", "support_against": "FAIL", "conflicting": "FAIL", "neither": "UNKNOWN"}
+# Study records that may back a public claim but never be named in one: people's words and their consent.
+PRIVATE = re.compile(r"(^|/)(interview|consent)(/|\.json$|-)", re.I)
+SUPPORT = re.compile(r"^data/research/([^:]+):(.+)$")
 SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9„\"(])")
 
 
@@ -114,7 +122,98 @@ def propose(claims: list[dict], text: str) -> list[dict]:
     return out
 
 
-def export(study: str, claims: list[dict], allow: dict, text: str) -> dict:
+def _select(items, sel: str):
+    """One list item by `key=value`, a composite `k1:k2=v1:v2` (the values joined by `:`), or an index."""
+    if "=" not in sel:
+        return items[int(sel)]
+    keys, v = sel.split("=", 1)
+    hits = [x for x in items if ":".join(str(x.get(k)) for k in keys.split(":")) == v]
+    if len(hits) != 1:
+        raise KeyError(f"[{sel}]: {len(hits)} matches")
+    return hits[0]
+
+
+_MISSING = object()
+
+
+def _found(doc, path: str):
+    try:
+        return _trail(doc, path)[-1]
+    except (KeyError, IndexError, TypeError, ValueError):
+        return _MISSING
+
+
+def _trail(doc, path: str) -> list:
+    """The nodes a support path passes through, from the document to the value. Steps as guard.resolve, plus the
+    studies' conventions: `․` (U+2024) for a dot inside a key (a key with a dot written plainly is matched too, when no
+    shorter key fits), `[k1:k2=v1:v2]`, and `[*]` for every item (the value is then the list of what the rest of the
+    path finds in the items that have it)."""
+    nodes, node = [doc], doc
+    parts = path.split(".")
+    i = 0
+    while i < len(parts):
+        name, sel = STEP.match(parts[i]).groups()
+        if name:
+            key = name.replace("\u2024", ".")
+            j = i
+            while isinstance(node, dict) and key not in node and j + 1 < len(parts):
+                j += 1
+                key = f"{key}.{STEP.match(parts[j]).group(1) or ''}"
+                sel = STEP.match(parts[j]).group(2)
+            node = node[key]
+            nodes.append(node)
+            i = j
+        if sel == "*":
+            rest = ".".join(parts[i + 1:])
+            node = [v for x in node if (v := _found(x, rest)) is not _MISSING] if rest else list(node)
+            nodes.append(node)
+            return nodes
+        if sel is not None:
+            node = _select(node, sel)
+            nodes.append(node)
+        i += 1
+    return nodes
+
+
+def evidence(claim: dict, records: dict[str, bytes]) -> list[dict]:
+    """The study records behind a claim, as public metadata: file, path, the file's sha256, the value there (single
+    values only; a list or object gives its size), the nearest `url` and the file's `captured_at`. `records` maps a
+    file name in the study folder to its bytes. A support path into people's words, or one that no longer resolves,
+    fails the export."""
+    out = []
+    for ref in claim.get("support", {}).get("for", []):
+        m = SUPPORT.match(ref)
+        if not m:
+            raise ValueError(f"{claim['id']}: support {ref!r} is not a study record")
+        name, path = m.groups()
+        if PRIVATE.search(name):
+            raise ValueError(f"{claim['id']}: {name} holds people's words and is never named in public")
+        if name not in records:
+            raise ValueError(f"{claim['id']}: {name} missing from the study folder")
+        doc = json.loads(records[name])
+        try:
+            trail = _trail(doc, path)
+        except (KeyError, IndexError, TypeError, ValueError) as e:
+            raise ValueError(f"{claim['id']}: {ref} does not resolve ({e})") from e
+        node = trail[-1]
+        # The nearest address: the record the path ends at, when it carries one, else the closest enclosing one
+        url = next((n["url"] for n in reversed(trail) if isinstance(n, dict) and isinstance(n.get("url"), str)
+                    and n["url"].startswith("https://")), None)
+        item = {"file": name, "path": path, "sha256": hashlib.sha256(records[name]).hexdigest()}
+        if isinstance(node, (list, dict)):
+            item["count"] = len(node)
+        elif not isinstance(node, str) or node == str(claim["value"]):
+            item["value"] = node   # a number, a flag, or the claim's own words; never a private note it was read from
+        if url:
+            item["url"] = url
+        captured = doc.get("captured_at") if isinstance(doc, dict) else None
+        if isinstance(captured, str):
+            item["captured"] = captured
+        out.append(item)
+    return out
+
+
+def export(study: str, claims: list[dict], allow: dict, text: str, records: dict[str, bytes] | None = None) -> dict:
     """The public claim set from the reviewed allow-list. Fails on an id that isn't in the ledger, a quote that the
     public edition no longer contains, or a quote that no longer states the claim's value."""
     by_id = {c["id"]: c for c in claims}
@@ -135,6 +234,11 @@ def export(study: str, claims: list[dict], allow: dict, text: str) -> dict:
                       "claim": a.get("text", quote), "quote": quote, "value": c["value"], "unit": c.get("unit"),
                       "source": {"url": allow["publication"]["url"], "captured": c["valid"]["from"]},
                       "verdict": VERDICT[c["support_state"]]})
+        if records is not None:
+            try:
+                items[-1]["evidence"] = evidence(c, records)
+            except ValueError as e:
+                errors.append(str(e))
     if errors:
         raise ValueError(f"{study}: " + "; ".join(errors))
     return {"study": study, "generated_at": now(), "publication": allow["publication"],

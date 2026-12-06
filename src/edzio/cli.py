@@ -173,7 +173,13 @@ def cmd_export_public(args):
         return
     if allow is None:
         sys.exit(f"export-public: {allow_path} missing; run with --propose and review the draft first")
-    doc = public.export(args.study, claims, allow, text)
+    names = {m.group(1) for c in claims for ref in c.get("support", {}).get("for", [])
+             if (m := public.SUPPORT.match(ref))}
+    records = {n: (folder / n).read_bytes() for n in names if (folder / n).is_file()}
+    try:
+        doc = public.export(args.study, claims, allow, text, records)
+    except ValueError as e:
+        sys.exit(f"export-public: {e}")
     errors = validate_doc(doc, schema_for("public-claims.json"))
     if errors:
         sys.exit("export-public: " + "; ".join(errors[:10]))

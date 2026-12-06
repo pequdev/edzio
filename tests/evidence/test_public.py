@@ -81,3 +81,68 @@ def test_the_edition_must_be_a_pdf_inside_documents_public(tmp_path, name):
 def test_the_allow_list_names_a_file_not_a_path():
     bad = {**ALLOW, "publication": {"url": "https://example.com/p/", "pdf": "../private/report.pdf"}}
     assert validate_doc(bad, schema_for("public-claims-allow.json"))
+
+
+RECORDS = {
+    "apps.json": b'{"captured_at": "2026-12-04T12:00:00Z", "items": [{"id": "alpha", "apple": '
+                 b'{"url": "https://apps.example.com/alpha", "cadence": {"median_days": 286}}}]}',
+    "findings.json": b'{"items": [{"id": "f1"}, {"id": "f2"}]}',
+    "interview/notes.json": b'{"items": []}',
+}
+
+
+def supported(cid, value, *refs):
+    return {**claim(cid, value), "support": {"for": [f"data/research/{r}" for r in refs], "against": []}}
+
+
+def test_evidence_names_the_records_without_their_content():
+    import hashlib
+    ev = public.evidence(supported("days", 286, "apps.json:items[id=alpha].apple.cadence.median_days",
+                                   "findings.json:items"), RECORDS)
+    assert ev[0] == {"file": "apps.json", "path": "items[id=alpha].apple.cadence.median_days",
+                     "sha256": hashlib.sha256(RECORDS["apps.json"]).hexdigest(), "value": 286,
+                     "url": "https://apps.example.com/alpha", "captured": "2026-12-04T12:00:00Z"}
+    assert ev[1] == {"file": "findings.json", "path": "items", "count": 2,
+                     "sha256": hashlib.sha256(RECORDS["findings.json"]).hexdigest()}
+
+
+@pytest.mark.parametrize("ref, why", [
+    ("interview/notes.json:items", "people's words"),
+    ("apps.json:items[id=beta].apple", "does not resolve"),
+    ("gone.json:items", "missing from the study folder"),
+])
+def test_evidence_refuses_private_or_broken_support(ref, why):
+    with pytest.raises(ValueError, match=why):
+        public.evidence(supported("days", 286, ref), RECORDS)
+
+
+def test_export_with_records_carries_valid_evidence():
+    claims = [supported("days", 286, "apps.json:items[id=alpha].apple.cadence.median_days")]
+    allow = {**ALLOW, "items": [{"id": "days", "quote": "Alpha's releases are 286 days apart"}]}
+    doc = public.export("demo", claims, allow, TEXT, RECORDS)
+    assert doc["items"][0]["evidence"][0]["value"] == 286
+    assert not validate_doc(doc, schema_for("public-claims.json"))
+    with pytest.raises(ValueError, match="does not resolve"):
+        broken = [supported("days", 286, "apps.json:items[id=nobody].x")]
+        public.export("demo", broken, allow, TEXT, RECORDS)
+
+
+def test_evidence_reads_the_studies_path_conventions():
+    records = {"r.json": '{"items": [{"target": "a", "rubric": "mars", "q": 3.7, "attributes": {"offer.ai": {"value": 0.7}}},'
+                         ' {"target": "b", "rubric": "mars", "q": 3.9, "attributes": {}}]}'.encode()}
+    ev = public.evidence(supported("x", 1, "r.json:items[target:rubric=b:mars].q",
+                                   "r.json:items[target=a].attributes.offer․ai.value",
+                                   "r.json:items[*].attributes.offer.ai.value"), records)
+    assert [e.get("value", e.get("count")) for e in ev] == [3.9, 0.7, 1]
+
+
+def test_evidence_never_publishes_the_note_a_number_was_read_from():
+    records = {"f.json": b'{"items": [{"id": "a", "note": "private wording: 18 pages"}]}'}
+    ev = public.evidence(supported("pages", 18, "f.json:items[id=a].note"), records)
+    assert "value" not in ev[0] and ev[0]["path"] == "items[id=a].note"
+
+
+def test_evidence_takes_the_url_of_the_record_the_path_ends_at():
+    records = {"d.json": b'{"items": [{"url": "https://example.com/page", "values": {"loss": "74"}}]}'}
+    ev = public.evidence(supported("x", 1, "d.json:items[0]"), records)
+    assert ev[0]["url"] == "https://example.com/page" and ev[0]["count"] == 2
