@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/disclosure.schema.json",
+  "title": "Risk-warning checks per page and viewport: PASS, FAIL or UNKNOWN, with the measured values (BRO-232)",
+  "type": "object",
+  "required": [
+    "study",
+    "checks",
+    "items",
+    "summary"
+  ],
+  "definitions": {
+    "state": {
+      "enum": [
+        "PASS",
+        "FAIL",
+        "UNKNOWN"
+      ]
+    }
+  },
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "final_url",
+          "group",
+          "viewport",
+          "measured_at",
+          "checks",
+          "values"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "final_url": {
+            "type": "string"
+          },
+          "group": {
+            "type": "string"
+          },
+          "viewport": {
+            "enum": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "measured_at": {
+            "type": "string"
+          },
+          "status": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "skipped": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lang": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/definitions/state"
+            }
+          },
+          "values": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "loss_figures": {
+      "type": "array",
+      "items": {
+        "type": "array"
+      }
+    }
+  },
+  "additionalProperties": false
+}

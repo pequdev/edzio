@@ -1,0 +1,33 @@
+{
+  "id": "nice-tier",
+  "title": "NICE Evidence Standards Framework tiers (2022)",
+  "source": "NICE ECD7, 2022",
+  "literature": [
+    "nice-esf-2022"
+  ],
+  "grade": "N",
+  "scale": {
+    "type": "nominal",
+    "values": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "aggregate": "single",
+  "items": [
+    {
+      "id": "A",
+      "label": "System services: no measurable patient outcome"
+    },
+    {
+      "id": "B",
+      "label": "Communicating about health and care; self-management, health promotion"
+    },
+    {
+      "id": "C",
+      "label": "Interventions: treat, diagnose, guide care; standards 7–9 apply"
+    }
+  ],
+  "note": "A technology with evidence of meeting IEC 62366-1 may be considered to meet the usability standard."
+}

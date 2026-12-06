@@ -1,0 +1,171 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/ledger.schema.json",
+  "title": "Bitemporal claim ledger (BRO-207; ACHERON § 4.1.2, § 9.3.1)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "subject",
+          "predicate",
+          "value",
+          "source",
+          "origin",
+          "valid",
+          "tx",
+          "version",
+          "support",
+          "support_state",
+          "conflict_present"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "subject": {
+            "type": "string"
+          },
+          "predicate": {
+            "type": "string"
+          },
+          "value": {},
+          "unit": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "comparator": {
+            "enum": [
+              "=",
+              ">=",
+              "<=",
+              "~"
+            ]
+          },
+          "claim_type": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "quote": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "source": {
+            "type": "object",
+            "required": [
+              "family",
+              "domain"
+            ],
+            "properties": {
+              "url": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "family": {
+                "type": "string"
+              },
+              "domain": {
+                "type": "string"
+              }
+            }
+          },
+          "origin": {
+            "enum": [
+              "observed",
+              "extracted",
+              "inferred",
+              "synthetic"
+            ]
+          },
+          "valid": {
+            "$ref": "#/definitions/interval"
+          },
+          "tx": {
+            "$ref": "#/definitions/interval"
+          },
+          "version": {
+            "type": "string"
+          },
+          "supersedes": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "support": {
+            "type": "object",
+            "required": [
+              "for",
+              "against"
+            ],
+            "properties": {
+              "for": {
+                "type": "array"
+              },
+              "against": {
+                "type": "array"
+              }
+            }
+          },
+          "support_state": {
+            "enum": [
+              "support_for",
+              "support_against",
+              "conflicting",
+              "neither"
+            ]
+          },
+          "conflict_present": {
+            "type": "boolean"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "instant": {
+      "type": "string",
+      "pattern": "^(unbounded|\\d{4}-\\d\\d-\\d\\dT\\d\\d:\\d\\d:\\d\\d(\\.\\d{1,6})?(Z|[+-]\\d\\d:\\d\\d))$"
+    },
+    "interval": {
+      "type": "object",
+      "required": [
+        "from",
+        "to"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/definitions/instant"
+        },
+        "to": {
+          "$ref": "#/definitions/instant"
+        }
+      }
+    }
+  }
+}

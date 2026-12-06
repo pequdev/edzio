@@ -1,0 +1,164 @@
+{
+  "_about": "src/edzio/text/patterns.json: e-commerce design patterns detected on a page (BRO-203). text = regex on visible text (case-insensitive), sel = CSS selector; a pattern is present if either matches. Presence on one captured page is evidence of use, absence on one page is not proof of absence.",
+  "patterns": [
+    {
+      "id": "megamenu",
+      "pl": "Menu wszystkich kategorii",
+      "en": "All-categories menu",
+      "text": "wszystkie kategorie|kategorie produktów",
+      "sel": "[aria-haspopup=true], [aria-expanded]"
+    },
+    {
+      "id": "search_suggest",
+      "pl": "Podpowiedzi w wyszukiwarce",
+      "en": "Search suggestions",
+      "sel": "[role=combobox], input[aria-autocomplete], input[type=search]"
+    },
+    {
+      "id": "filter_chips",
+      "pl": "Wybrane filtry jako etykiety",
+      "en": "Applied-filter chips",
+      "text": "wyczyść( wszystkie| filtry)?|usuń filtry"
+    },
+    {
+      "id": "sort",
+      "pl": "Sortowanie",
+      "en": "Sorting",
+      "text": "sortuj|sortowanie"
+    },
+    {
+      "id": "compare",
+      "pl": "Porównywarka",
+      "en": "Product comparison",
+      "text": "porównaj|do porównania"
+    },
+    {
+      "id": "load_more",
+      "pl": "Pokaż więcej produktów",
+      "en": "Load more",
+      "text": "pokaż więcej produktów|załaduj więcej|wczytaj więcej"
+    },
+    {
+      "id": "pagination",
+      "pl": "Stronicowanie",
+      "en": "Pagination",
+      "sel": "nav[aria-label*=pagin i], [class*=pagination i], a[rel=next]"
+    },
+    {
+      "id": "tile_cart",
+      "pl": "Do koszyka z listy",
+      "en": "Add to cart from the list",
+      "text": "do koszyka"
+    },
+    {
+      "id": "tile_rating",
+      "pl": "Oceny na kafelku",
+      "en": "Ratings on tiles",
+      "text": "\\(\\d+ (opini|ocen)|\\d[,.]\\d\\s*/\\s*5"
+    },
+    {
+      "id": "energy_label",
+      "pl": "Etykieta energetyczna",
+      "en": "Energy label",
+      "text": "klasa energetyczna|etykieta energetyczna",
+      "sel": "img[alt*=energ i], [class*=energy i]"
+    },
+    {
+      "id": "installments",
+      "pl": "Raty przy cenie",
+      "en": "Installments at the price",
+      "text": "\\d+\\s*(x|×)\\s*\\d+[,.]?\\d*\\s*zł|rat[ay]? 0\\s?%|0\\s?% rat"
+    },
+    {
+      "id": "omnibus",
+      "pl": "Najniższa cena z 30 dni",
+      "en": "Lowest price in 30 days",
+      "text": "najniższa cena (z|w ciągu) (ostatnich )?30 dni"
+    },
+    {
+      "id": "delivery_date",
+      "pl": "Termin dostawy",
+      "en": "Delivery date promise",
+      "text": "dostawa (jutro|dziś|w ciągu|do \\d)|zamów (w ciągu|do godz)|wysyłka (jutro|dziś|w 24)"
+    },
+    {
+      "id": "store_stock",
+      "pl": "Dostępność w sklepach",
+      "en": "In-store availability",
+      "text": "dostępn\\w* w sklep|sprawdź dostępność|odbi(ór|erz) w sklepie"
+    },
+    {
+      "id": "services_addon",
+      "pl": "Usługi do produktu",
+      "en": "Service add-ons",
+      "text": "wniesienie|instalacj|montaż|ochrona sprzętu|przedłużon\\w* gwarancj"
+    },
+    {
+      "id": "qa",
+      "pl": "Pytania i odpowiedzi",
+      "en": "Questions and answers",
+      "text": "pytania i odpowiedzi|zadaj pytanie"
+    },
+    {
+      "id": "reviews",
+      "pl": "Opinie klientów",
+      "en": "Customer reviews",
+      "text": "opinie (klientów|użytkowników)|napisz opinię|\\d+ opini"
+    },
+    {
+      "id": "spec_table",
+      "pl": "Tabela parametrów",
+      "en": "Specification table",
+      "text": "dane techniczne|specyfikacja|parametry techniczne",
+      "sel": "table, dl"
+    },
+    {
+      "id": "product_sheet",
+      "pl": "Karta informacyjna produktu",
+      "en": "Product information sheet",
+      "text": "karta informacyjna"
+    },
+    {
+      "id": "tradein",
+      "pl": "Odkup starego sprzętu",
+      "en": "Trade-in",
+      "text": "odkup|trade[- ]?in|wymień stary"
+    },
+    {
+      "id": "recycle",
+      "pl": "Odbiór zużytego sprzętu",
+      "en": "Old-appliance pickup",
+      "text": "odbiór (zużytego|starego)|zużyty sprzęt"
+    },
+    {
+      "id": "bnpl",
+      "pl": "Płatność odroczona",
+      "en": "Buy now, pay later",
+      "text": "paypo|odroczon|kup teraz,? zapłać później|twisto|płacę później"
+    },
+    {
+      "id": "chat",
+      "pl": "Czat lub asystent",
+      "en": "Chat or assistant",
+      "text": "\\bczat\\b|\\bchat\\b|asystent"
+    },
+    {
+      "id": "app_banner",
+      "pl": "Zachęta do aplikacji",
+      "en": "App prompt",
+      "text": "pobierz aplikacj|w aplikacji|app store|google play"
+    },
+    {
+      "id": "breadcrumb",
+      "pl": "Ścieżka okruszków",
+      "en": "Breadcrumb",
+      "sel": "nav[aria-label*=readcrumb i], [class*=breadcrumb i], [itemtype*=BreadcrumbList]"
+    },
+    {
+      "id": "skip_link",
+      "pl": "Link do treści",
+      "en": "Skip link",
+      "text": "przejdź do (treści|zawartości)|skip to (main )?content"
+    }
+  ]
+}

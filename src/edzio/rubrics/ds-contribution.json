@@ -1,0 +1,64 @@
+{
+  "id": "ds-contribution",
+  "title": "Contribution model: how a team gets a change into the system (BRO-219)",
+  "source": "Capraro & Riehle 2017; Skelton & Pais 2019; Forsgren et al. 2018; Conway 1968",
+  "literature": [
+    "capraro-riehle-2017",
+    "forsgren-2018",
+    "skelton-pais-2019",
+    "conway-1968"
+  ],
+  "grade": "C+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 3,
+    "na": true,
+    "labels": {
+      "0": "absent",
+      "1": "ad hoc",
+      "2": "defined",
+      "3": "measured"
+    }
+  },
+  "aggregate": "section_means",
+  "note": "0 absent, 1 ad hoc, 2 defined, 3 measured.",
+  "items": [
+    {
+      "id": "C1",
+      "label": "A stated path from proposal to release",
+      "section": "contribution",
+      "check": "The stages and who decides at each are written down"
+    },
+    {
+      "id": "C2",
+      "label": "Contributions weighted by size",
+      "section": "contribution",
+      "check": "Small, medium and large contributions take different routes"
+    },
+    {
+      "id": "C3",
+      "label": "An owner for every component",
+      "section": "contribution",
+      "check": "Each component, including the common ones, has a named owner"
+    },
+    {
+      "id": "C4",
+      "label": "Lead time measured",
+      "section": "contribution",
+      "check": "Request-to-release time is measured and shared"
+    },
+    {
+      "id": "C5",
+      "label": "Inner source: any team may contribute under review",
+      "section": "contribution",
+      "check": "Product teams submit changes; maintainers review them"
+    },
+    {
+      "id": "C6",
+      "label": "A platform team with a self-service interface",
+      "section": "contribution",
+      "check": "Teams can adopt and extend the system without waiting for the core team"
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "id": "bct",
+  "title": "BCT Taxonomy v1, the subset seen in adherence and self-management apps",
+  "source": "Michie et al. 2013, Ann Behav Med 46(1):81–95",
+  "literature": [
+    "michie-2013",
+    "michie-2011"
+  ],
+  "grade": "C",
+  "scale": {
+    "type": "nominal",
+    "values": [
+      0,
+      1
+    ]
+  },
+  "aggregate": "count",
+  "note": "A subset of the 93 techniques, chosen for adherence apps; coding needs the taxonomy's definitions (BRO-211). Coding is a proposal, not a trained coder's rating.",
+  "items": [
+    {
+      "id": "BCT1.1",
+      "code": "1.1",
+      "label": "Goal setting (behaviour)"
+    },
+    {
+      "id": "BCT1.2",
+      "code": "1.2",
+      "label": "Problem solving"
+    },
+    {
+      "id": "BCT1.4",
+      "code": "1.4",
+      "label": "Action planning"
+    },
+    {
+      "id": "BCT1.5",
+      "code": "1.5",
+      "label": "Review behaviour goal(s)"
+    },
+    {
+      "id": "BCT2.2",
+      "code": "2.2",
+      "label": "Feedback on behaviour"
+    },
+    {
+      "id": "BCT2.3",
+      "code": "2.3",
+      "label": "Self-monitoring of behaviour"
+    },
+    {
+      "id": "BCT2.4",
+      "code": "2.4",
+      "label": "Self-monitoring of outcome(s) of behaviour"
+    },
+    {
+      "id": "BCT3.1",
+      "code": "3.1",
+      "label": "Social support (unspecified)"
+    },
+    {
+      "id": "BCT3.2",
+      "code": "3.2",
+      "label": "Social support (practical)"
+    },
+    {
+      "id": "BCT4.1",
+      "code": "4.1",
+      "label": "Instruction on how to perform the behaviour"
+    },
+    {
+      "id": "BCT5.1",
+      "code": "5.1",
+      "label": "Information about health consequences"
+    },
+    {
+      "id": "BCT6.1",
+      "code": "6.1",
+      "label": "Demonstration of the behaviour"
+    },
+    {
+      "id": "BCT7.1",
+      "code": "7.1",
+      "label": "Prompts/cues"
+    },
+    {
+      "id": "BCT8.3",
+      "code": "8.3",
+      "label": "Habit formation"
+    },
+    {
+      "id": "BCT10.4",
+      "code": "10.4",
+      "label": "Social reward"
+    },
+    {
+      "id": "BCT12.5",
+      "code": "12.5",
+      "label": "Adding objects to the environment"
+    },
+    {
+      "id": "BCT15.1",
+      "code": "15.1",
+      "label": "Verbal persuasion about capability"
+    }
+  ]
+}

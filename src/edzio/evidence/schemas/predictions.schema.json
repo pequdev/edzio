@@ -1,0 +1,21 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/predictions.schema.json",
+  "title": "Frozen predictions (ACHERON § 3.4, App. B): written before any real test, scored with Brier afterwards",
+  "type": "object",
+  "required": [
+    "frozen",
+    "predictions"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "frozen": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$",
+      "description": "sha256 of the predictions, sorted keys, indent 2"
+    },
+    "predictions": {
+      "type": "object"
+    }
+  }
+}

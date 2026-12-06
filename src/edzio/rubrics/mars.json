@@ -1,0 +1,147 @@
+{
+  "id": "mars",
+  "title": "Mobile App Rating Scale (23 items)",
+  "source": "Stoyanov et al. 2015, JMIR mHealth uHealth 3(1):e27",
+  "literature": [
+    "stoyanov-2015"
+  ],
+  "grade": "C",
+  "scale": {
+    "type": "ordinal",
+    "min": 1,
+    "max": 5,
+    "na": true
+  },
+  "sections": {
+    "A": "Engagement",
+    "B": "Functionality",
+    "C": "Aesthetics",
+    "D": "Information",
+    "E": "Subjective quality"
+  },
+  "aggregate": "section_means",
+  "quality_sections": [
+    "A",
+    "B",
+    "C",
+    "D"
+  ],
+  "note": "App quality = mean of section means A–D; E (subjective) is reported apart. Items 'na' allowed in D (e.g. evidence base not trialled). Expert scoring here uses public screens and listings only, so B items that need use (performance, gestures) are UNKNOWN unless observed.",
+  "items": [
+    {
+      "id": "M1",
+      "section": "A",
+      "label": "Entertainment"
+    },
+    {
+      "id": "M2",
+      "section": "A",
+      "label": "Interest"
+    },
+    {
+      "id": "M3",
+      "section": "A",
+      "label": "Customisation"
+    },
+    {
+      "id": "M4",
+      "section": "A",
+      "label": "Interactivity"
+    },
+    {
+      "id": "M5",
+      "section": "A",
+      "label": "Target group"
+    },
+    {
+      "id": "M6",
+      "section": "B",
+      "label": "Performance"
+    },
+    {
+      "id": "M7",
+      "section": "B",
+      "label": "Ease of use"
+    },
+    {
+      "id": "M8",
+      "section": "B",
+      "label": "Navigation"
+    },
+    {
+      "id": "M9",
+      "section": "B",
+      "label": "Gestural design"
+    },
+    {
+      "id": "M10",
+      "section": "C",
+      "label": "Layout"
+    },
+    {
+      "id": "M11",
+      "section": "C",
+      "label": "Graphics"
+    },
+    {
+      "id": "M12",
+      "section": "C",
+      "label": "Visual appeal"
+    },
+    {
+      "id": "M13",
+      "section": "D",
+      "label": "Accuracy of app description"
+    },
+    {
+      "id": "M14",
+      "section": "D",
+      "label": "Goals"
+    },
+    {
+      "id": "M15",
+      "section": "D",
+      "label": "Quality of information"
+    },
+    {
+      "id": "M16",
+      "section": "D",
+      "label": "Quantity of information"
+    },
+    {
+      "id": "M17",
+      "section": "D",
+      "label": "Visual information"
+    },
+    {
+      "id": "M18",
+      "section": "D",
+      "label": "Credibility"
+    },
+    {
+      "id": "M19",
+      "section": "D",
+      "label": "Evidence base"
+    },
+    {
+      "id": "M20",
+      "section": "E",
+      "label": "Would you recommend"
+    },
+    {
+      "id": "M21",
+      "section": "E",
+      "label": "Times you would use it in 12 months"
+    },
+    {
+      "id": "M22",
+      "section": "E",
+      "label": "Would you pay for it"
+    },
+    {
+      "id": "M23",
+      "section": "E",
+      "label": "Overall star rating"
+    }
+  ]
+}

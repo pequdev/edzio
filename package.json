@@ -1,0 +1,8 @@
+{
+  "name": "edzio-contract-check",
+  "private": true,
+  "description": "ajv for the Python–ajv contract test (tests/contract/ajv_verdict.cjs)",
+  "devDependencies": {
+    "ajv": "6.12.6"
+  }
+}

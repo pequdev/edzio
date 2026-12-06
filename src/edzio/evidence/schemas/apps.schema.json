@@ -1,0 +1,351 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/apps.schema.json",
+  "title": "App benchmark: public store listings, release cadence, privacy disclosures and voids (BRO-210)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items",
+    "voids"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "captured_at": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/app"
+      }
+    },
+    "voids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "built_by",
+          "why"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "built_by": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "missing": {
+      "type": "object",
+      "required": [
+        "missing"
+      ],
+      "properties": {
+        "missing": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "app": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "group",
+        "built_by",
+        "origin",
+        "apple",
+        "play",
+        "reviews"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "group": {
+          "enum": [
+            "s3-built",
+            "competitor",
+            "benchmark"
+          ]
+        },
+        "built_by": {
+          "type": "string"
+        },
+        "condition": {
+          "type": "string"
+        },
+        "origin": {
+          "enum": [
+            "observed",
+            "extracted"
+          ]
+        },
+        "apple": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/missing"
+            },
+            {
+              "type": "object",
+              "required": [
+                "id",
+                "seller",
+                "rating",
+                "rating_count",
+                "version",
+                "last_update",
+                "cadence",
+                "privacy_labels"
+              ],
+              "properties": {
+                "id": {
+                  "type": "integer"
+                },
+                "seller": {
+                  "type": "string"
+                },
+                "rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "rating_count": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "version": {
+                  "type": "string"
+                },
+                "last_update": {
+                  "type": "string"
+                },
+                "first_release": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "min_os": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "size_mb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "languages": {
+                  "type": "integer"
+                },
+                "genre": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "content_rating": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "price": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "cadence": {
+                  "type": "object",
+                  "required": [
+                    "releases",
+                    "median_days"
+                  ],
+                  "properties": {
+                    "releases": {
+                      "type": "integer"
+                    },
+                    "median_days": {
+                      "type": [
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "first": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "last": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "window": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "privacy_labels": {
+                  "type": "array",
+                  "items": {
+                    "enum": [
+                      "Data Used to Track You",
+                      "Data Linked to You",
+                      "Data Not Linked to You",
+                      "Data Not Collected"
+                    ]
+                  }
+                },
+                "screenshots": {
+                  "type": "integer"
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "play": {
+          "oneOf": [
+            {
+              "$ref": "#/definitions/missing"
+            },
+            {
+              "type": "object",
+              "required": [
+                "package",
+                "downloads",
+                "rating",
+                "reviews",
+                "updated",
+                "data_safety"
+              ],
+              "properties": {
+                "package": {
+                  "type": "string"
+                },
+                "downloads": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "rating": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "reviews": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "updated": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "data_safety": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "url": {
+                  "type": "string"
+                }
+              }
+            }
+          ]
+        },
+        "reviews": {
+          "type": "object",
+          "required": [
+            "seen",
+            "topics"
+          ],
+          "properties": {
+            "seen": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "source": {
+              "type": "string"
+            },
+            "topics": {
+              "oneOf": [
+                {
+                  "$ref": "#/definitions/missing"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "integer"
+                  }
+                }
+              ]
+            },
+            "anecdotes": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "integer"
+              },
+              "description": "topic counts over fewer than 30 reviews: anecdotes, not a distribution"
+            }
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

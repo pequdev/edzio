@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/benchmark.schema.json",
+  "title": "Broker benchmark: the same public-page checks on Tickmill and its peers, PASS, FAIL or UNKNOWN with the values behind each (BRO-233)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "read_at",
+    "checks",
+    "items",
+    "summary"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "read_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "checks": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "minLength": 20
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "firm",
+          "name",
+          "via",
+          "home",
+          "cost_page",
+          "checks",
+          "values"
+        ],
+        "properties": {
+          "firm": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "via": {
+            "enum": [
+              "headless",
+              "owner-chrome",
+              "study"
+            ]
+          },
+          "home": {
+            "type": "string",
+            "format": "uri"
+          },
+          "cost_page": {
+            "type": "string",
+            "format": "uri"
+          },
+          "checks": {
+            "type": "object",
+            "additionalProperties": {
+              "enum": [
+                "PASS",
+                "FAIL",
+                "UNKNOWN"
+              ]
+            }
+          },
+          "values": {
+            "type": "object"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "summary": {
+      "type": "object"
+    }
+  },
+  "additionalProperties": false
+}

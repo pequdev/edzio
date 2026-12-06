@@ -1,0 +1,220 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/calibration.schema.json",
+  "title": "Calibration figures (BRO-211, ACHERON § 3.4)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "extractor",
+    "agreement"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "extractor": {
+      "type": "object",
+      "required": [
+        "set",
+        "frozen",
+        "n",
+        "by_origin",
+        "below_floor",
+        "meets_floors"
+      ],
+      "properties": {
+        "set": {
+          "type": "string"
+        },
+        "frozen": {
+          "type": "string"
+        },
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "by_origin": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/definitions/score"
+            }
+          }
+        },
+        "below_floor": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "meets_floors": {
+          "type": "boolean"
+        }
+      }
+    },
+    "agreement": {
+      "type": "object",
+      "required": [
+        "status",
+        "samples"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "pending",
+            "computed"
+          ]
+        },
+        "reason": {
+          "type": "string"
+        },
+        "samples": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/sample"
+          }
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "const": "pending"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      }
+    }
+  },
+  "definitions": {
+    "ratio": {
+      "type": [
+        "number",
+        "null"
+      ],
+      "minimum": 0,
+      "maximum": 1
+    },
+    "score": {
+      "type": "object",
+      "required": [
+        "tp",
+        "fp",
+        "fn",
+        "tn",
+        "precision",
+        "recall",
+        "specificity"
+      ],
+      "properties": {
+        "tp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fp": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "fn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tn": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "precision": {
+          "$ref": "#/definitions/ratio"
+        },
+        "recall": {
+          "$ref": "#/definitions/ratio"
+        },
+        "specificity": {
+          "$ref": "#/definitions/ratio"
+        },
+        "floor": {
+          "type": [
+            "object",
+            "null"
+          ]
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": [
+        "id",
+        "rubric",
+        "level",
+        "coders",
+        "n_units",
+        "alpha",
+        "verdict",
+        "units"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "rubric": {
+          "type": "string"
+        },
+        "level": {
+          "enum": [
+            "nominal",
+            "ordinal",
+            "interval"
+          ]
+        },
+        "coders": {
+          "type": "array",
+          "minItems": 2,
+          "items": {
+            "type": "string"
+          }
+        },
+        "n_units": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "alpha": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "maximum": 1
+        },
+        "verdict": {
+          "enum": [
+            "reliable",
+            "tentative",
+            "unreliable",
+            "not computable"
+          ]
+        },
+        "units": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "unit",
+              "votes"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

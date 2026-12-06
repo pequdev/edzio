@@ -1,0 +1,241 @@
+{
+  "text": [
+    {
+      "text": "Patients saw 30% higher adherence.",
+      "char_entropy": 3.869576746316394,
+      "token_entropy": 2.321928094887362,
+      "suspect_token_rate": 0.2,
+      "dictionary_hit_rate": 1
+    },
+    {
+      "text": "l1l1 ||| ---- 0000 ....",
+      "char_entropy": 2.5239860659612976,
+      "token_entropy": 2.321928094887362,
+      "suspect_token_rate": 0.6,
+      "dictionary_hit_rate": 0
+    },
+    {
+      "text": "Ünïcödé  text\twith   spaces",
+      "char_entropy": 3.880179922675738,
+      "token_entropy": 2,
+      "suspect_token_rate": 0,
+      "dictionary_hit_rate": 0.75
+    },
+    {
+      "text": "",
+      "char_entropy": null,
+      "token_entropy": null,
+      "suspect_token_rate": null,
+      "dictionary_hit_rate": null
+    },
+    {
+      "text": "ISO 13485 and IEC 62304 certified; HIPAA, GDPR.",
+      "char_entropy": 4.853055907333276,
+      "token_entropy": 3,
+      "suspect_token_rate": 0,
+      "dictionary_hit_rate": 0.3333333333333333
+    },
+    {
+      "text": "aaaa bbbb Read More Read More Read More",
+      "char_entropy": 2.9082594697016404,
+      "token_entropy": 1.811278124459133,
+      "suspect_token_rate": 0.25,
+      "dictionary_hit_rate": 0
+    }
+  ],
+  "lexicon": [
+    "adherence",
+    "and",
+    "certified",
+    "higher",
+    "patients",
+    "saw",
+    "spaces",
+    "text",
+    "with"
+  ],
+  "instants": {
+    "2026-12-02T10:00:00Z": 1796205600000000,
+    "2026-12-02T12:00:00+02:00": 1796205600000000,
+    "1999-01-01T00:00:00.5Z": 915148800500000,
+    "2030-06-30T23:59:59-11:00": 1909133999000000
+  },
+  "intervals": [
+    {
+      "a": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": true
+    },
+    {
+      "a": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "overlaps": true
+    },
+    {
+      "a": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "b": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": true
+    },
+    {
+      "a": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "b": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "overlaps": true
+    },
+    {
+      "a": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "b": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "b": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "b": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "overlaps": true
+    },
+    {
+      "a": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-01-15T00:00:00Z",
+        "unbounded"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "unbounded",
+        "2026-01-01T00:00:00Z"
+      ],
+      "overlaps": false
+    },
+    {
+      "a": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "b": [
+        "2026-02-01T00:00:00Z",
+        "2026-02-01T00:00:00Z"
+      ],
+      "overlaps": false
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/lens-runs.schema.json",
+  "title": "Lens and adversary runs (BRO-200, after ACHERON § 10)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "lens",
+        "kind",
+        "config",
+        "snapshot",
+        "claims"
+      ],
+      "properties": {
+        "lens": {
+          "enum": [
+            "casper",
+            "melchior",
+            "balthasar",
+            "samael",
+            "asmodeus",
+            "lilith"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "magi",
+            "achiral"
+          ]
+        },
+        "config": {
+          "type": "object",
+          "required": [
+            "Pi"
+          ],
+          "properties": {
+            "Pi": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 6,
+              "maxItems": 6
+            },
+            "model": {
+              "type": "string"
+            },
+            "brief": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "snapshot": {
+          "type": "string"
+        },
+        "scope": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "claim"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "target": {
+                "type": "string"
+              },
+              "claim": {
+                "type": "string"
+              },
+              "severity": {
+                "anyOf": [
+                  {
+                    "$ref": "envelope.schema.json#/definitions/severity"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "heuristics": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "confidence": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "outcome": {
+                "enum": [
+                  "upheld",
+                  "refuted",
+                  "merged",
+                  "unresolved"
+                ]
+              },
+              "question": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "failed_attempts": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "origin": {
+          "enum": [
+            "inferred",
+            "synthetic"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

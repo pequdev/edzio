@@ -1,0 +1,73 @@
+# pyproject.toml: EDZIO, the research engine (BRO-200, src layout since BRO-207), run with uv from the repo root:
+# uv run edzio <command>
+[project]
+name = "edzio"
+version = "0.1.0"
+license = "MIT"
+description = "EDZIO (Experience Diagnostics & Zero-trust Inference Orchestrator): evidence-first UX, product and market research, evolved from ACHERON"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+  "httpx==0.28.1",
+  "protego==0.4.0",
+  "selectolax==0.3.29",
+  "extruct==0.18.0",
+  "playwright==1.52.0",
+  "pandas==2.2.3",
+  "numpy==2.5.5",
+  "scipy==1.18.1",
+  "scikit-learn==1.9.1",
+  "rapidfuzz==3.13.0",
+  "simplemma==1.1.2",
+  "networkx==3.4.2",
+  "matplotlib==3.10.3",
+  "jinja2==3.1.6",
+  "jsonschema==4.24.0",
+  "referencing==0.36.2",
+  "pyyaml==6.0.2",
+  "google-play-scraper==1.2.7",
+  "textstat==0.7.10",
+  "hypothesis==6.135.0",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "coverage==7.18.0",
+  "salib==1.5.1",
+  "pypdf==5.4.0",
+  "pdfplumber==0.11.11",
+]
+
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project.scripts]
+edzio = "edzio.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/edzio"]
+
+# BRO-213: the test suite. Default run is offline and fast; `edzio test --ci` adds the slow golden reruns, the
+# `ci` hypothesis profile and the coverage gate. Markers: docs/research-test-plan.md.
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["--import-mode=importlib", "-m", "not network and not chrome and not slow and not acheron", "-q"]
+markers = [
+  "slow: golden reruns of study steps and long property runs (CI, before a PR)",
+  "chrome: needs the installed Chrome (Playwright capture, PDF render); run locally",
+  "network: touches the public internet; never in CI",
+  "acheron: compares with the live ACHERON repo when ACHERON is set",
+]
+filterwarnings = ["ignore::DeprecationWarning:extruct.*", "ignore::DeprecationWarning:w3lib.*"]
+
+[tool.coverage.run]
+source = ["edzio"]
+branch = false
+omit = [
+  "*/edzio/__main__.py",
+  "*/edzio/capture/browser.py",     # Playwright: covered by the chrome tests, run locally
+  "*/edzio/report/render.py",       # PDF in Chrome: covered by the chrome tests, run locally
+]
+
+[tool.coverage.report]
+fail_under = 80
+show_missing = false
+skip_covered = true

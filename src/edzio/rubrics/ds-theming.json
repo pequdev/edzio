@@ -1,0 +1,63 @@
+{
+  "id": "ds-theming",
+  "title": "Theming completeness: brands and modes as values over one token set (BRO-219)",
+  "source": "Brand 2018 (pace layers); DTCG 2025; WCAG 2.2",
+  "literature": [
+    "dtcg-2025",
+    "wcag-22",
+    "brand-2018"
+  ],
+  "grade": "N+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 3,
+    "na": true,
+    "labels": {
+      "0": "absent",
+      "1": "ad hoc",
+      "2": "defined",
+      "3": "measured"
+    }
+  },
+  "aggregate": "section_means",
+  "note": "0 absent, 1 ad hoc, 2 defined, 3 measured.",
+  "items": [
+    {
+      "id": "T1",
+      "label": "Themes change values only",
+      "section": "theming",
+      "check": "A theme sets values of existing semantic tokens; it adds no new tokens"
+    },
+    {
+      "id": "T2",
+      "label": "Every semantic token resolves in every theme",
+      "section": "theming",
+      "check": "No token is undefined or falls back silently in any theme"
+    },
+    {
+      "id": "T3",
+      "label": "A stated limit on what a theme may change",
+      "section": "theming",
+      "check": "Which layers a theme may touch (colour, type, radius) is written down"
+    },
+    {
+      "id": "T4",
+      "label": "Modes beside brands",
+      "section": "theming",
+      "check": "Dark, high-contrast and density are modes over the same tokens"
+    },
+    {
+      "id": "T5",
+      "label": "Contrast verified per theme",
+      "section": "theming",
+      "check": "Every theme and mode is checked against WCAG 2.2 contrast"
+    },
+    {
+      "id": "T6",
+      "label": "The group's brands as themes",
+      "section": "theming",
+      "check": "Each brand of the group is a theme of one system, or the split is a stated choice"
+    }
+  ]
+}

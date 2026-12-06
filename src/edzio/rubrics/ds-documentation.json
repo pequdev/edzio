@@ -1,0 +1,63 @@
+{
+  "id": "ds-documentation",
+  "title": "Documentation quality: the docs as the definition of done (BRO-219)",
+  "source": "Lamine & Cheng 2022; W3C ARIA Authoring Practices; Churchill 2019",
+  "literature": [
+    "lamine-cheng-2022",
+    "aria-apg",
+    "churchill-2019"
+  ],
+  "grade": "C+N+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 3,
+    "na": true,
+    "labels": {
+      "0": "absent",
+      "1": "ad hoc",
+      "2": "defined",
+      "3": "measured"
+    }
+  },
+  "aggregate": "section_means",
+  "note": "0 absent, 1 ad hoc, 2 defined, 3 measured (docs coverage tracked).",
+  "items": [
+    {
+      "id": "DQ1",
+      "label": "Usage guidance with do and don't",
+      "section": "documentation",
+      "check": "Each component says when to use it and when not to"
+    },
+    {
+      "id": "DQ2",
+      "label": "Accessibility notes per component",
+      "section": "documentation",
+      "check": "Keyboard, focus, roles and screen-reader names per component"
+    },
+    {
+      "id": "DQ3",
+      "label": "Design and code in step",
+      "section": "documentation",
+      "check": "Design library and code show the same component state and version"
+    },
+    {
+      "id": "DQ4",
+      "label": "Lifecycle status on every component",
+      "section": "documentation",
+      "check": "Status labels such as experimental, stable, deprecated, with dates"
+    },
+    {
+      "id": "DQ5",
+      "label": "Changelog and migration guides",
+      "section": "documentation",
+      "check": "Every release has notes; every breaking change a guide"
+    },
+    {
+      "id": "DQ6",
+      "label": "Docs as the definition of done",
+      "section": "documentation",
+      "check": "A component is not released until its documentation is"
+    }
+  ]
+}

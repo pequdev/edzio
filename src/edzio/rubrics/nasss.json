@@ -1,0 +1,51 @@
+{
+  "id": "nasss",
+  "title": "NASSS: non-adoption, abandonment, scale-up, spread, sustainability (7 domains)",
+  "source": "Greenhalgh et al. 2017, J Med Internet Res 19(11):e367",
+  "literature": [
+    "greenhalgh-2017"
+  ],
+  "grade": "C",
+  "scale": {
+    "type": "ordinal",
+    "min": 1,
+    "max": 3,
+    "labels": {
+      "1": "simple",
+      "2": "complicated",
+      "3": "complex"
+    }
+  },
+  "aggregate": "count_complex",
+  "note": "Complexity in several domains predicts non-adoption; programmes complex in many domains rarely became mainstream.",
+  "items": [
+    {
+      "id": "D1",
+      "label": "The condition or illness"
+    },
+    {
+      "id": "D2",
+      "label": "The technology"
+    },
+    {
+      "id": "D3",
+      "label": "The value proposition"
+    },
+    {
+      "id": "D4",
+      "label": "The adopter system (staff, patients, carers)"
+    },
+    {
+      "id": "D5",
+      "label": "The organisation(s)"
+    },
+    {
+      "id": "D6",
+      "label": "The wider context (policy, regulation, reimbursement)"
+    },
+    {
+      "id": "D7",
+      "label": "Interaction and adaptation over time"
+    }
+  ]
+}

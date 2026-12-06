@@ -1,0 +1,71 @@
+{
+  "id": "trading-decalogue",
+  "title": "The Trading-Surface Decalogue: ten checks a broker's own public surfaces must pass before money moves (BRO-232, BRO-234)",
+  "source": "EDZIO, Tickmill study; built on ACHERON § 11.3 (checks as invariants) and the TVA observation contract",
+  "literature": [
+    "acheron-v17"
+  ],
+  "grade": "M",
+  "scale": {
+    "type": "verdict",
+    "values": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ]
+  },
+  "aggregate": "verdicts",
+  "note": "These checks are about public pages, so a check may PASS, but only when its evidence covers every page in scope (complete) and shows no breach. A check without input is UNKNOWN. Rules run as code in edzio.lenses.trading_decalogue.",
+  "items": [
+    {
+      "id": "T1",
+      "label": "Risk before money",
+      "check": "the risk warning is on the first screen of every page that sells, explains cost or opens an account, the client entry included"
+    },
+    {
+      "id": "T2",
+      "label": "Readable risk",
+      "check": "the warning is at least the size of the page's body text and meets WCAG 2.2 contrast at every width"
+    },
+    {
+      "id": "T3",
+      "label": "Total cost stated",
+      "check": "the total cost of one example trade can be worked out from public figures, each with its unit"
+    },
+    {
+      "id": "T4",
+      "label": "Cost within reach",
+      "check": "the typical spread of the most traded instrument is at most three steps from the home page"
+    },
+    {
+      "id": "T5",
+      "label": "Cost matches the account",
+      "check": "every published cost figure names the account type it applies to"
+    },
+    {
+      "id": "T6",
+      "label": "One system across entities",
+      "check": "entity and language sites share one token set and one header component (builds inside the system are reported, not judged here)"
+    },
+    {
+      "id": "T7",
+      "label": "One system across surfaces",
+      "check": "the marketing site and the client area share tokens, or the split is stated"
+    },
+    {
+      "id": "T8",
+      "label": "Accessible and accountable",
+      "check": "no critical axe failure in shared components, and an accessibility statement is linked"
+    },
+    {
+      "id": "T9",
+      "label": "Consent before tracking",
+      "check": "the visitor is shown a choice, and no analytics or advertising cookie is set before it"
+    },
+    {
+      "id": "T10",
+      "label": "Observation, not signal",
+      "check": "every figure shown to a trader (signals, calendars, calculators) carries its source, sample and date"
+    }
+  ]
+}

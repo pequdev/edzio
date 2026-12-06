@@ -1,0 +1,167 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/envelope.schema.json",
+  "title": "Research record envelope (BRO-200, after ACHERON WP-05 to WP-09)",
+  "definitions": {
+    "localized": {
+      "type": "object",
+      "properties": {
+        "pl": {
+          "type": "string"
+        },
+        "en": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "pl"
+          ]
+        },
+        {
+          "required": [
+            "en"
+          ]
+        }
+      ]
+    },
+    "origin": {
+      "enum": [
+        "observed",
+        "extracted",
+        "inferred",
+        "synthetic"
+      ]
+    },
+    "missing": {
+      "enum": [
+        "not_captured",
+        "blocked",
+        "not_applicable",
+        "declined",
+        "unknown"
+      ]
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "origin",
+        "captured_at"
+      ],
+      "properties": {
+        "value": {},
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "missing": {
+          "$ref": "#/definitions/missing"
+        },
+        "source": {
+          "type": "string"
+        },
+        "source_family": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "note": {
+          "type": "string"
+        },
+        "estimate": {
+          "type": "boolean"
+        }
+      },
+      "additionalProperties": false
+    },
+    "provenance": {
+      "type": "object",
+      "required": [
+        "origin"
+      ],
+      "properties": {
+        "origin": {
+          "$ref": "#/definitions/origin"
+        },
+        "source": {
+          "type": "string"
+        },
+        "captured_at": {
+          "type": "string"
+        },
+        "tool": {
+          "type": "string"
+        },
+        "lineage": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "reviewed_by": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "severity": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4
+    },
+    "state": {
+      "enum": [
+        "nominal",
+        "active",
+        "escalated",
+        "committed",
+        "halted"
+      ]
+    },
+    "eii": {
+      "type": "object",
+      "required": [
+        "value",
+        "components"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "components": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string"
+              }
+            ]
+          }
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

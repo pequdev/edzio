@@ -1,0 +1,38 @@
+{
+  "resultCount": 2,
+  "results": [
+    {
+      "wrapperType": "software",
+      "kind": "software",
+      "trackId": 111,
+      "trackName": "Pill Pal",
+      "sellerName": "Example Health Ltd",
+      "version": "3.2",
+      "currentVersionReleaseDate": "2026-11-20T08:00:00Z",
+      "releaseDate": "2019-04-01T07:00:00Z",
+      "averageUserRating": 4.71234,
+      "userRatingCount": 1520,
+      "primaryGenreName": "Medical",
+      "contentAdvisoryRating": "4+",
+      "minimumOsVersion": "16.0",
+      "fileSizeBytes": "120000000",
+      "releaseNotes": "Bug fixes.",
+      "description": "Track doses.",
+      "screenshotUrls": [
+        "https://example.org/1.png",
+        "https://example.org/2.png"
+      ],
+      "ipadScreenshotUrls": [],
+      "trackViewUrl": "https://apps.apple.com/gb/app/pill-pal/id111",
+      "price": 0,
+      "languageCodesISO2A": [
+        "EN"
+      ]
+    },
+    {
+      "wrapperType": "artist",
+      "artistId": 5,
+      "artistName": "Not an app"
+    }
+  ]
+}

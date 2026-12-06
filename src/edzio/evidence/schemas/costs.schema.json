@@ -1,0 +1,115 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/costs.schema.json",
+  "title": "Cost transparency: an example trade worked out from public pages, with unstated parts kept UNKNOWN (BRO-232)",
+  "type": "object",
+  "required": [
+    "study",
+    "read_at",
+    "entity",
+    "trade",
+    "accounts",
+    "path",
+    "steps",
+    "observations"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "read_at": {
+      "type": "string"
+    },
+    "entity": {
+      "type": "string"
+    },
+    "trade": {
+      "type": "object",
+      "required": [
+        "instrument",
+        "lots",
+        "pip_value",
+        "nights"
+      ]
+    },
+    "accounts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "parts",
+          "total_usd",
+          "unknown",
+          "state"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "name",
+                "value",
+                "unit",
+                "source",
+                "state",
+                "usd"
+              ],
+              "properties": {
+                "state": {
+                  "enum": [
+                    "STATED",
+                    "UNKNOWN"
+                  ]
+                }
+              }
+            }
+          },
+          "total_usd": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "unknown": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "state": {
+            "enum": [
+              "STATED",
+              "UNKNOWN"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "do",
+          "what"
+        ]
+      }
+    },
+    "steps": {
+      "type": "integer"
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false
+}

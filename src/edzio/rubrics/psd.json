@@ -1,0 +1,165 @@
+{
+  "id": "psd",
+  "title": "Persuasive Systems Design principles (28)",
+  "source": "Oinas-Kukkonen & Harjumaa 2009, CAIS 24:28",
+  "literature": [
+    "oinas-kukkonen-2009"
+  ],
+  "grade": "C",
+  "scale": {
+    "type": "nominal",
+    "values": [
+      0,
+      1
+    ]
+  },
+  "aggregate": "section_counts",
+  "sections": {
+    "primary": "Primary task support",
+    "dialogue": "Dialogue support",
+    "credibility": "System credibility",
+    "social": "Social support"
+  },
+  "items": [
+    {
+      "id": "P1",
+      "section": "primary",
+      "label": "Reduction"
+    },
+    {
+      "id": "P2",
+      "section": "primary",
+      "label": "Tunneling"
+    },
+    {
+      "id": "P3",
+      "section": "primary",
+      "label": "Tailoring"
+    },
+    {
+      "id": "P4",
+      "section": "primary",
+      "label": "Personalisation"
+    },
+    {
+      "id": "P5",
+      "section": "primary",
+      "label": "Self-monitoring"
+    },
+    {
+      "id": "P6",
+      "section": "primary",
+      "label": "Simulation"
+    },
+    {
+      "id": "P7",
+      "section": "primary",
+      "label": "Rehearsal"
+    },
+    {
+      "id": "P8",
+      "section": "dialogue",
+      "label": "Praise"
+    },
+    {
+      "id": "P9",
+      "section": "dialogue",
+      "label": "Rewards"
+    },
+    {
+      "id": "P10",
+      "section": "dialogue",
+      "label": "Reminders"
+    },
+    {
+      "id": "P11",
+      "section": "dialogue",
+      "label": "Suggestion"
+    },
+    {
+      "id": "P12",
+      "section": "dialogue",
+      "label": "Similarity"
+    },
+    {
+      "id": "P13",
+      "section": "dialogue",
+      "label": "Liking"
+    },
+    {
+      "id": "P14",
+      "section": "dialogue",
+      "label": "Social role"
+    },
+    {
+      "id": "P15",
+      "section": "credibility",
+      "label": "Trustworthiness"
+    },
+    {
+      "id": "P16",
+      "section": "credibility",
+      "label": "Expertise"
+    },
+    {
+      "id": "P17",
+      "section": "credibility",
+      "label": "Surface credibility"
+    },
+    {
+      "id": "P18",
+      "section": "credibility",
+      "label": "Real-world feel"
+    },
+    {
+      "id": "P19",
+      "section": "credibility",
+      "label": "Authority"
+    },
+    {
+      "id": "P20",
+      "section": "credibility",
+      "label": "Third-party endorsements"
+    },
+    {
+      "id": "P21",
+      "section": "credibility",
+      "label": "Verifiability"
+    },
+    {
+      "id": "P22",
+      "section": "social",
+      "label": "Social learning"
+    },
+    {
+      "id": "P23",
+      "section": "social",
+      "label": "Social comparison"
+    },
+    {
+      "id": "P24",
+      "section": "social",
+      "label": "Normative influence"
+    },
+    {
+      "id": "P25",
+      "section": "social",
+      "label": "Social facilitation"
+    },
+    {
+      "id": "P26",
+      "section": "social",
+      "label": "Cooperation"
+    },
+    {
+      "id": "P27",
+      "section": "social",
+      "label": "Competition"
+    },
+    {
+      "id": "P28",
+      "section": "social",
+      "label": "Recognition"
+    }
+  ]
+}

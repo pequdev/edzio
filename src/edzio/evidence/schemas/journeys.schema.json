@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/journeys.schema.json",
+  "title": "User journeys (BRO-204, BRO-209)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    },
+    "translation": {
+      "type": "object",
+      "description": "translation tensor: fluency per persona, concept and rung (outcome, analogy, name, mechanism) and the deepest rung that stays fluent"
+    },
+    "frozen": {
+      "type": "object",
+      "required": [
+        "digest",
+        "file"
+      ],
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "file": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "steps"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "personas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "channel": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "stage",
+              "action"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              },
+              "action": {
+                "$ref": "envelope.schema.json#/definitions/localized"
+              },
+              "touchpoint": {
+                "type": "string"
+              },
+              "url": {
+                "type": "string"
+              },
+              "metrics": {
+                "type": "object"
+              },
+              "stimulus": {
+                "type": "object",
+                "description": "simulation inputs, 0–10",
+                "additionalProperties": {
+                  "type": "number"
+                }
+              },
+              "barriers": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "opportunities": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "business_view": {
+                "$ref": "envelope.schema.json#/definitions/localized"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

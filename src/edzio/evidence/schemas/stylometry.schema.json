@@ -1,0 +1,144 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/stylometry.schema.json",
+  "title": "Narrative stylometric profiles of site copy (BRO-201, BRO-208)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "features": {
+      "type": "object"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "site",
+          "rates",
+          "z",
+          "voice"
+        ],
+        "properties": {
+          "site": {
+            "type": "string"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "words": {
+            "type": "integer"
+          },
+          "rates": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "z": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            }
+          },
+          "voice": {
+            "type": "object",
+            "required": [
+              "archetype",
+              "en"
+            ],
+            "properties": {
+              "archetype": {
+                "type": "string"
+              },
+              "pl": {
+                "type": "string"
+              },
+              "en": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          },
+          "provenance": {
+            "$ref": "envelope.schema.json#/definitions/provenance"
+          },
+          "narrative": {
+            "type": "string"
+          },
+          "nearest": {
+            "type": "object",
+            "required": [
+              "site",
+              "delta"
+            ],
+            "properties": {
+              "site": {
+                "type": "string"
+              },
+              "delta": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "delta": {
+      "type": "object",
+      "required": [
+        "vocabulary",
+        "names",
+        "matrix",
+        "order"
+      ],
+      "properties": {
+        "vocabulary": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "matrix": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        },
+        "order": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "additionalProperties": false
+}

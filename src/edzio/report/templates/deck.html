@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="{{ lang|default('pl') }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  /* pequ.dev print style at 16:9. */
+  @page { size: 297mm 167mm; margin: 0; }
+  :root { --black: {{ tokens.color.black }}; --yellow: {{ tokens.color.secondary }}; --pink: {{ tokens.color.primary }}; --grey: rgba(12,12,12,0.62); }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--black); background: #fff; font-family: {{ tokens.serif|safe }}; font-variant-ligatures: none; }
+  h1, h2, .label, th, .note, .big, .contact { font-family: {{ tokens.sans|safe }}; }
+  .s { width: 297mm; height: 167mm; padding: 14mm 18mm 13mm; page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .s:last-child { page-break-after: auto; }
+  .logo { position: absolute; top: 10mm; right: 14mm; width: 11mm; height: 11mm; }
+  .cover .logo { position: static; width: 24mm; height: 24mm; margin-bottom: auto; }
+  .mark { position: absolute; left: 0; top: 17mm; width: 11mm; height: 3mm; background: var(--yellow); }
+  .label { font-size: 7.5pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--pink); margin-bottom: 3mm; }
+  h1 { font-size: 32pt; font-weight: 700; letter-spacing: -0.04686em; line-height: 1.02; margin: 0 0 5mm; position: relative; max-width: 220mm; }
+  .cover h1 .bar { position: absolute; right: -60mm; top: 14pt; width: 50mm; height: 3.6mm; background: var(--yellow); }
+  h2 { font-size: 19pt; font-weight: 700; letter-spacing: -0.03124em; line-height: 1.12; margin: 0 0 6mm; max-width: 235mm; }
+  .sub { font-family: {{ tokens.sans|safe }}; font-size: 14pt; font-weight: 300; margin-bottom: 6mm; }
+  .cols { display: flex; gap: 10mm; flex: 1; min-height: 0; }
+  .cols > div { flex: 1; min-width: 0; }
+  .cols > div.txt { flex: 0.7; }
+  ul { list-style: none; margin: 0; padding: 0; font-size: 12pt; line-height: 1.4; }
+  li { padding-left: 6mm; position: relative; margin-bottom: 2.4mm; }
+  li::before { content: "▩"; position: absolute; left: 0; color: var(--pink); font-family: {{ tokens.sans|safe }}; font-size: 9pt; top: 2pt; }
+  img.fig { width: 100%; max-height: 112mm; object-fit: contain; display: block; }
+  table { border-collapse: collapse; font-size: 9.5pt; width: 100%; }
+  th { text-align: left; font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--black); padding: 1.2mm 2mm; }
+  td { border-bottom: 0.5pt solid #ccc; padding: 1.2mm 2mm; vertical-align: top; }
+  table.wide { font-size: 7.6pt; } table.wide th { font-size: 6pt; letter-spacing: 0.04em; padding: 1.2mm 1.2mm; } table.wide td { padding: 1.2mm 1.2mm; hyphens: auto; }   /* seven columns or more */
+  th:first-child, td:first-child { padding-left: 0; } th:last-child, td:last-child { padding-right: 0; }   /* table text on the body margin */
+  .big { font-size: 44pt; font-weight: 700; letter-spacing: -0.04em; color: var(--pink); line-height: 1; }
+  .big-label { font-size: 11pt; margin: 2mm 0 5mm; }
+  ul.contact { display: flex; gap: 2pt 14pt; font-size: 9pt; margin-top: 4mm; }
+  ul.contact li { padding: 0; } ul.contact li::before { content: none; }
+  ul.contact .label { display: inline; color: var(--black); }
+  ul.contact .label::after { content: "▩"; margin: 0 5pt; }
+  .note { position: absolute; bottom: 6mm; left: 18mm; right: 18mm; font-size: 7pt; color: var(--grey); display: flex; justify-content: space-between; }
+  .contact a { color: inherit; text-decoration: none; }
+  .foot a, .note a, p.links a { color: inherit; text-decoration: none; }
+  p.links { font-size: 8pt; color: var(--grey); margin: 2mm 0 0; }
+  p.links .label { font-size: 7pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pink); margin-right: 3pt; }
+</style>
+</head>
+<body>
+{% macro foot_text() %}{% if footer_links %}{% for l in footer_links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% if not loop.last %} ▩ {% endif %}{% endfor %}{% else %}{{ footer }}{% endif %}{% endmacro %}
+{% macro link_row(links, label) %}{% if links %}<p class="links"><span class="label">{{ label }}</span> {% for l in links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% if not loop.last %} ▩ {% endif %}{% endfor %}</p>{% endif %}{% endmacro %}
+
+{% for s in slides %}
+<section class="s {{ 'cover' if s.cover }}">
+  {% if s.cover %}<img class="logo" src="{{ logo }}" alt="{{ logo_alt|default('Logo pequ.dev') }}">{% else %}<img class="logo" src="{{ logo }}" alt=""><span class="mark"></span>{% endif %}
+  {% if s.kicker %}<div class="label">{{ s.kicker }}</div>{% endif %}
+  {% if s.h1 %}<h1>{{ s.h1 }}{% if s.cover %}<span class="bar"></span>{% endif %}</h1>{% endif %}
+  {% if s.sub %}<div class="sub">{{ s.sub }}</div>{% endif %}
+  {% if s.h2 %}<h2>{{ s.h2 }}</h2>{% endif %}
+  {% if s.cover %}<ul class="contact">{% for c in contact %}<li><span class="label">{{ c[0] }}</span><a href="{{ c[2] }}">{{ c[1] }}</a></li>{% endfor %}</ul>{% endif %}
+  {% if not s.cover %}<div class="cols">
+    {% if s.bullets or s.big %}<div class="{{ 'txt' if s.img or s.table }}">
+      {% if s.big %}<div class="big">{{ s.big }}</div><div class="big-label">{{ s.big_label }}</div>{% endif %}
+      {% if s.bullets %}<ul>{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+    </div>{% endif %}
+    {% if s.img %}<div style="flex:1.8"><img class="fig" src="{{ s.img }}" alt="{{ s.alt }}"></div>{% endif %}
+    {% if s.table %}<div style="flex:1.6"><table{% if s.table.head|length > 6 %} class="wide"{% endif %}><thead><tr>{% for h in s.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>{% for r in s.table.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table></div>{% endif %}
+  </div>{% endif %}
+  {{ link_row(s.links, links_label|default("Case studies")) }}
+  {% if s.source %}<p class="links">{{ s.source }}</p>{% endif %}
+  <div class="note"><span>{{ foot_text() }}</span><span>{{ loop.index }}</span></div>
+</section>
+{% endfor %}
+</body>
+</html>

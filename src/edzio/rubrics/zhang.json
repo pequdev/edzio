@@ -1,0 +1,81 @@
+{
+  "id": "zhang",
+  "title": "Heuristics for medical devices and patient safety (14)",
+  "source": "Zhang, Johnson, Patel, Paige, Kubose 2003, J Biomed Inform 36:23–30",
+  "literature": [
+    "zhang-2003",
+    "nielsen-severity"
+  ],
+  "grade": "C+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 4,
+    "labels": {
+      "0": "not a problem",
+      "1": "cosmetic",
+      "2": "minor",
+      "3": "major",
+      "4": "catastrophe"
+    }
+  },
+  "aggregate": "max",
+  "items": [
+    {
+      "id": "Z1",
+      "label": "Consistency and standards"
+    },
+    {
+      "id": "Z2",
+      "label": "Visibility of system state"
+    },
+    {
+      "id": "Z3",
+      "label": "Match between system and world"
+    },
+    {
+      "id": "Z4",
+      "label": "Minimalist"
+    },
+    {
+      "id": "Z5",
+      "label": "Minimise memory load"
+    },
+    {
+      "id": "Z6",
+      "label": "Informative feedback"
+    },
+    {
+      "id": "Z7",
+      "label": "Flexibility and efficiency"
+    },
+    {
+      "id": "Z8",
+      "label": "Good error messages"
+    },
+    {
+      "id": "Z9",
+      "label": "Prevent errors"
+    },
+    {
+      "id": "Z10",
+      "label": "Clear closure"
+    },
+    {
+      "id": "Z11",
+      "label": "Reversible actions"
+    },
+    {
+      "id": "Z12",
+      "label": "Use users' language"
+    },
+    {
+      "id": "Z13",
+      "label": "Users in control"
+    },
+    {
+      "id": "Z14",
+      "label": "Help and documentation"
+    }
+  ]
+}

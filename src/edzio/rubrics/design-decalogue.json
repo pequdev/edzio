@@ -1,0 +1,71 @@
+{
+  "id": "design-decalogue",
+  "title": "The Design Decalogue: ACHERON's invariants (§ 11.3) as design checks for regulated digital health",
+  "source": "ACHERON whitepaper v17 § 11.3, adapted (BRO-207)",
+  "literature": [
+    "acheron-v17"
+  ],
+  "grade": "M",
+  "scale": {
+    "type": "verdict",
+    "values": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ]
+  },
+  "aggregate": "verdicts",
+  "note": "A check without its input is UNKNOWN, never PASS. Public screens rarely show D3, D5 and D7.",
+  "items": [
+    {
+      "id": "D1",
+      "label": "Temporal causality",
+      "check": "Schedules, reminders and dose times are feasible; no notification refers to an event that has not happened; time zones and travel are handled"
+    },
+    {
+      "id": "D2",
+      "label": "Quantity conservation",
+      "check": "Doses, units and counts agree across screens, exports and notifications"
+    },
+    {
+      "id": "D3",
+      "label": "Chain of custody",
+      "check": "Every patient-reported value keeps its source (manual, device, clinician) through to the clinician's view"
+    },
+    {
+      "id": "D4",
+      "label": "Identity uniqueness",
+      "check": "One patient, one device and one caregiver per role; pairing, profile switches and shared phones are explicit states"
+    },
+    {
+      "id": "D5",
+      "label": "Dwell feasibility",
+      "check": "Flows fit the time a person in that state has: an alarm at night, a clinic visit, a symptom flare"
+    },
+    {
+      "id": "D6",
+      "label": "Equilibrium",
+      "check": "Totals and summaries equal their parts: adherence %, weekly counts, charts against tables"
+    },
+    {
+      "id": "D7",
+      "label": "Non-demolition provenance",
+      "check": "Edits append, never overwrite; design decisions link to the DHF entry and the evidence"
+    },
+    {
+      "id": "D8",
+      "label": "Regulatory compliance",
+      "check": "Intended use, IFU, labelling, UDI, the accessibility statement and use-related risk controls are reachable in the UI"
+    },
+    {
+      "id": "D9",
+      "label": "Data protection",
+      "check": "Consent precedes collection; purposes are separate; data is minimised in notifications and on lock screens"
+    },
+    {
+      "id": "D10",
+      "label": "Interface-cut accounting",
+      "check": "What AI or automation decided is shown as such, with a human override and a log"
+    }
+  ]
+}

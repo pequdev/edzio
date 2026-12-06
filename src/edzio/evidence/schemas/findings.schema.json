@@ -1,0 +1,203 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/findings.schema.json",
+  "title": "Usability findings (BRO-202 to BRO-204)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "site",
+        "page",
+        "severity",
+        "recommendation",
+        "provenance",
+        "state"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "site": {
+          "type": "string"
+        },
+        "page": {
+          "type": "string"
+        },
+        "viewport": {
+          "enum": [
+            "desktop",
+            "mobile",
+            "both"
+          ]
+        },
+        "template": {
+          "type": "string"
+        },
+        "heuristics": {
+          "type": "array",
+          "items": {
+            "pattern": "^H([1-9]|10)$",
+            "type": "string"
+          }
+        },
+        "checklist": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "severity": {
+          "$ref": "envelope.schema.json#/definitions/severity"
+        },
+        "effort": {
+          "enum": [
+            "S",
+            "M",
+            "L"
+          ]
+        },
+        "evidence": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "screenshot": {
+                "type": "string"
+              },
+              "selector": {
+                "type": "string"
+              },
+              "note": {
+                "type": "string"
+              },
+              "invariant": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "recommendation": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "hypothesis": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "mechanisms": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "fluency_gain",
+              "fluency_loss",
+              "peripheral_cue",
+              "transportation",
+              "superego_alarm",
+              "identification",
+              "withdrawal",
+              "defensive_activation"
+            ]
+          }
+        },
+        "votes": {
+          "type": "object",
+          "additionalProperties": {
+            "anyOf": [
+              {
+                "$ref": "envelope.schema.json#/definitions/severity"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "divergence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "eii": {
+          "$ref": "envelope.schema.json#/definitions/eii"
+        },
+        "state": {
+          "$ref": "envelope.schema.json#/definitions/state"
+        },
+        "adversary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "by",
+              "claim",
+              "outcome"
+            ],
+            "properties": {
+              "by": {
+                "enum": [
+                  "samael",
+                  "asmodeus",
+                  "lilith"
+                ]
+              },
+              "claim": {
+                "type": "string"
+              },
+              "outcome": {
+                "enum": [
+                  "upheld",
+                  "refuted",
+                  "merged",
+                  "unresolved"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "duplicates": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "provenance": {
+          "$ref": "envelope.schema.json#/definitions/provenance"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

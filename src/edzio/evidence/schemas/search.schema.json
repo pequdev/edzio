@@ -1,0 +1,77 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/search.schema.json",
+  "title": "Search query run (BRO-202)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "site",
+        "query"
+      ],
+      "properties": {
+        "site": {
+          "type": "string"
+        },
+        "query": {
+          "type": "string"
+        },
+        "intent": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "inflection",
+            "typo",
+            "synonym",
+            "model",
+            "attribute",
+            "question",
+            "english"
+          ]
+        },
+        "results": {
+          "$ref": "envelope.schema.json#/definitions/record"
+        },
+        "autocomplete": {
+          "$ref": "envelope.schema.json#/definitions/record"
+        },
+        "first_screen_relevant": {
+          "$ref": "envelope.schema.json#/definitions/record"
+        },
+        "redirect": {
+          "$ref": "envelope.schema.json#/definitions/record"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

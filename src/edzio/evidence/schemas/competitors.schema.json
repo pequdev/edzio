@@ -1,0 +1,186 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/competitors.schema.json",
+  "title": "Competitor matrix (BRO-201, BRO-208)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    },
+    "segments": {
+      "type": "object",
+      "description": "k-means segments with their stability (BRO-208)",
+      "required": [
+        "k",
+        "features",
+        "groups",
+        "stability"
+      ],
+      "properties": {
+        "k": {
+          "type": "integer"
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "excluded_constant": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "groups": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "members"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "leans_on": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "stability": {
+          "type": "object",
+          "properties": {
+            "seeds_mean_ari": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "bootstrap_mean_ari": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "bootstrap_runs": {
+              "type": "integer"
+            },
+            "threshold": {
+              "type": "number"
+            },
+            "reported": {
+              "type": "boolean"
+            },
+            "by_k": {
+              "type": "object"
+            }
+          }
+        },
+        "lilith_non_discriminating": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "axes": {
+      "type": "object",
+      "description": "positioning-map coordinates per site",
+      "additionalProperties": {
+        "type": "object"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "site",
+        "attributes"
+      ],
+      "properties": {
+        "site": {
+          "type": "string"
+        },
+        "segment": {
+          "type": "string"
+        },
+        "attributes": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "envelope.schema.json#/definitions/record"
+          }
+        },
+        "independent_sources": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "note": {
+          "type": "string"
+        },
+        "conflicts": {
+          "type": "array",
+          "description": "survivorship (§ 5.3.3): the displayed value and every value found",
+          "items": {
+            "type": "object",
+            "required": [
+              "attribute",
+              "displayed",
+              "values"
+            ],
+            "properties": {
+              "attribute": {
+                "type": "string"
+              },
+              "displayed": {},
+              "values": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "$ref": "envelope.schema.json#/definitions/record"
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

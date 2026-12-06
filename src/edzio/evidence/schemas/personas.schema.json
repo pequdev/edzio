@@ -1,0 +1,199 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/personas.schema.json",
+  "title": "Personas (BRO-204 shoppers, BRO-209 buying committees; after ACHERON personas v1)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "H",
+        "D",
+        "U",
+        "M",
+        "origin"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "origin": {
+          "const": "synthetic"
+        },
+        "H": {
+          "type": "object",
+          "required": [
+            "category_knowledge",
+            "digital_literacy",
+            "price_sensitivity",
+            "time_budget_min",
+            "regulatory_focus",
+            "decision_rule"
+          ],
+          "properties": {
+            "category_knowledge": {
+              "$ref": "#/definitions/range10"
+            },
+            "digital_literacy": {
+              "$ref": "#/definitions/range10"
+            },
+            "price_sensitivity": {
+              "$ref": "#/definitions/range10"
+            },
+            "jargon_tolerance": {
+              "$ref": "#/definitions/range10"
+            },
+            "social_proof": {
+              "$ref": "#/definitions/range10"
+            },
+            "risk_aversion": {
+              "$ref": "#/definitions/range10"
+            },
+            "time_budget_min": {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            "regulatory_focus": {
+              "enum": [
+                "promotion",
+                "prevention"
+              ]
+            },
+            "decision_rule": {
+              "enum": [
+                "compensatory",
+                "elimination_by_aspects",
+                "satisficing",
+                "lexicographic"
+              ]
+            },
+            "wish": {
+              "type": "string"
+            },
+            "fear": {
+              "type": "string"
+            },
+            "alarm": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "D": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          }
+        },
+        "U": {
+          "type": "object",
+          "properties": {
+            "job": {
+              "type": "string"
+            },
+            "categories": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "journeys": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "M": {
+          "type": "object",
+          "properties": {
+            "aov_pln": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "installments": {
+              "type": "boolean"
+            },
+            "services_attach": {
+              "type": "boolean"
+            },
+            "frequency": {
+              "type": "string"
+            },
+            "committee_role": {
+              "type": "string"
+            },
+            "deal": {
+              "type": "string"
+            },
+            "buying_cycle": {
+              "type": "string"
+            }
+          },
+          "additionalProperties": false
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "range10": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 10
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[low, high] judgment range on 0–10; the simulation samples inside it"
+    }
+  }
+}

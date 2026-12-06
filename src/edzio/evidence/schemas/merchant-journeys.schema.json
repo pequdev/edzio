@@ -1,0 +1,99 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/merchant-journeys.schema.json",
+  "title": "Synthetic merchant journeys over the ZEOS module map, one per role (BRO-217)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study",
+    "generated_at",
+    "synthetic",
+    "label",
+    "journeys",
+    "mermaid"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "synthetic": {
+      "const": true
+    },
+    "label": {
+      "type": "string",
+      "pattern": "[Ss]ynthetic"
+    },
+    "journeys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "role",
+          "steps"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "role": {
+            "type": "string"
+          },
+          "steps": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "stage",
+                "module",
+                "does",
+                "surface",
+                "register",
+                "system",
+                "system_state"
+              ],
+              "properties": {
+                "stage": {
+                  "type": "string"
+                },
+                "module": {
+                  "type": "string"
+                },
+                "does": {
+                  "type": "string"
+                },
+                "surface": {
+                  "type": "string"
+                },
+                "register": {
+                  "type": "string"
+                },
+                "system": {
+                  "type": "string"
+                },
+                "system_state": {
+                  "enum": [
+                    "observed",
+                    "to verify"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "mermaid": {
+      "type": "string",
+      "pattern": "^flowchart "
+    }
+  }
+}

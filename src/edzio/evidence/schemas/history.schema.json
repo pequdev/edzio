@@ -1,0 +1,114 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/history.schema.json",
+  "title": "Page history from the Internet Archive (BRO-209)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "page",
+          "url",
+          "snapshots"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "page": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "missing": {
+            "type": "string",
+            "description": "why no snapshot list could be read (robots, http status)"
+          },
+          "snapshots": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "timestamp",
+                "original",
+                "instant",
+                "read"
+              ],
+              "properties": {
+                "timestamp": {
+                  "type": "string",
+                  "pattern": "^\\d{14}$"
+                },
+                "original": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string"
+                },
+                "digest": {
+                  "type": "string"
+                },
+                "instant": {
+                  "type": "string"
+                },
+                "read": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "h1": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "h2": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "claims": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "type",
+                      "text"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

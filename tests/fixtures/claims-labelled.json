@@ -1,0 +1,427 @@
+{
+  "_about": "tests/fixtures/claims-labelled.json: the frozen calibration set for edzio.text.claims (BRO-213, shared with BRO-211; whitepaper § 3.4). Each sentence is labelled with the (type, value) claims a careful reader would extract; value null = type only. These first 40 sentences are SYNTHETIC: written for the tests in the style of B2B digital-health copy, not quoted from any vendor. BRO-211 adds real public sentences (short quotes, source URL and date) and reports synthetic and real results apart. Freeze before scoring: never edit labels to fit the extractor. Authoring note: S02 and S17 were relabelled before the freeze for consistency with S23 (years of experience is also a date claim) and with the outcome definition (a measured level with a number counts).",
+  "frozen": "2026-12-02",
+  "origin": "synthetic",
+  "floors": {
+    "regulatory": {
+      "precision": 0.9,
+      "recall": 0.9
+    },
+    "scale": {
+      "precision": 0.85,
+      "recall": 0.85
+    },
+    "outcome": {
+      "precision": 0.8,
+      "recall": 0.75
+    },
+    "date": {
+      "precision": 0.9,
+      "recall": 0.9
+    },
+    "award": {
+      "precision": 0.8,
+      "recall": 0.8
+    },
+    "social_proof": {
+      "precision": 0.8,
+      "recall": 0.75
+    }
+  },
+  "items": [
+    {
+      "id": "S01",
+      "text": "Our team of over 300 professionals works across Europe and the US.",
+      "claims": [
+        [
+          "scale",
+          300
+        ]
+      ]
+    },
+    {
+      "id": "S02",
+      "text": "More than 20 years of experience in regulated software.",
+      "claims": [
+        [
+          "scale",
+          20
+        ],
+        [
+          "date",
+          20
+        ]
+      ]
+    },
+    {
+      "id": "S03",
+      "text": "We support 50+ countries and 100+ programs.",
+      "claims": [
+        [
+          "scale",
+          50
+        ],
+        [
+          "scale",
+          100
+        ]
+      ]
+    },
+    {
+      "id": "S04",
+      "text": "Trusted by 12 clients in pharma and medtech.",
+      "claims": [
+        [
+          "scale",
+          12
+        ],
+        [
+          "social_proof",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "S05",
+      "text": "Up to 2 million patients use apps we built.",
+      "claims": [
+        [
+          "scale",
+          2000000
+        ]
+      ]
+    },
+    {
+      "id": "S06",
+      "text": "Around 40 therapy areas are covered by the platform.",
+      "claims": [
+        [
+          "scale",
+          40
+        ]
+      ]
+    },
+    {
+      "id": "S07",
+      "text": "ISO 13485 certified and IEC 62304 compliant.",
+      "claims": [
+        [
+          "regulatory",
+          "13485"
+        ],
+        [
+          "regulatory",
+          "62304"
+        ]
+      ]
+    },
+    {
+      "id": "S08",
+      "text": "Our QMS follows ISO 14971:2019 and IEC 62366-1.",
+      "claims": [
+        [
+          "regulatory",
+          "14971"
+        ],
+        [
+          "regulatory",
+          "62366-1"
+        ]
+      ]
+    },
+    {
+      "id": "S09",
+      "text": "The platform is HIPAA and GDPR compliant.",
+      "claims": [
+        [
+          "regulatory",
+          "HIPAA"
+        ],
+        [
+          "regulatory",
+          "GDPR"
+        ]
+      ]
+    },
+    {
+      "id": "S10",
+      "text": "Products are CE marked under the MDR.",
+      "claims": [
+        [
+          "regulatory",
+          "CE marked"
+        ],
+        [
+          "regulatory",
+          "MDR"
+        ]
+      ]
+    },
+    {
+      "id": "S11",
+      "text": "A Class IIa medical device app.",
+      "claims": [
+        [
+          "regulatory",
+          "IIa"
+        ]
+      ]
+    },
+    {
+      "id": "S12",
+      "text": "FDA 510(k) clearance was obtained in 2024.",
+      "claims": [
+        [
+          "regulatory",
+          "FDA"
+        ],
+        [
+          "regulatory",
+          "510(k)"
+        ]
+      ]
+    },
+    {
+      "id": "S13",
+      "text": "Security testing follows UL 2900.",
+      "claims": [
+        [
+          "regulatory",
+          "2900"
+        ]
+      ]
+    },
+    {
+      "id": "S14",
+      "text": "Patients saw 30% higher adherence after three months.",
+      "claims": [
+        [
+          "outcome",
+          30
+        ]
+      ]
+    },
+    {
+      "id": "S15",
+      "text": "A 25 percent reduction in readmissions.",
+      "claims": [
+        [
+          "outcome",
+          25
+        ]
+      ]
+    },
+    {
+      "id": "S16",
+      "text": "Users logged doses 2x more often than before.",
+      "claims": [
+        [
+          "outcome",
+          2
+        ]
+      ]
+    },
+    {
+      "id": "S17",
+      "text": "Engagement rose to 74% retention at week 12.",
+      "claims": [
+        [
+          "outcome",
+          74
+        ]
+      ]
+    },
+    {
+      "id": "S18",
+      "text": "We improve patient outcomes every day.",
+      "claims": []
+    },
+    {
+      "id": "S19",
+      "text": "Better adherence, better lives.",
+      "claims": []
+    },
+    {
+      "id": "S20",
+      "text": "Founded in 1986 in Dublin.",
+      "claims": [
+        [
+          "date",
+          1986
+        ]
+      ]
+    },
+    {
+      "id": "S21",
+      "text": "Since 2001 we have built connected devices.",
+      "claims": [
+        [
+          "date",
+          2001
+        ]
+      ]
+    },
+    {
+      "id": "S22",
+      "text": "Established in 1997 as a design office.",
+      "claims": [
+        [
+          "date",
+          1997
+        ]
+      ]
+    },
+    {
+      "id": "S23",
+      "text": "25 years of experience in medical devices.",
+      "claims": [
+        [
+          "scale",
+          25
+        ],
+        [
+          "date",
+          25
+        ]
+      ]
+    },
+    {
+      "id": "S24",
+      "text": "Winner of the Frost & Sullivan Company of the Year award.",
+      "claims": [
+        [
+          "award",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "S25",
+      "text": "Partners include several global pharma companies.",
+      "claims": [
+        [
+          "social_proof",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "S26",
+      "text": "We are working with leading medtech firms.",
+      "claims": [
+        [
+          "social_proof",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "S27",
+      "text": "Our clients include top-20 pharma.",
+      "claims": [
+        [
+          "social_proof",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "S28",
+      "text": "Read more about our approach.",
+      "claims": []
+    },
+    {
+      "id": "S29",
+      "text": "Contact us to book a demo.",
+      "claims": []
+    },
+    {
+      "id": "S30",
+      "text": "We design, build and run digital health solutions.",
+      "claims": []
+    },
+    {
+      "id": "S31",
+      "text": "24/7 support for your patients.",
+      "claims": []
+    },
+    {
+      "id": "S32",
+      "text": "Version 3.2 of the app is out.",
+      "claims": []
+    },
+    {
+      "id": "S33",
+      "text": "Our ISO-aligned processes keep quality high.",
+      "claims": []
+    },
+    {
+      "id": "S34",
+      "text": "Call +353 1 234 5678 for help.",
+      "claims": []
+    },
+    {
+      "id": "S35",
+      "text": "The study enrolled 120 patients across 4 sites.",
+      "claims": [
+        [
+          "scale",
+          120
+        ]
+      ]
+    },
+    {
+      "id": "S36",
+      "text": "Adherence improved by 18% in a 2023 study [1].",
+      "claims": [
+        [
+          "outcome",
+          18
+        ]
+      ]
+    },
+    {
+      "id": "S37",
+      "text": "Since we last spoke, much has changed.",
+      "claims": []
+    },
+    {
+      "id": "S38",
+      "text": "Over 1,500 devices are connected each day.",
+      "claims": [
+        [
+          "scale",
+          1500
+        ]
+      ]
+    },
+    {
+      "id": "S39",
+      "text": "HIPAA, GDPR and CPRA ready hosting.",
+      "claims": [
+        [
+          "regulatory",
+          "HIPAA"
+        ],
+        [
+          "regulatory",
+          "GDPR"
+        ],
+        [
+          "regulatory",
+          "CPRA"
+        ]
+      ]
+    },
+    {
+      "id": "S40",
+      "text": "Delivering 3 times faster time to market.",
+      "claims": [
+        [
+          "outcome",
+          3
+        ]
+      ]
+    }
+  ]
+}

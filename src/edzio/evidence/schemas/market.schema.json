@@ -1,0 +1,119 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/market.schema.json",
+  "title": "Market map: entities, claims with scope, loss rates, history, filings and regulation (BRO-231)",
+  "type": "object",
+  "required": [
+    "study",
+    "read_at",
+    "entities",
+    "claims",
+    "loss_rates",
+    "filings",
+    "regulation"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "read_at": {
+      "type": "string"
+    },
+    "entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "regulator",
+          "served_from_poland",
+          "source"
+        ]
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "page",
+          "scope",
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "claimed",
+              "verified",
+              "scope-mismatch",
+              "contradicted"
+            ]
+          }
+        }
+      }
+    },
+    "loss_rates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "firm",
+          "pct",
+          "page",
+          "via"
+        ],
+        "properties": {
+          "via": {
+            "enum": [
+              "headless",
+              "owner-chrome"
+            ]
+          },
+          "pct": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "history": {
+      "type": "array"
+    },
+    "filings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "firm",
+          "period",
+          "text",
+          "source",
+          "domain",
+          "state"
+        ],
+        "properties": {
+          "state": {
+            "enum": [
+              "verified",
+              "to-verify"
+            ]
+          }
+        }
+      }
+    },
+    "regulation": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "source"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

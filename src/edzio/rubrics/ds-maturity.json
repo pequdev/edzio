@@ -1,0 +1,65 @@
+{
+  "id": "ds-maturity",
+  "title": "Design-system maturity: from a kit to a measured product (BRO-219)",
+  "source": "Sparkbox 2022 survey; Lamine & Cheng 2022; Churchill 2019; DTCG 2025; Frost 2016",
+  "literature": [
+    "lamine-cheng-2022",
+    "dtcg-2025",
+    "sparkbox-2022",
+    "churchill-2019",
+    "frost-2016"
+  ],
+  "grade": "C+N+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 3,
+    "na": true,
+    "labels": {
+      "0": "absent",
+      "1": "ad hoc",
+      "2": "defined",
+      "3": "measured"
+    }
+  },
+  "aggregate": "section_means",
+  "note": "0 absent, 1 ad hoc, 2 defined (written down), 3 measured (a number is kept). From public pages most items are 'na'.",
+  "items": [
+    {
+      "id": "M1",
+      "label": "Tokens in a standard format, with a semantic layer",
+      "section": "maturity",
+      "check": "Tokens exported in one vendor-neutral format; products use semantic names, not raw values"
+    },
+    {
+      "id": "M2",
+      "label": "Component coverage of the product surfaces",
+      "section": "maturity",
+      "check": "The share of surfaces and journeys built from system components is known"
+    },
+    {
+      "id": "M3",
+      "label": "Adoption measured, per layer and surface",
+      "section": "maturity",
+      "check": "Adoption is measured (tokens, components, accessibility) and published with its sample"
+    },
+    {
+      "id": "M4",
+      "label": "Versioning and migration",
+      "section": "maturity",
+      "check": "Releases are versioned; breaking changes ship with a migration path or codemod"
+    },
+    {
+      "id": "M5",
+      "label": "Accessibility built into components",
+      "section": "maturity",
+      "check": "Components meet WCAG 2.2 AA by default and say what the product team still owns"
+    },
+    {
+      "id": "M6",
+      "label": "Platforms served from one source",
+      "section": "maturity",
+      "check": "Web and native platforms take their values from the same token source"
+    }
+  ]
+}

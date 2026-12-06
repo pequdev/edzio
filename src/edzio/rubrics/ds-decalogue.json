@@ -1,0 +1,71 @@
+{
+  "id": "ds-decalogue",
+  "title": "The Design-System Decalogue: ACHERON's invariants (§ 11.3) as checks for a design system (BRO-218, BRO-219)",
+  "source": "ACHERON whitepaper v17 § 11.3, adapted for design systems",
+  "literature": [
+    "acheron-v17"
+  ],
+  "grade": "M",
+  "scale": {
+    "type": "verdict",
+    "values": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ]
+  },
+  "aggregate": "verdicts",
+  "note": "A check without its input is UNKNOWN; from public pages a check can FAIL but never PASS. D4 and D8 run as code in edzio.lenses.ds_decalogue.",
+  "items": [
+    {
+      "id": "D1",
+      "label": "Temporal causality",
+      "check": "deprecations have dates and a path"
+    },
+    {
+      "id": "D2",
+      "label": "Quantity conservation",
+      "check": "one token set across tools and surfaces"
+    },
+    {
+      "id": "D3",
+      "label": "Chain of custody",
+      "check": "token values trace to the brand guideline"
+    },
+    {
+      "id": "D4",
+      "label": "Identity uniqueness",
+      "check": "one component or value per purpose"
+    },
+    {
+      "id": "D5",
+      "label": "Dwell feasibility",
+      "check": "a contribution fits the contributing team's time"
+    },
+    {
+      "id": "D6",
+      "label": "Equilibrium",
+      "check": "every semantic token resolves in every theme"
+    },
+    {
+      "id": "D7",
+      "label": "Non-demolition provenance",
+      "check": "decisions append, breaking changes migrate"
+    },
+    {
+      "id": "D8",
+      "label": "Regulatory compliance",
+      "check": "WCAG 2.2 AA per component, statement reachable"
+    },
+    {
+      "id": "D9",
+      "label": "Data protection",
+      "check": "consent and tracking as system components"
+    },
+    {
+      "id": "D10",
+      "label": "Interface-cut accounting",
+      "check": "AI output shown as such"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  [
+    "timestamp",
+    "original",
+    "statuscode",
+    "digest"
+  ],
+  [
+    "20230105101500",
+    "{{BASE}}/index.html",
+    "200",
+    "AAA"
+  ],
+  [
+    "20240203080000",
+    "{{BASE}}/index.html",
+    "200",
+    "AAA"
+  ],
+  [
+    "20250301120000",
+    "{{BASE}}/index.html",
+    "200",
+    "BBB"
+  ],
+  [
+    "bad"
+  ]
+]

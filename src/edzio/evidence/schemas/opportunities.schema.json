@@ -1,0 +1,95 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/opportunities.schema.json",
+  "title": "Opportunity backlog (BRO-205)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "manifest": {
+      "type": "string",
+      "description": "path of the run manifest"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/item"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "definitions": {
+    "item": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "findings",
+        "lane"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "title": {
+          "$ref": "envelope.schema.json#/definitions/localized"
+        },
+        "theme": {
+          "type": "string"
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "hypothesis": {
+          "type": "string"
+        },
+        "metric": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string"
+        },
+        "ice": {
+          "type": "number"
+        },
+        "rice": {
+          "type": "number"
+        },
+        "eii": {
+          "$ref": "envelope.schema.json#/definitions/eii"
+        },
+        "rank": {
+          "type": "integer"
+        },
+        "rank_stability": {
+          "type": "number",
+          "minimum": -1,
+          "maximum": 1
+        },
+        "lane": {
+          "enum": [
+            "fix_now",
+            "validate_first",
+            "park"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

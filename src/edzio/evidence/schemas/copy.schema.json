@@ -1,0 +1,37 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/copy.schema.json",
+  "title": "Brand copy per broker home page: promise and risk lexicons per 1,000 words and the generic profile (BRO-232, BRO-233)",
+  "type": "object",
+  "required": [
+    "study",
+    "lang",
+    "lexicons",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "lang": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "lexicons": {
+      "type": "object"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "firm",
+          "page"
+        ]
+      }
+    }
+  },
+  "additionalProperties": false
+}

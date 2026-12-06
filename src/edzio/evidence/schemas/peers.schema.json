@@ -1,0 +1,264 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/peers.schema.json",
+  "title": "Peer design systems: public documentation captured, claims backed by verbatim quotes, and the applications they suggest (BRO-221)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study",
+    "generated_at",
+    "scope",
+    "dimensions",
+    "peers",
+    "claims",
+    "matrix",
+    "voids",
+    "applications"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 20
+    },
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "peers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "owner",
+          "group",
+          "pages"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "group": {
+            "enum": [
+              "brands",
+              "merchant",
+              "public",
+              "commerce"
+            ]
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "url",
+                "final_url",
+                "status",
+                "captured_at",
+                "sha256"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "final_url": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "status": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "captured_at": {
+                  "type": "string"
+                },
+                "sha256": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "peer",
+          "dim",
+          "page",
+          "quote",
+          "found",
+          "seen"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Z]{2}[0-9]+$"
+          },
+          "peer": {
+            "type": "string"
+          },
+          "dim": {
+            "type": "string"
+          },
+          "page": {
+            "type": "string",
+            "format": "uri"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 10
+          },
+          "found": {
+            "type": "boolean"
+          },
+          "seen": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "matrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "peer",
+          "dim",
+          "state",
+          "claims"
+        ],
+        "properties": {
+          "peer": {
+            "type": "string"
+          },
+          "dim": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "documented",
+              "not public"
+            ]
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "voids": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "peer",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "peer": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 20
+          }
+        }
+      }
+    },
+    "applications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "claims",
+          "literature",
+          "zds",
+          "roadmap",
+          "finding"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^AP[0-9]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "claims": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "literature": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zds": {
+            "type": "string",
+            "minLength": 20
+          },
+          "roadmap": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^R[0-9]+$"
+            }
+          },
+          "finding": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

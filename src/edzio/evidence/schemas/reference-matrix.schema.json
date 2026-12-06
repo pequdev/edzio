@@ -1,0 +1,248 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/reference-matrix.schema.json",
+  "title": "Reference matrix: source documents read against a theme list and the studied business's themes and surfaces, backed by verbatim quotes (BRO-216, BRO-230)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "source",
+    "requirements",
+    "items",
+    "coverage"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string"
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "kind"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "must",
+              "duty"
+            ]
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "lenses": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "case",
+          "statement",
+          "evidence",
+          "ad",
+          "strength",
+          "support_state",
+          "numbers",
+          "unbacked"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "case": {
+            "type": "string"
+          },
+          "lens": {
+            "type": "string"
+          },
+          "statement": {
+            "type": "string"
+          },
+          "use": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "ptr",
+                "quote",
+                "found"
+              ],
+              "properties": {
+                "ptr": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "found": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "ad": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zds": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "zeos": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "strength": {
+            "enum": [
+              "direct",
+              "analogous",
+              "stretch"
+            ]
+          },
+          "support_state": {
+            "enum": [
+              "support_for",
+              "support_against",
+              "both",
+              "neither"
+            ]
+          },
+          "numbers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unbacked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "surfaces": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "themes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "state",
+          "rows"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "direct",
+              "analogous",
+              "stretch",
+              "void"
+            ]
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

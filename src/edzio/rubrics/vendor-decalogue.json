@@ -1,0 +1,65 @@
+{
+  "id": "vendor-decalogue",
+  "title": "The regulated-vendor Decalogue for websites",
+  "source": "ACHERON whitepaper v17 § 11.3 and § 13.1, adapted (BRO-207)",
+  "literature": [
+    "acheron-v17"
+  ],
+  "grade": "M",
+  "scale": {
+    "type": "verdict",
+    "values": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ]
+  },
+  "aggregate": "verdicts",
+  "items": [
+    {
+      "id": "V1",
+      "label": "Claims consistent across pages",
+      "check": "Numbers and certifications agree on every page where they appear (consistency report)"
+    },
+    {
+      "id": "V2",
+      "label": "Certifications backed",
+      "check": "Each certification names the body or a certificate number, or is found in a public register"
+    },
+    {
+      "id": "V3",
+      "label": "Outcomes sourced",
+      "check": "Outcome claims carry a number and a source the reader can follow"
+    },
+    {
+      "id": "V4",
+      "label": "Accessible documents",
+      "check": "Downloadable PDFs are tagged, titled and announced as PDFs"
+    },
+    {
+      "id": "V5",
+      "label": "Consent before tracking",
+      "check": "No analytics or marketing cookie is set before consent"
+    },
+    {
+      "id": "V6",
+      "label": "Accessibility statement",
+      "check": "An accessibility statement exists (EAA, WCAG 2.2 AA)"
+    },
+    {
+      "id": "V7",
+      "label": "Contact path per buyer role",
+      "check": "Pharma, medtech, partner, candidate and press each reach a named path"
+    },
+    {
+      "id": "V8",
+      "label": "Dated evidence",
+      "check": "Case studies and news carry dates, so readers can judge recency"
+    },
+    {
+      "id": "V9",
+      "label": "Intended-use clarity",
+      "check": "Product and platform pages state what is and is not a medical device, and its class where it is"
+    }
+  ]
+}

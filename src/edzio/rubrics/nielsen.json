@@ -1,0 +1,65 @@
+{
+  "id": "nielsen",
+  "title": "Nielsen's 10 usability heuristics with severity 0–4",
+  "source": "Nielsen 1994; NN/g",
+  "literature": [
+    "nielsen-1994",
+    "nielsen-severity"
+  ],
+  "grade": "C+P",
+  "scale": {
+    "type": "ordinal",
+    "min": 0,
+    "max": 4,
+    "labels": {
+      "0": "not a problem",
+      "1": "cosmetic",
+      "2": "minor",
+      "3": "major",
+      "4": "catastrophe"
+    }
+  },
+  "aggregate": "max",
+  "items": [
+    {
+      "id": "N1",
+      "label": "Visibility of system status"
+    },
+    {
+      "id": "N2",
+      "label": "Match between system and the real world"
+    },
+    {
+      "id": "N3",
+      "label": "User control and freedom"
+    },
+    {
+      "id": "N4",
+      "label": "Consistency and standards"
+    },
+    {
+      "id": "N5",
+      "label": "Error prevention"
+    },
+    {
+      "id": "N6",
+      "label": "Recognition rather than recall"
+    },
+    {
+      "id": "N7",
+      "label": "Flexibility and efficiency of use"
+    },
+    {
+      "id": "N8",
+      "label": "Aesthetic and minimalist design"
+    },
+    {
+      "id": "N9",
+      "label": "Help users recognise, diagnose and recover from errors"
+    },
+    {
+      "id": "N10",
+      "label": "Help and documentation"
+    }
+  ]
+}

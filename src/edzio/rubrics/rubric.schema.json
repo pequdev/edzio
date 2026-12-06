@@ -1,0 +1,146 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/rubric.schema.json",
+  "title": "An EDZIO rubric: items, a scale and an aggregate, with its source and grade (BRO-213)",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "source",
+    "literature",
+    "grade",
+    "scale",
+    "aggregate",
+    "items"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "minLength": 5
+    },
+    "literature": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9-]+$"
+      },
+      "description": "keys in the graded literature register (data/research/<study>/literature.json, BRO-211)"
+    },
+    "grade": {
+      "type": "string",
+      "pattern": "^(A|B|C|WP|N|P|M)(\\+(A|B|C|WP|N|P|M))*$",
+      "description": "the grades of the `literature` entries, strongest first, joined with +"
+    },
+    "note": {
+      "type": "string"
+    },
+    "scale": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "ordinal",
+            "nominal",
+            "verdict"
+          ]
+        },
+        "min": {
+          "type": "number"
+        },
+        "max": {
+          "type": "number"
+        },
+        "na": {
+          "type": "boolean"
+        },
+        "values": {
+          "type": "array"
+        },
+        "labels": {
+          "type": "object"
+        }
+      },
+      "if": {
+        "properties": {
+          "type": {
+            "const": "ordinal"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "min",
+          "max"
+        ]
+      },
+      "else": {
+        "required": [
+          "values"
+        ]
+      }
+    },
+    "aggregate": {
+      "enum": [
+        "max",
+        "section_means",
+        "count",
+        "count_complex",
+        "section_counts",
+        "verdicts",
+        "single"
+      ]
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "quality_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "section": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

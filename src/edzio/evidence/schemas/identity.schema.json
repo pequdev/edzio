@@ -1,0 +1,184 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/identity.schema.json",
+  "title": "Identity hypotheses as an overlay (BRO-208, ACHERON § 9.6.1): nodes are never merged",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "nodes",
+    "links"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "kind"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9-]+$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "organisation",
+              "product",
+              "brand"
+            ]
+          },
+          "sites": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source",
+          "target",
+          "relation",
+          "valid_from",
+          "valid_to",
+          "evidence_for",
+          "evidence_against",
+          "alternatives",
+          "support",
+          "meaning"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "relation": {
+            "enum": [
+              "renamed_to",
+              "acquired_by",
+              "division_of",
+              "product_of",
+              "spun_out_of"
+            ]
+          },
+          "valid_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "null = unknown, never the epoch"
+          },
+          "valid_to": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_for": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "family",
+                "domain"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "evidence_against": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "url",
+                "family",
+                "domain"
+              ],
+              "properties": {
+                "url": {
+                  "type": "string"
+                },
+                "family": {
+                  "type": "string"
+                },
+                "domain": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string"
+            }
+          },
+          "support": {
+            "enum": [
+              "support_for",
+              "support_against",
+              "conflicting",
+              "neither"
+            ]
+          },
+          "meaning": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

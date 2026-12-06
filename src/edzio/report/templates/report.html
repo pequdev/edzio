@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="{{ lang|default('pl') }}">
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+<style>
+  /* pequ.dev print style: Helvetica headings with tight tracking, Times
+     body, yellow separator bars to the paper's edge, small uppercase letter-spaced labels, pink accents, ▩. */
+  @page { size: A4; margin: 0; }
+  :root { --black: {{ tokens.color.black }}; --yellow: {{ tokens.color.secondary }}; --pink: {{ tokens.color.primary }}; --grey: rgba(12,12,12,0.62); }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { margin: 0; color: var(--black); background: #fff; font-family: {{ tokens.serif|safe }}; font-size: 10.5pt; line-height: 1.42; font-variant-ligatures: none; }
+  h1, h2, h3, .label, .sans, th, .foot, .contact, figcaption { font-family: {{ tokens.sans|safe }}; }
+  a { color: inherit; text-decoration: underline; text-decoration-color: var(--pink); text-underline-offset: 1.5pt; }
+  .page { width: 210mm; min-height: 297mm; padding: 22mm 18mm 22mm; page-break-after: always; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .logo { width: 16mm; height: 16mm; display: block; }
+  .cover { display: flex; flex-direction: column; }
+  .cover .logo { width: 22mm; height: 22mm; }
+  .cover .spacer { flex: 1; }
+  .cover h1 { font-size: 34pt; font-weight: 700; letter-spacing: -0.04686em; line-height: 1.02; margin: 0 0 8mm; position: relative; padding-right: 30mm; }
+  .cover .bar { position: absolute; right: -18mm; top: 12pt; width: 42mm; height: 3.6mm; background: var(--yellow); }
+  .headline { font-family: {{ tokens.sans|safe }}; font-size: 15pt; font-weight: 300; letter-spacing: -0.01em; margin: 0 0 10mm; }
+  .label { font-size: 7pt; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; }
+  .kicker { color: var(--pink); margin-bottom: 4mm; }
+  ul.contact { list-style: none; padding: 0; margin: 6mm 0 0; display: flex; flex-wrap: wrap; gap: 2pt 14pt; font-size: 9pt; }
+  ul.contact .label::after { content: "▩"; margin: 0 5pt; font-size: 8pt; }
+  .meta { color: var(--grey); font-size: 8.5pt; margin-top: 3mm; }
+  h2 { display: inline-block; font-size: 17pt; font-weight: 700; letter-spacing: -0.03124em; line-height: 1.1; margin: 0 0 6mm; padding-bottom: 2pt; border-bottom: 3px solid var(--yellow); }
+  .mark { position: absolute; left: 0; top: 24mm; width: 12mm; height: 3.2mm; background: var(--yellow); }
+  h3 { font-size: 11.5pt; font-weight: 700; letter-spacing: -0.02em; margin: 5mm 0 1.5mm; }
+  p { margin: 0 0 2.6mm; }
+  ul.dots { list-style: none; padding: 0; margin: 0 0 3mm; }
+  ul.dots li { padding-left: 5mm; position: relative; margin-bottom: 1.6mm; }
+  ul.dots li::before { content: "▩"; position: absolute; left: 0; color: var(--pink); font-family: {{ tokens.sans|safe }}; font-size: 8pt; top: 1pt; }
+  table { width: 100%; border-collapse: collapse; font-size: 9pt; margin: 2mm 0 4mm; }
+  th { text-align: left; font-size: 7pt; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; border-bottom: 2px solid var(--black); padding: 1.5mm 2mm; }
+  td { border-bottom: 0.5pt solid #ccc; padding: 1.5mm 2mm; vertical-align: top; }
+  table.wide { font-size: 7.6pt; } table.wide th { font-size: 6pt; letter-spacing: 0.04em; padding: 1.2mm 1.2mm; } table.wide td { padding: 1.2mm 1.2mm; hyphens: auto; }   /* seven columns or more */
+  th:first-child, td:first-child { padding-left: 0; } th:last-child, td:last-child { padding-right: 0; }   /* table text on the body margin */
+  figure { margin: 3mm 0; } figure img { width: 100%; } figcaption { font-size: 7.5pt; color: var(--grey); margin-top: 1mm; }
+  .note { color: var(--grey); font-size: 8.5pt; }
+  .qa { margin-bottom: 4mm; }
+  .qa .q { font-family: {{ tokens.sans|safe }}; font-weight: 700; font-size: 10pt; letter-spacing: -0.01em; }
+  .qa .who { color: var(--pink); }
+  .foot { position: absolute; bottom: 10mm; left: 18mm; right: 18mm; font-size: 7pt; color: var(--grey); display: flex; justify-content: space-between; letter-spacing: 0.02em; }
+  .foot a, .note a, p.links a { color: inherit; text-decoration: none; }
+  p.links { font-size: 8pt; color: var(--grey); margin: 2mm 0 0; }
+  p.links .label { font-size: 7pt; letter-spacing: 0.06em; text-transform: uppercase; color: var(--pink); margin-right: 3pt; }
+</style>
+</head>
+<body>
+{% macro foot_text() %}{% if footer_links %}{% for l in footer_links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% if not loop.last %} ▩ {% endif %}{% endfor %}{% else %}{{ footer }}{% endif %}{% endmacro %}
+{% macro link_row(links, label) %}{% if links %}<p class="links"><span class="label">{{ label }}</span> {% for l in links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% if not loop.last %} ▩ {% endif %}{% endfor %}</p>{% endif %}{% endmacro %}
+
+<section class="page cover">
+  <img class="logo" src="{{ logo }}" alt="{{ logo_alt|default('Logo pequ.dev') }}">
+  <div class="spacer"></div>
+  <div class="label kicker">{{ kicker }}</div>
+  <h1>{{ title }}<span class="bar"></span></h1>
+  <div class="headline">{{ subtitle }}</div>
+  <ul class="contact">{% for c in contact %}<li><span class="label">{{ c[0] }}</span><a href="{{ c[2] }}">{{ c[1] }}</a></li>{% endfor %}</ul>
+  <div class="meta">{{ author }} ▩ {{ date }}</div>
+</section>
+{% for s in sections %}
+<section class="page">
+  <span class="mark"></span>
+  <h2>{{ s.title }}</h2>
+  {% for p in s.paragraphs or [] %}<p>{{ p }}</p>{% endfor %}
+  {% if s.bullets %}<ul class="dots">{% for b in s.bullets %}<li>{{ b }}</li>{% endfor %}</ul>{% endif %}
+  {% for q in s.qa or [] %}<div class="qa"><div class="q"><span class="who">{{ q.who }}</span> ▩ {{ q.q }}</div><p>{{ q.a }}</p><p class="note">{{ check_label|default("Jak to sprawdzę") }}: {{ q.check }}</p></div>{% endfor %}
+  {% if s.table %}<table{% if s.table.head|length > 6 %} class="wide"{% endif %}><thead><tr>{% for h in s.table.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in s.table.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% endif %}
+  {% for f in s.figures or [] %}<figure><img src="{{ f.src }}" alt="{{ f.alt }}"><figcaption>{{ f.caption }}</figcaption></figure>{% endfor %}
+  {% for t in s.tables or [] %}{% if t.title %}<h3>{{ t.title }}</h3>{% endif %}<table{% if t.head|length > 6 %} class="wide"{% endif %}><thead><tr>{% for h in t.head %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+    <tbody>{% for row in t.rows %}<tr>{% for c in row %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</tbody></table>{% endfor %}
+  {% if s.note %}<p class="note">{{ s.note }}</p>{% endif %}
+  {{ link_row(s.links, links_label|default("Case studies")) }}
+  <div class="foot"><span>{{ foot_text() }}</span><span class="num">{{ loop.index + 1 }}</span></div>
+</section>
+{% endfor %}
+</body>
+</html>

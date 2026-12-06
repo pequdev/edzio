@@ -1,0 +1,70 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/consent.schema.json",
+  "title": "Consent as a first-time visitor meets it: box shown, the platform's record before any choice, trackers set (BRO-232)",
+  "type": "object",
+  "required": [
+    "study",
+    "visitor",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "visitor": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "url",
+          "viewport",
+          "measured_at",
+          "box",
+          "record",
+          "trackers"
+        ],
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "viewport": {
+            "enum": [
+              "desktop",
+              "mobile"
+            ]
+          },
+          "measured_at": {
+            "type": "string"
+          },
+          "error": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "box": {
+            "type": [
+              "object",
+              "null"
+            ]
+          },
+          "record": {
+            "type": "object"
+          },
+          "trackers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

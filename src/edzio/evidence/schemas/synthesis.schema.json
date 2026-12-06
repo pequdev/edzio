@@ -1,0 +1,384 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/synthesis.schema.json",
+  "title": "Synthesis (BRO-212): snapshot digest, Design Decalogue, audience tensors, registers",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study",
+    "generated_at",
+    "snapshot",
+    "one_liner",
+    "explain_back",
+    "decalogue",
+    "audiences",
+    "decisions",
+    "acceptance",
+    "caveats",
+    "qa",
+    "open",
+    "predictions"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "digest",
+        "files"
+      ],
+      "properties": {
+        "digest": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        },
+        "files": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^sha256:[0-9a-f]{64}$"
+          }
+        }
+      }
+    },
+    "one_liner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "explain_back": {
+      "type": "string",
+      "minLength": 1
+    },
+    "rungs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "decalogue": {
+      "type": "array",
+      "minItems": 10,
+      "maxItems": 10,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "invariant",
+              "check",
+              "benchmark"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^D([1-9]|10)$"
+              },
+              "invariant": {
+                "type": "string",
+                "minLength": 1
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "benchmark": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "required": [
+              "id",
+              "check",
+              "state",
+              "evidence"
+            ],
+            "description": "Trading-Surface Decalogue (BRO-232): the subject's state, its evidence and, where a peer check matches, the peer benchmark's states",
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^T([1-9]|10)$"
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "state": {
+                "enum": [
+                  "PASS",
+                  "FAIL",
+                  "UNKNOWN"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              },
+              "peers": {
+                "type": "object",
+                "required": [
+                  "check",
+                  "states"
+                ],
+                "properties": {
+                  "check": {
+                    "type": "string"
+                  },
+                  "states": {
+                    "type": "object"
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "vision": {
+      "description": "Optional multi-year outlook the plan sits in (BRO-220): one entry per horizon.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "horizon",
+          "text"
+        ],
+        "properties": {
+          "horizon": {
+            "type": "string",
+            "minLength": 1
+          },
+          "text": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "audiences": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "minutes",
+          "anchor",
+          "wish",
+          "fear",
+          "alarm",
+          "tensor",
+          "slides"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "anchor": {
+            "type": "string",
+            "minLength": 1
+          },
+          "H": {
+            "type": "object"
+          },
+          "wish": {
+            "type": "string",
+            "minLength": 1
+          },
+          "fear": {
+            "type": "string",
+            "minLength": 1
+          },
+          "alarm": {
+            "type": "string",
+            "minLength": 1
+          },
+          "hears": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "slides": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "tensor": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "fluency",
+                "deepest_fluent_rung"
+              ],
+              "properties": {
+                "fluency": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4
+                },
+                "deepest_fluent_rung": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "decision",
+          "why"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "decision": {
+            "type": "string",
+            "minLength": 1
+          },
+          "why": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "acceptance": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "done",
+              "open"
+            ]
+          }
+        }
+      }
+    },
+    "caveats": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "qa": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "who",
+          "q",
+          "a",
+          "check"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "who": {
+            "type": "string",
+            "minLength": 1
+          },
+          "q": {
+            "type": "string",
+            "minLength": 1
+          },
+          "a": {
+            "type": "string",
+            "minLength": 1
+          },
+          "check": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "open": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "item",
+          "ticket",
+          "status"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "item": {
+            "type": "string",
+            "minLength": 1
+          },
+          "ticket": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "predictions": {
+      "type": "object",
+      "required": [
+        "file",
+        "frozen"
+      ],
+      "properties": {
+        "file": {
+          "type": "string"
+        },
+        "frozen": {
+          "type": "string",
+          "pattern": "^sha256:[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

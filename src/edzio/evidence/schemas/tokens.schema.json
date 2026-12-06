@@ -1,0 +1,218 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/tokens.schema.json",
+  "title": "Observed design tokens per public surface, relations between surfaces, adoption states and the Design-System Decalogue (BRO-218)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "surfaces",
+    "relations",
+    "decalogue"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "surfaces": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "brand",
+          "url",
+          "viewport",
+          "architecture",
+          "palette",
+          "fonts",
+          "radii",
+          "adoption"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "brand": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "viewport": {
+            "type": "string"
+          },
+          "via": {
+            "enum": [
+              "headless",
+              "owner-chrome"
+            ]
+          },
+          "architecture": {
+            "type": "object"
+          },
+          "palette": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "fonts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "radii": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "axe": {
+            "type": "object"
+          },
+          "accessibility_statement": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "adoption": {
+            "type": "object",
+            "required": [
+              "state",
+              "evidence"
+            ],
+            "properties": {
+              "state": {
+                "enum": [
+                  "adopted",
+                  "partly",
+                  "separate",
+                  "unknown"
+                ]
+              },
+              "evidence": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "relations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "a",
+          "b",
+          "shared",
+          "similar",
+          "distinct",
+          "jaccard",
+          "fonts_shared"
+        ],
+        "properties": {
+          "a": {
+            "type": "string"
+          },
+          "b": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "similar": {
+            "type": "array"
+          },
+          "distinct": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "jaccard": {
+            "type": "number"
+          },
+          "fonts_shared": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "text",
+          "via"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "via": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "decalogue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "check",
+          "state",
+          "evidence"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string"
+          },
+          "state": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNKNOWN"
+            ]
+          },
+          "evidence": {
+            "type": "string"
+          },
+          "scope": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  }
+}

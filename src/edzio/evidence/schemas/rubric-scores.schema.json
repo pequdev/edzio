@@ -1,0 +1,88 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/rubric-scores.schema.json",
+  "title": "Rubric scores with per-lens votes, EII and Krippendorff's alpha (BRO-207)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "items"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "target",
+          "rubric",
+          "result",
+          "origin"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "rubric": {
+            "enum": [
+              "nielsen",
+              "zhang",
+              "mars",
+              "nasss",
+              "psd",
+              "bct",
+              "nice-tier",
+              "design-decalogue",
+              "vendor-decalogue"
+            ]
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "origin": {
+            "enum": [
+              "observed",
+              "extracted",
+              "inferred",
+              "synthetic"
+            ]
+          },
+          "result": {
+            "type": "object",
+            "required": [
+              "items",
+              "aggregate"
+            ],
+            "properties": {
+              "items": {
+                "type": "object"
+              },
+              "aggregate": {},
+              "alpha": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
