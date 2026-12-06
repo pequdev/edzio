@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from pathlib import Path
 
 from edzio import rubrics
 from edzio.evidence.envelope import now
@@ -51,6 +52,16 @@ def claim_scores(items: list[dict]) -> dict:
     return out
 
 
+def _label(path: Path) -> str:
+    """Where the labelled set lives, as recorded in the study data: relative to the host repository, or to the
+    engine for its bundled set, so the record (and every snapshot digest over it) doesn't depend on the machine."""
+    path = Path(path).resolve()
+    for base, prefix in ((ROOT, ""), (TOOLKIT, "edzio:")):
+        if path.is_relative_to(base):
+            return prefix + str(path.relative_to(base))
+    return path.name
+
+
 def extractor(path=CLAIMS_SET) -> dict:
     fix = json.loads(path.read_text())
     origin = lambda i: i.get("origin", fix.get("origin", "synthetic"))   # noqa: E731
@@ -64,7 +75,7 @@ def extractor(path=CLAIMS_SET) -> dict:
                 if floor and r[m] is not None and r[m] < floor[m]:
                     low.append(f"{o}/{t} {m}")
         by_origin[o] = res
-    return {"set": str(path.relative_to(ROOT)), "frozen": fix["frozen"], "n": len(fix["items"]),
+    return {"set": _label(path), "frozen": fix["frozen"], "n": len(fix["items"]),
             "by_origin": by_origin, "below_floor": low, "meets_floors": not low}
 
 
@@ -91,10 +102,11 @@ def agreement(coding: dict | None) -> dict:
     return {"status": "computed", "samples": out}
 
 
-def build(study: str) -> dict:
+def build(study: str, claims_set: Path = CLAIMS_SET) -> dict:
+    """`claims_set`: the frozen labelled set; a study may pass its own frozen copy."""
     coded = DATA / study / "coding.json"
     coding = json.loads(coded.read_text()) if coded.exists() else None
     return {"study": study, "generated_at": now(),
             "note": "Calibration (§ 3.4): the claim extractor on the frozen labelled set, and agreement on the "
                     "double-coded sample as Krippendorff's α with its inputs. α ≥ .800 reliable, ≥ .667 tentative.",
-            "extractor": extractor(), "agreement": agreement(coding)}
+            "extractor": extractor(claims_set), "agreement": agreement(coding)}
