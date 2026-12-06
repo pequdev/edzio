@@ -140,3 +140,9 @@ def test_evidence_never_publishes_the_note_a_number_was_read_from():
     records = {"f.json": b'{"items": [{"id": "a", "note": "private wording: 18 pages"}]}'}
     ev = public.evidence(supported("pages", 18, "f.json:items[id=a].note"), records)
     assert "value" not in ev[0] and ev[0]["path"] == "items[id=a].note"
+
+
+def test_evidence_takes_the_url_of_the_record_the_path_ends_at():
+    records = {"d.json": b'{"items": [{"url": "https://example.com/page", "values": {"loss": "74"}}]}'}
+    ev = public.evidence(supported("x", 1, "d.json:items[0]"), records)
+    assert ev[0]["url"] == "https://example.com/page" and ev[0]["count"] == 2

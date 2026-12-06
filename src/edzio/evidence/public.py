@@ -196,7 +196,8 @@ def evidence(claim: dict, records: dict[str, bytes]) -> list[dict]:
         except (KeyError, IndexError, TypeError, ValueError) as e:
             raise ValueError(f"{claim['id']}: {ref} does not resolve ({e})") from e
         node = trail[-1]
-        url = next((n["url"] for n in reversed(trail[:-1]) if isinstance(n, dict) and isinstance(n.get("url"), str)
+        # The nearest address: the record the path ends at, when it carries one, else the closest enclosing one
+        url = next((n["url"] for n in reversed(trail) if isinstance(n, dict) and isinstance(n.get("url"), str)
                     and n["url"].startswith("https://")), None)
         item = {"file": name, "path": path, "sha256": hashlib.sha256(records[name]).hexdigest()}
         if isinstance(node, (list, dict)):
