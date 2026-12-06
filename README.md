@@ -1,3 +1,7 @@
+<p align="center"><img src="docs/assets/edzio-header.jpg" alt="A pixel-art researcher in front of a lime card of manifolds, vectors and formulas, one symbol hidden under a magenta bar" width="100%"></p>
+
+<p><img src="docs/assets/edzio-logo.svg" alt="E.D.Z.I.O. logo: black pixel letters on lime, with a magenta bar" width="200"></p>
+
 # EDZIO
 
 **E.D.Z.I.O.: Experience Diagnostics & Zero-trust Inference Orchestrator.** An evidence-first engine for UX,
@@ -141,3 +145,6 @@ Rules carried over:
 
 Code: [MIT](LICENSE). The ACHERON whitepaper in `docs/acheron/` is not covered by the MIT licence; see
 [`docs/acheron/README.md`](docs/acheron/README.md).
+
+The EDZIO name, logo and header graphic (`docs/assets/`) are © 2026 pequ.dev, all rights reserved, and are not
+covered by the MIT licence.
