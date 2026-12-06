@@ -1,0 +1,94 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/public-claims-allow.schema.json",
+  "title": "Allow-list for the public claim set (pequdev/edzio#1): the claims a reviewer approved for publication, each with the sentence of the public edition that states it",
+  "type": "object",
+  "required": [
+    "study",
+    "publication",
+    "reviewed",
+    "items"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "publication": {
+      "$ref": "#/definitions/publication"
+    },
+    "reviewed": {
+      "type": "object",
+      "required": [
+        "by",
+        "at"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "by": {
+          "type": "string",
+          "description": "a role, never a person's name (§ 10.8)"
+        },
+        "at": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "quote"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "a claim id in the study's report-claims.json"
+          },
+          "quote": {
+            "type": "string",
+            "minLength": 12,
+            "description": "verbatim from the public edition; must state the claim's value"
+          },
+          "check": {
+            "type": "string",
+            "description": "the label shown for the claim; defaults to the claim's subject"
+          },
+          "text": {
+            "type": "string",
+            "minLength": 12,
+            "description": "the reviewer's plain wording, shown instead of the quote when the quote is a table row; the quote stays the evidence"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "publication": {
+      "type": "object",
+      "required": [
+        "url",
+        "pdf"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://"
+        },
+        "pdf": {
+          "type": "string",
+          "description": "the public edition's file name, inside the study's documents/public/ (no path)",
+          "pattern": "^[^/\\\\]+\\.pdf$"
+        }
+      }
+    }
+  }
+}
