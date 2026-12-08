@@ -83,18 +83,29 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `capture/robots.py` | The one robots.txt decision both capture paths use |
 | `capture/crawl.py`, `capture/extract.py` | Sitemap sampling; JSON-LD and microdata, products and offers, breadcrumbs, links |
 | `capture/bridge.py`, `capture/js/` | The localhost bridge (token and origin allowlist) and the in-page extractors for captures in the researcher's own Chrome |
+| `capture/appstore.py` | Public app-store listings: Apple through the iTunes Lookup API at the root path and the listing page (robots.txt disallows search, `/*/lookup?` and the review feeds, so neither is used); release cadence |
+| `capture/history.py` | A page's public history from the Internet Archive: CDX snapshots, one per year, read through `fetch.py` |
 | `text/nlp.py` | Polish lemmas, fuzzy matching, TF-IDF, k-means |
 | `text/locales/` | Language packs (`pl`, `en`): stylometry features, function words, jargon |
 | `text/stylometry.py` | Feature profiles per language and Burrows' Delta between texts |
 | `text/readability.py` | Readability (textstat), the text-integrity gate (ported from acheron `text_integrity.py`), plain-language proxies for PEMAT and CDC CCI |
 | `text/claims.py` | Rule-based claim extraction and typing (regulatory, scale, outcome, award, social proof, date), evidence density |
 | `text/patterns.py` | Design-pattern detection, also compiled to one in-page line |
+| `text/readable.py` | The readable text of a captured page: headings, paragraphs, lists, tables, quotes, captions; no navigation, forms or hidden nodes |
+| `text/sanitise.py` | Masking before storage: emails, phone numbers, handles, links and names leave user-written text before it is kept (§ 10.8) |
 | `evidence/envelope.py`, `evidence/manifest.py` | Record envelope (origin stage, typed missingness, provenance); run manifest (inputs, digests, versions, git commit) |
 | `evidence/ledger.py` | The bitemporal claim ledger: valid and transaction time, day intervals, append-only versions, `as_of` views, four support states (acheron `clocks.py`, § 4.1.2, § 9.3.1) |
 | `evidence/consistency.py` | Difference constraints, negative cycles, minimal inconsistent subsets with W stated, precision gaps (§ 4.4.2, § 7.3.2) |
+| `evidence/literature.py` | The graded literature register (A/B/C/WP, N, P, M; Appendix H columns); rubrics cite it by key |
+| `evidence/identity.py` | Identity hypotheses as an overlay: names that may denote one organisation are never merged (§ 9.6.1) |
+| `evidence/matrix.py` | The reference matrix: source documents read against themes; a row is backed only by quotes found verbatim |
+| `evidence/public.py` | The public claim set: nothing leaves by default; `edzio export-public <study>` writes the claims a public edition shows |
 | `evidence/validate.py`, `evidence/schemas/` | JSON Schemas (draft-07), `contract.json` (file → schema), `study.schema.json` |
 | `analysis/ia.py`, `analysis/score.py`, `analysis/findings.py` | Category trees as graphs; Nielsen severity, ICE, RICE; one builder for finding records |
-| `rubrics/` | Rubrics as data (Nielsen, Zhang, MARS, NASSS, PSD, BCT, NICE tier, the Design and vendor Decalogues); scoring, EII per item, Krippendorff's α |
+| `analysis/calibration.py` | Calibration figures: the claim extractor's precision, recall and specificity on a frozen labelled set (§ 3.4) |
+| `analysis/costs.py`, `analysis/disclosure.py` | The total cost of an example trade from public pages only (an unpublished part makes the total UNKNOWN); the risk warning judged PASS, FAIL or UNKNOWN |
+| `analysis/tokens.py`, `analysis/components.py` | Observed design tokens (architecture, palette, type, radii, relations between brands) and component fingerprints with the UI-copy register |
+| `rubrics/` | Rubrics as data (Nielsen, Zhang, MARS, NASSS, PSD, BCT, NICE tier, the Design-System, Trading-Surface, vendor and Agent Decalogues); scoring, EII per item, Krippendorff's α |
 | `report/render.py`, `report/templates/` | Jinja2 → HTML → A4 PDF in Chrome, styled from a tokens file (the host's, or the bundled one) |
 | `run.py` | The study runner: `edzio run <study> list\|all\|<step>`; `study.yaml` checked against its schema |
 | `util.py` | `slug`, `origin`, and `write_doc`, which validates a curated file against its schema before writing it |
@@ -113,6 +124,9 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `evidence.py` | § 3.2.2, § 6.2.3, App. D.10 | Hypothesis ledger with likelihood ratios; a source family counts once |
 | `eig.py` | § 4.1.4, § 6.1.3 | Expected information gain and G(a) = cost + risk − EIG to rank research activities |
 | `packets.py` | acheron `packets.py` | Budgeted, deterministic context packets for the six briefs over one frozen snapshot |
+| `ds_decalogue.py` | § 11.3 | The Design-System Decalogue: from public pages a check can FAIL, never PASS |
+| `trading_decalogue.py` | § 11.3 | The Trading-Surface Decalogue: a check may PASS only on complete evidence |
+| `vendor.py` | § 11.3, § 13.1 | The regulated-vendor Decalogue V1–V9 |
 | `prompts/` | § 10 | Briefs for the six roles, run as Claude subagents on one frozen snapshot |
 
 Rules carried over:
