@@ -106,7 +106,7 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `analysis/costs.py`, `analysis/disclosure.py` | The total cost of an example trade from public pages only (an unpublished part makes the total UNKNOWN); the risk warning judged PASS, FAIL or UNKNOWN |
 | `analysis/tokens.py`, `analysis/components.py` | Observed design tokens (architecture, palette, type, radii, relations between brands) and component fingerprints with the UI-copy register |
 | `rubrics/` | Rubrics as data (Nielsen, Zhang, MARS, NASSS, PSD, BCT, NICE tier, the Design-System, Trading-Surface, vendor and Agent Decalogues); scoring, EII per item, Krippendorff's α |
-| `report/render.py`, `report/templates/` | Jinja2 → HTML → A4 PDF in Chrome, styled from a tokens file (the host's, or the bundled one) |
+| `report/render.py`, `report/templates/` | Jinja2 → HTML → A4 PDF in Chrome, styled from a tokens file (the host's, or the bundled one). Sections take ordered `blocks` (sub-headings flow on, no page per sub-section); figures are scaled to the column and the page by a fit pass, may embed live HTML in a shadow root (vector, not a screenshot) and carry numbered marks with a legend; the paginator never leaves a page with only its footer |
 | `run.py` | The study runner: `edzio run <study> list\|all\|<step>`; `study.yaml` checked against its schema |
 | `util.py` | `slug`, `origin`, and `write_doc`, which validates a curated file against its schema before writing it |
 
