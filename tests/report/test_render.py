@@ -69,3 +69,35 @@ def test_paginate_splits_a_continued_table_followed_by_a_note(tmp_path):
     for n, page in enumerate(PdfReader(out).pages[1:], start=2):
         uris = [a.get_object()["/A"].get("/URI") for a in page.get("/Annots") or []]
         assert "https://pequ.dev/" in uris, n
+
+
+def test_blocks_keep_reading_order_and_figures_render_as_embed_or_image():
+    blocks = [{"h3": "First"}, {"p": "Text one."}, {"ul": ["a", "b"]}, {"table": {"head": ["K", "V"], "rows": [["x", 1]]}},
+              {"figure": {"html": "<p>Live</p>", "alt": "A screen", "marks": [{"text": "Live"}], "aside": [["Live", "the text"]]}},
+              {"figure": {"src": "data:image/svg+xml;base64,PHN2Zy8+", "alt": "A diagram", "caption": "Cap."}}]
+    html = render.html("report.html", **{**CTX, "sections": [{"title": "Flow", "blocks": blocks}]})
+    order = [html.index(s) for s in ("<h3>First", "Text one.", "<li>a", "<th>K", 'template class="embed"', 'alt="A diagram"')]
+    assert order == sorted(order)
+    assert 'class="fig aside"' in html and "data-marks=" in html and '<ol class="legend">' in html and "Cap.</figcaption>" in html
+
+
+def _tall_svg(tmp_path, w, h):
+    p = tmp_path / "tall.svg"
+    p.write_text(f"<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 {w} {h}' width='{w}' height='{h}'>"
+                 f"<rect width='{w}' height='{h}' fill='#ccc'/><text x='10' y='40' font-size='30'>Tall</text></svg>")
+    return render.data_uri(p)
+
+
+@pytest.mark.chrome
+def test_fit_scales_a_tall_figure_onto_one_page_and_pins_marks(tmp_path):
+    from pypdf import PdfReader
+
+    blocks = [{"p": "Intro."}, {"figure": {"src": _tall_svg(tmp_path, 400, 2400), "alt": "tall"}},
+              {"h3": "Screen"}, {"figure": {"html": "<div style='width:380px;height:1400px'><p>Pause now</p></div>",
+                                            "alt": "screen", "marks": [{"text": "Pause now"}, {"text": "Nowhere"}],
+                                            "aside": [["Pause", "first"], ["Missing", ""]]}}]
+    out = render.pdf("report.html", tmp_path / "r.pdf", paginate=True, **{**CTX, "sections": [{"title": "Fit", "blocks": blocks}]})
+    pages = PdfReader(out).pages
+    assert len(pages) == 3   # cover, the tall image scaled onto page 2, the screen moved whole to page 3: no blank page
+    text = [pg.extract_text().replace(" ", "") for pg in pages]   # vector text survives; pypdf may space letters
+    assert "Tall" in text[1] and "Pausenow" in text[2]

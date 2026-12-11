@@ -90,3 +90,18 @@ def play_reviews(text: str) -> list[dict]:
     """The reviews a rendered Play listing shows (usually three), masked before they leave this function. The
     reviewer's name sits before the flag button and is never read (§ 10.8)."""
     return [{"date": d, "text": mask(body.strip())} for d, body in REVIEW.findall(text or "")]
+
+
+def chrome_reviews(payload: dict) -> dict:
+    """An App Store listing read in the researcher's own browser with capture/js/appstore.js: the
+    rating, its count and the reviews the page shows, with titles and bodies masked before they are kept. Reviewer
+    names are never read in the page. A payload from another host or a disallowed path is rejected."""
+    url = payload.get("url", "")
+    if not re.match(r"^https://apps\.apple\.com/[a-z]{2}/app/", url) or re.search(r"(/search\?|/api/|/v1/)", url):
+        raise ValueError(f"not an allowed App Store listing: {url[:80]}")
+    data = payload.get("data") or {}
+    reviews = [{"title": mask(r.get("title") or ""), "rating": r.get("rating"), "date": r.get("date"),
+                "text": mask(r.get("body") or "")} for r in data.get("reviews", [])]
+    return {"url": url, "read_at": payload.get("captured_at"), "via": "researcher-chrome", "name": data.get("name"),
+            "rating": data.get("rating"), "rating_count": data.get("rating_count"), "reviews": reviews,
+            "note": "Only the reviews the listing page shows; a sample, never a count of opinion."}

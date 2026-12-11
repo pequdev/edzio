@@ -59,3 +59,22 @@ def test_cadence():
     c = st.cadence(["2026-01-01", "2026-01-31", "2026-03-02", "2026-03-02T10:00:00Z"])
     assert c == {"releases": 3, "median_days": 30.0, "first": "2026-01-01", "last": "2026-03-02"}
     assert st.cadence(["2026-01-01"])["median_days"] is None
+
+
+def test_chrome_reviews_masks_and_guards():
+    from edzio.capture.appstore import chrome_reviews
+
+    payload = {"url": "https://apps.apple.com/gb/app/example/id1", "captured_at": "2026-12-08T12:00:00Z",
+               "data": {"name": "Example", "rating": 4.4, "rating_count": 8,
+                        "reviews": [{"title": "Slow", "rating": 2, "date": "2026-11-01",
+                                     "body": "Write to me at someone@example.com, the app keeps freezing"}]}}
+    out = chrome_reviews(payload)
+    assert out["via"] == "researcher-chrome" and out["reviews"][0]["rating"] == 2
+    assert "someone@example.com" not in out["reviews"][0]["text"]
+    for bad in ("https://apps.apple.com/gb/search?term=x", "https://itunes.apple.com/gb/rss/customerreviews/id=1/json",
+                "https://apps.apple.com/api/x"):
+        try:
+            chrome_reviews({**payload, "url": bad})
+        except ValueError:
+            continue
+        raise AssertionError(bad)

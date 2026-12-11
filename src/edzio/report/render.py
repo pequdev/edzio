@@ -58,7 +58,8 @@ def mermaid_svg(code: str, out: Path, theme: str = "neutral") -> Path:
 
 # A section longer than one A4 page would run on with no top margin and its footer after the overflow. Before printing,
 # this splits such a section into further `.page` sections (`cont`), each with the footer cloned: trailing blocks
-# move whole, tables and lists row by row (a split table repeats its head), and a heading never ends a page. Then the
+# move whole, tables and lists row by row (a split table repeats its head), a heading never ends a page, and a
+# block that cannot move leaves no page behind with only its footer (FIT keeps figures within one page). Then the
 # page numbers in the footers are renumbered. Footers stay in the flow, so their links remain clickable.
 PAGINATE = r"""
 (() => {
@@ -78,7 +79,7 @@ PAGINATE = r"""
     if (foot) q.appendChild(foot.cloneNode(true));
     p.after(q);
     const front = () => q.firstElementChild;
-    let split = null;
+    let split = null, moved = 0;
     while (!fits(p)) {
       const k = flow(p);
       const last = k[k.length - 1];
@@ -99,7 +100,9 @@ PAGINATE = r"""
         q.insertBefore(last, front());
         split = null;
       }
+      moved++;
     }
+    if (!moved) { q.remove(); continue; }   // nothing could move: never leave a page with only its footer
     const k = flow(p);
     while (k.length > 1 && /^H[2-4]$/.test(k[k.length - 1].tagName)) q.insertBefore(k.pop(), front());
     queue.unshift(q);
@@ -110,10 +113,57 @@ PAGINATE = r"""
 """
 
 
+# Figures before pagination (report template): each `template.embed` becomes live HTML in a shadow root (vector in
+# the PDF, its styles kept inside); then every figure is scaled to its column and to at most one page body, and shrunk
+# to the height left on its page when that keeps at least MIN of its size (otherwise the paginator moves it whole to
+# the next page). Numbered marks are pinned on the first element whose text (or aria-label) starts with the mark's
+# text. Returns the marks it could not find.
+FIT = r"""
+(() => {
+  const mm = 96 / 25.4, LIMIT = (297 - 22) * mm, FULL = (297 - 44 - 22) * mm, MIN = 0.6, missing = [];   // FULL: a page body less a heading
+  document.querySelectorAll('template.embed').forEach(t => {
+    const host = document.createElement('div');
+    host.className = 'embed'; host.setAttribute('role', 'group'); host.setAttribute('aria-label', t.dataset.label || '');
+    host.attachShadow({mode: 'open'}).appendChild(t.content.cloneNode(true));
+    t.replaceWith(host);
+  });
+  for (const f of document.querySelectorAll('section.page figure')) {
+    const art = f.querySelector('.art'), el = art && art.firstElementChild, page = f.closest('section.page');
+    if (!el || !page) continue;
+    const cap = f.querySelector('figcaption'), capH = cap ? cap.getBoundingClientRect().height + 2 * mm : 0;
+    const cs = getComputedStyle(f), mb = parseFloat(cs.marginBottom) || 0, mt = parseFloat(cs.marginTop) || 0;
+    const colW = art.getBoundingClientRect().width, r = el.getBoundingClientRect();
+    const room = page.getBoundingClientRect().top + LIMIT - r.top - capH - mb - 2, full = FULL - capH - mt - mb;
+    let k = Math.min(1, colW / r.width, full / r.height);
+    if (r.height * k > room && room / r.height >= MIN * k) k = room / r.height;
+    if (k < 0.999) {
+      if (el.tagName === 'IMG') { el.style.width = `${r.width * k}px`; el.style.margin = '0 auto'; }
+      else el.style.zoom = k;
+    }
+    if (!f.dataset.marks) continue;
+    const root = el.shadowRoot || el, box = art.getBoundingClientRect();
+    const all = [...root.querySelectorAll('*')];
+    JSON.parse(f.dataset.marks).forEach((m, i) => {
+      const hit = e => (e.getAttribute('aria-label') || '').startsWith(m.text) || e.textContent.trim().startsWith(m.text);
+      const cand = all.filter(hit).filter(e => ![...e.children].some(hit));
+      if (!cand.length) { missing.push(m.text); return; }
+      const t = cand[0].getBoundingClientRect(), pin = document.createElement('span');
+      pin.className = 'pin'; pin.textContent = m.n || i + 1; pin.setAttribute('aria-hidden', 'true');
+      // in the gutter left of the element, off its text, and never outside the figure
+      pin.style.left = `${Math.max(2.6 * mm, t.left - box.left - 3.4 * mm)}px`;
+      pin.style.top = `${t.top - box.top + Math.min(t.height / 2, 9)}px`;
+      art.appendChild(pin);
+    });
+  }
+  return missing;
+})();
+"""
+
+
 def pdf(template: str, out: Path, landscape: bool = False, size: dict | None = None, paginate: bool = False,
         **context) -> Path:
-    """Render `template` to a PDF in the installed Chrome. `paginate` splits sections longer than one A4 page
-    (the report template) so every page keeps its margins and footer."""
+    """Render `template` to a PDF in the installed Chrome. Figures are scaled to fit (FIT); `paginate` splits
+    sections longer than one A4 page (the report template) so every page keeps its margins and footer."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     page_html = html(template, **context)
@@ -123,6 +173,8 @@ def pdf(template: str, out: Path, landscape: bool = False, size: dict | None = N
         page.set_content(page_html, wait_until="load")
         page.emulate_media(media="print")
         page.evaluate(PRESS)   # press typesetting (scripts/typeset/press.js), before the paginator measures
+        for m in page.evaluate(FIT):   # embeds, figure scaling and marks, before the paginator measures
+            print(f"  figure ✖ {out.name}: no element for mark {m!r}")
         if paginate:
             page.evaluate(PAGINATE)
         page_html = page.content()
