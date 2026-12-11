@@ -39,5 +39,6 @@
   "benchmark.json": "benchmark.schema.json",
   "first-month-predictions.json": "predictions.schema.json",
   "public-claims-allow.json": "public-claims-allow.schema.json",
-  "public-claims.json": "public-claims.schema.json"
+  "public-claims.json": "public-claims.schema.json",
+  "corpus.json": "corpus.schema.json"
 }
