@@ -1,0 +1,162 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/faults.schema.json",
+  "title": "Fault matrix result: the frozen matrix, a referee state per cell (PASS, FAIL or UNKNOWN; a cell without a valid run is UNKNOWN), the CI / pre-production / production map and the on-call runbook (BRO-265)",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "protocol",
+    "classes",
+    "variants",
+    "patterns",
+    "cells",
+    "map",
+    "runbook"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "protocol": {
+      "type": "object"
+    },
+    "classes": {
+      "type": "array"
+    },
+    "variants": {
+      "type": "array"
+    },
+    "patterns": {
+      "type": "array"
+    },
+    "not_run": {
+      "type": "array"
+    },
+    "cells": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "variant",
+          "pattern",
+          "width",
+          "n_expected",
+          "n_runs",
+          "n_valid",
+          "state",
+          "outcome"
+        ],
+        "properties": {
+          "variant": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string"
+          },
+          "width": {
+            "type": "integer"
+          },
+          "n_expected": {
+            "type": "integer"
+          },
+          "n_runs": {
+            "type": "integer"
+          },
+          "n_valid": {
+            "type": "integer"
+          },
+          "state": {
+            "enum": [
+              "PASS",
+              "FAIL",
+              "UNKNOWN"
+            ]
+          },
+          "outcome": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          },
+          "t_usable_ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "t_fallback_ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "t_recover_ms": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "cls_max": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "page_errors": {
+            "type": "integer"
+          },
+          "live_region": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "focus_kept": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "axe_max": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "duplicate_bytes": {
+            "type": "integer"
+          },
+          "reasons": {
+            "type": "array"
+          }
+        }
+      }
+    },
+    "summary": {
+      "type": "object"
+    },
+    "map": {
+      "type": "object",
+      "required": [
+        "ci",
+        "pre_production",
+        "production"
+      ]
+    },
+    "runbook": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "alert",
+          "means",
+          "steps"
+        ]
+      }
+    }
+  }
+}
