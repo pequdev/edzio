@@ -1,0 +1,224 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/runs.schema.json",
+  "title": "Fault-injection runs: one compact record per run of a fault variant under a pattern at a viewport (BRO-265). No screenshots, no page text.",
+  "type": "object",
+  "required": [
+    "study",
+    "generated_at",
+    "testbed",
+    "protocol",
+    "runs"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "testbed": {
+      "type": "object",
+      "required": [
+        "repo",
+        "commit"
+      ],
+      "properties": {
+        "repo": {
+          "type": "string"
+        },
+        "commit": {
+          "type": "string"
+        },
+        "dirty": {
+          "type": "boolean"
+        }
+      }
+    },
+    "protocol": {
+      "type": "object",
+      "required": [
+        "runs_per_cell",
+        "viewports",
+        "reduced_motion",
+        "frozen_at"
+      ],
+      "properties": {
+        "runs_per_cell": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "viewports": {
+          "type": "array"
+        },
+        "reduced_motion": {
+          "type": "boolean"
+        },
+        "settle_ms": {
+          "type": "integer"
+        },
+        "target": {
+          "type": "string"
+        },
+        "browser": {
+          "type": "string"
+        },
+        "frozen_at": {
+          "type": "string"
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "variant",
+          "pattern",
+          "width",
+          "run",
+          "valid",
+          "settled",
+          "host_down",
+          "slot_class",
+          "cls",
+          "page_errors",
+          "profile",
+          "run_hash"
+        ],
+        "properties": {
+          "variant": {
+            "type": "string"
+          },
+          "pattern": {
+            "enum": [
+              "P0",
+              "P1",
+              "P2",
+              "P3"
+            ]
+          },
+          "width": {
+            "type": "integer"
+          },
+          "run": {
+            "type": "integer"
+          },
+          "valid": {
+            "type": "boolean"
+          },
+          "settled": {
+            "type": "boolean"
+          },
+          "host_down": {
+            "type": "boolean"
+          },
+          "state": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "slot_class": {
+            "enum": [
+              "absent",
+              "blank",
+              "saved-view",
+              "generic-error",
+              "loading",
+              "content"
+            ]
+          },
+          "t_usable_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "t_fallback_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "t_ready_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "cls": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "page_errors": {
+            "type": "integer"
+          },
+          "live_region": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "axe": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "axe_ids": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "string"
+            }
+          },
+          "duplicate_bytes": {
+            "type": "integer"
+          },
+          "requests": {
+            "type": "integer"
+          },
+          "recover_clicked": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "recover_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "focus_kept": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "profile": {
+            "type": "string"
+          },
+          "run_hash": {
+            "type": "string"
+          },
+          "elapsed_ms": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  }
+}

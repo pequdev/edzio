@@ -42,5 +42,8 @@
   "public-claims.json": "public-claims.schema.json",
   "corpus.json": "corpus.schema.json",
   "taxonomy.json": "taxonomy.schema.json",
-  "agreement.json": "agreement.schema.json"
+  "agreement.json": "agreement.schema.json",
+  "runs.json": "runs.schema.json",
+  "faults.json": "faults.schema.json",
+  "decalogue.json": "decalogue.schema.json"
 }

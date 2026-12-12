@@ -1,0 +1,71 @@
+{
+  "id": "federation-decalogue",
+  "title": "The federation Decalogue: ten checks for a host that loads remotes, read from the fault-injection results (BRO-265)",
+  "source": "ACHERON whitepaper v17 § 11.3 (a check without its input is UNKNOWN), applied to federated frontends",
+  "literature": [
+    "acheron-v17"
+  ],
+  "grade": "M",
+  "scale": {
+    "type": "verdict",
+    "values": [
+      "PASS",
+      "FAIL",
+      "UNKNOWN"
+    ]
+  },
+  "aggregate": "verdicts",
+  "note": "Evaluated per failure-handling pattern from the runs of a fault matrix (edzio.lenses.federation_decalogue). A check is PASS only when every required cell has valid runs and all pass; one breach is FAIL; a missing or invalid cell is UNKNOWN.",
+  "items": [
+    {
+      "id": "FD1",
+      "label": "Isolation",
+      "check": "a failing or throwing remote never takes the host down: the host shell stays up and the other remotes stay usable"
+    },
+    {
+      "id": "FD2",
+      "label": "Bounded wait",
+      "check": "a remote slower than the budget is replaced by a fallback within the budget, never an endless spinner"
+    },
+    {
+      "id": "FD3",
+      "label": "Never blank",
+      "check": "every failed slot shows something a person can use (a saved view), not nothing and not a generic error"
+    },
+    {
+      "id": "FD4",
+      "label": "Announced",
+      "check": "the change from remote to fallback is announced in a polite live region"
+    },
+    {
+      "id": "FD5",
+      "label": "Focus kept",
+      "check": "focus is not thrown to the page body when a slot fails or recovers"
+    },
+    {
+      "id": "FD6",
+      "label": "Accessible fallback",
+      "check": "the page in its fallback state has no axe violations at 1440 and 375"
+    },
+    {
+      "id": "FD7",
+      "label": "Contract before code",
+      "check": "a contract major the host does not speak is refused before any remote code loads"
+    },
+    {
+      "id": "FD8",
+      "label": "Integrity before code",
+      "check": "a manifest that does not match its pointer is refused before any remote code loads"
+    },
+    {
+      "id": "FD9",
+      "label": "Recovery without reload",
+      "check": "when the remote returns, a retry restores it in the page"
+    },
+    {
+      "id": "FD10",
+      "label": "One copy, no silent skew",
+      "check": "a shared-library or design-system mismatch is reported or contained, and no dependency is loaded twice"
+    }
+  ]
+}
