@@ -1,0 +1,138 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/taxonomy.schema.json",
+  "title": "Issue reports classified against a frozen codebook (analysis/taxonomy.py). Counts are of reports in public trackers, not failures in production. Quotes stay in the raw output; each label here passed its quote check or is UNKNOWN with a reason.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study",
+    "generated_at",
+    "codebook",
+    "model",
+    "scope",
+    "items",
+    "counts"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "codebook": {
+      "type": "object",
+      "required": [
+        "version",
+        "frozen_at"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer"
+        },
+        "frozen_at": {
+          "type": "string"
+        }
+      }
+    },
+    "model": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string",
+      "minLength": 10
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "primary",
+          "secondary",
+          "status",
+          "truncated"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "primary": {
+            "type": "string",
+            "pattern": "^(C\\d{1,2}|not-a-failure|UNKNOWN)$"
+          },
+          "secondary": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^(C\\d{1,2}|not-a-failure|UNKNOWN)$"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "status": {
+            "enum": [
+              "kept",
+              "unknown"
+            ]
+          },
+          "truncated": {
+            "type": "boolean"
+          },
+          "reason": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "counts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "class",
+          "reports",
+          "share",
+          "open",
+          "closed",
+          "median_days_to_close",
+          "by_year"
+        ],
+        "properties": {
+          "class": {
+            "type": "string",
+            "pattern": "^(C\\d{1,2}|not-a-failure|UNKNOWN)$"
+          },
+          "reports": {
+            "type": "integer"
+          },
+          "share": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "open": {
+            "type": "integer"
+          },
+          "closed": {
+            "type": "integer"
+          },
+          "median_days_to_close": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "by_year": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

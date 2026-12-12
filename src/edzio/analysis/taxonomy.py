@@ -43,6 +43,8 @@ def excerpt(rec: dict, limit: int = MAX_CHARS) -> tuple[str, bool]:
 def system_prompt(codebook: dict) -> str:
     lines = [f"- {c['id']} {c['name']}: {c['includes']}" for c in codebook["classes"]]
     lines += [f"- {o['id']}: {o['includes']}" for o in codebook.get("other", [])]
+    if codebook.get("rules"):
+        lines += ["", "Boundary rules:"] + [f"- {r['id']}: {r['text']}" for r in codebook["rules"]]
     return ("You classify public issue reports about federated frontends (Module Federation, single-spa, native "
             "federation) by the failure they report. Classes:\n" + "\n".join(lines) + "\n\n"
             "Rules: one primary class per issue, an optional secondary class or null. The quote must be one sentence "
@@ -67,11 +69,13 @@ def check(label: dict, text: str, classes: set[str]) -> str | None:
     return None
 
 
-def classify(records: list[dict], codebook: dict, runner, batch: int = 15, retries: int = 1, log=print) -> list[dict]:
+def classify(records: list[dict], codebook: dict, runner, batch: int = 15, retries: int = 1, log=print,
+             role: str = "") -> list[dict]:
     """One label per record: {id, primary, secondary, quote, truncated, status, reason?}. status is `kept` or
-    `unknown` (the model's own UNKNOWN is `kept`; a label that failed its checks twice is `unknown`)."""
+    `unknown` (the model's own UNKNOWN is `kept`; a label that failed its checks twice is `unknown`). `role` adds a
+    reading to the system prompt (the panel's coders in lenses/panel.py)."""
     classes = {c["id"] for c in codebook["classes"]} | set(OTHER)
-    system = system_prompt(codebook)
+    system = system_prompt(codebook) + (f"\n\nYour reading: {role}" if role else "")
     texts = {r["id"]: excerpt(r) for r in records}
     out: dict[str, dict] = {}
     pending = [r["id"] for r in records]

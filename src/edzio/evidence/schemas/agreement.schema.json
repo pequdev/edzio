@@ -1,0 +1,111 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://pequ.dev/schemas/research/agreement.schema.json",
+  "title": "Agreement between two coders on a stratified sample (evidence/agreement.py). `independent` says whether the coders are independent; model coders of one family are not.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "study",
+    "generated_at",
+    "sample",
+    "runs"
+  ],
+  "properties": {
+    "study": {
+      "type": "string"
+    },
+    "generated_at": {
+      "type": "string"
+    },
+    "sample": {
+      "type": "object",
+      "required": [
+        "share",
+        "stratified_by",
+        "seed",
+        "units",
+        "excludes"
+      ],
+      "properties": {
+        "share": {
+          "type": "number"
+        },
+        "stratified_by": {
+          "type": "array"
+        },
+        "seed": {
+          "type": "integer"
+        },
+        "units": {
+          "type": "integer"
+        },
+        "excludes": {
+          "type": "string"
+        }
+      }
+    },
+    "runs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "coders",
+          "independent",
+          "units",
+          "agreement",
+          "kappa",
+          "floor",
+          "per_class",
+          "confusion"
+        ],
+        "properties": {
+          "coders": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string"
+            }
+          },
+          "independent": {
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          },
+          "units": {
+            "type": "integer"
+          },
+          "agreement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "kappa": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "floor": {
+            "type": "number"
+          },
+          "per_class": {
+            "type": "object"
+          },
+          "confusion": {
+            "type": "object"
+          },
+          "panel_status": {
+            "type": "object"
+          },
+          "lean": {
+            "type": "object"
+          }
+        }
+      }
+    }
+  }
+}

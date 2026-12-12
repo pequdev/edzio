@@ -40,5 +40,7 @@
   "first-month-predictions.json": "predictions.schema.json",
   "public-claims-allow.json": "public-claims-allow.schema.json",
   "public-claims.json": "public-claims.schema.json",
-  "corpus.json": "corpus.schema.json"
+  "corpus.json": "corpus.schema.json",
+  "taxonomy.json": "taxonomy.schema.json",
+  "agreement.json": "agreement.schema.json"
 }

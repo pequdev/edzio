@@ -65,3 +65,9 @@ def test_counts_shares_and_medians():
     assert c["C3"]["median_days_to_close"] is None and c["C3"]["open"] == 1
     assert c["not-a-failure"]["share"] is None
     assert [x["class"] for x in tx.counts(items, labels)] == ["C1", "C3", "not-a-failure"]
+
+
+def test_rules_reach_the_prompt():
+    cb = {**CODEBOOK, "rules": [{"id": "R1", "text": "A runtime symptom wins."}]}
+    assert "R1: A runtime symptom wins." in tx.system_prompt(cb)
+    assert "Boundary rules" not in tx.system_prompt(CODEBOOK)
