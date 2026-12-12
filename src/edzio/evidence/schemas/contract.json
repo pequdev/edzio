@@ -45,5 +45,6 @@
   "agreement.json": "agreement.schema.json",
   "runs.json": "runs.schema.json",
   "faults.json": "faults.schema.json",
-  "decalogue.json": "decalogue.schema.json"
+  "decalogue.json": "decalogue.schema.json",
+  "derived.json": "derived.schema.json"
 }
