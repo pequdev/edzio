@@ -16,8 +16,7 @@
     "acceptance",
     "caveats",
     "qa",
-    "open",
-    "predictions"
+    "open"
   ],
   "properties": {
     "study": {
@@ -143,6 +142,93 @@
               }
             },
             "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "Federation Resilience Decalogue (BRO-266): one check, its state per resilience pattern from the fault matrix, the taxonomy classes it answers with their report counts, and where it is checked (CI, pre-production, production)",
+            "required": [
+              "id",
+              "label",
+              "check",
+              "states",
+              "evidence",
+              "stages"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^FD([1-9]|10)$"
+              },
+              "label": {
+                "type": "string",
+                "minLength": 1
+              },
+              "check": {
+                "type": "string",
+                "minLength": 1
+              },
+              "states": {
+                "type": "object",
+                "minProperties": 1,
+                "additionalProperties": {
+                  "enum": [
+                    "PASS",
+                    "FAIL",
+                    "UNKNOWN"
+                  ]
+                }
+              },
+              "evidence": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "classes",
+                  "reports",
+                  "share",
+                  "variants",
+                  "note"
+                ],
+                "properties": {
+                  "classes": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^C([1-9]|10)$"
+                    }
+                  },
+                  "reports": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "share": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  },
+                  "variants": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "note": {
+                    "type": "string"
+                  }
+                }
+              },
+              "stages": {
+                "type": "array",
+                "minItems": 1,
+                "items": {
+                  "enum": [
+                    "ci",
+                    "pre_production",
+                    "production"
+                  ]
+                }
+              }
+            }
           }
         ]
       }
