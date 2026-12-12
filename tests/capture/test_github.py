@@ -167,3 +167,11 @@ def test_summary_validates_and_schema_refuses_authors():
     assert validate_doc(doc, "corpus.schema.json") == []
     doc["items"][0]["author"] = "someone"
     assert validate_doc(doc, "corpus.schema.json")
+
+
+def test_mask_takes_the_whole_introduced_name():
+    assert gh.mask("My name is Anna Smith, and the remote fails") == "[NAME], and the remote fails"
+    assert gh.mask("Hi, I'm Jan van der Berg.") == "Hi, [NAME]."
+    assert gh.mask("I am Anna and I love it") == "[NAME] and I love it"
+    assert "Smith" not in gh.mask("my name is Anna Smith")
+    assert gh.mask("I'm Anna\nSmith wrote the fix") == "[NAME]\nSmith wrote the fix"   # one line only

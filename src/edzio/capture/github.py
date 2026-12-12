@@ -88,7 +88,10 @@ def years(window: dict, today: str | None = None) -> list[int]:
 EMAIL = re.compile(r"(?<![/\w.+-])[\w.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}\b")   # not pkg@1.2.3
 HANDLE = re.compile(r"(?<![\w\]/.`@-])@(?!types\b)[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})\b(?![/\w@.-])")
 GH_LINK = re.compile(r"https?://(?:www\.)?github\.com/([A-Za-z0-9-]+)(/[^\s)\]>'\"]*)?", re.I)
-INTRO = re.compile(r"\b(?:[Mm]y name is|I am|I'm)[ \t]+[A-Z][a-z'-]+(?=[\s,.!])")   # one line only
+# The whole introduced name, one line only: "My name is Anna Smith", "I'm Jan van der Berg"
+NAME_WORD = r"[A-Z][a-z'-]+"
+INTRO = re.compile(rf"\b(?:[Mm]y name is|I am|I'm)[ \t]+{NAME_WORD}"
+                   rf"(?:[ \t]+(?:(?:van|von|der|den|de|da|di|du|la|le|del|dos|bin|al)[ \t]+)*{NAME_WORD})*(?=[\s,.!]|$)")
 
 
 def mask(text: str, keep_owners: set[str] = frozenset()) -> str:

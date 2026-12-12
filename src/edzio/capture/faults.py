@@ -54,6 +54,18 @@ def profile_hash(faults: list[dict]) -> str:
     return sha(_canon(validate_faults(faults)))[:16]
 
 
+def apply_replace(body: str, rules) -> tuple[str, int]:
+    """Apply each (pattern, replacement) in turn. Only a rule that changes the text counts as fired: a match replaced
+    by itself tested nothing, so its run must read as UNKNOWN, not as a run under the fault."""
+    fired = 0
+    for pat, rep in rules:
+        new, n = re.subn(pat, rep, body)
+        if new != body:
+            fired += n
+            body = new
+    return body, fired
+
+
 def _set_path(doc, path: str, value):
     keys = path.split(".")
     for k in keys[:-1]:
@@ -105,16 +117,17 @@ class Injector:
                 if k == "json_patch":
                     try:
                         doc = json.loads(body)
+                        before = json.loads(body)
                         for path, val in f["set"].items():
                             _set_path(doc, path, val)
-                        body = json.dumps(doc)
-                        self.fired[i] += 1
+                        if doc != before:   # a patch that sets the values already there tested nothing
+                            body = json.dumps(doc)
+                            self.fired[i] += 1
                     except (ValueError, KeyError, IndexError, TypeError):
                         pass
                 else:
-                    for pat, rep in f["replace"]:
-                        body, n = re.subn(pat, rep, body)
-                        self.fired[i] += n
+                    body, n = apply_replace(body, f["replace"])
+                    self.fired[i] += n
                 return route.fulfill(response=resp, body=body)
         return route.continue_()
 

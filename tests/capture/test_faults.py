@@ -106,3 +106,9 @@ def test_lift_during_a_run_restores_the_page(chrome, host):
         page.reload()
     r = go(chrome, host, [{"kind": "block", "match": "data.json"}], drive=drive)
     assert r["probe"] == "ok 1 1"
+
+
+def test_a_replacement_that_changes_nothing_does_not_fire():
+    assert F.apply_replace("const v = 2;", [("v = 2", "v = 2")]) == ("const v = 2;", 0)
+    assert F.apply_replace("a a b", [("a", "c"), ("b", "b")]) == ("c c b", 2)
+    assert F.apply_replace("x", [("y", "z")]) == ("x", 0)
