@@ -132,3 +132,36 @@ def to_entries(claims: list[dict], subject: str, *, family: str, domain: str, va
                           valid_from=valid_from, tx_from=tx_from, unit=c.get("unit"), comparator=c["comparator"],
                           quote=c["sentence"][:300], claim_type=c["type"]))
     return rows
+
+
+# Identifier consistency (BRO-282): the same identifier spelt two ways across a corpus, such as an event name with
+# two letters swapped. Only UPPER_SNAKE or CamelCase names of 6 characters or more are compared; a pair is reported
+# when one edit (a substitution, insertion, deletion or swap of neighbours) turns one into the other. The rarer
+# spelling is the likely slip; both counts are kept, since the reader decides.
+IDENT = re.compile(r"\b(?:[A-Z][A-Z0-9]+(?:_[A-Z0-9]+)+|[A-Z][a-z0-9]+(?:[A-Z][a-z0-9]+)+)\b")
+
+
+def _one_edit(a: str, b: str) -> bool:
+    if a == b or abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) == len(b):
+        diff = [i for i in range(len(a)) if a[i] != b[i]]
+        return len(diff) == 1 or (len(diff) == 2 and diff[1] == diff[0] + 1
+                                  and a[diff[0]] == b[diff[1]] and a[diff[1]] == b[diff[0]])
+    short, long_ = sorted((a, b), key=len)
+    return any(long_[:i] + long_[i + 1:] == short for i in range(len(long_)))
+
+
+def identifier_variants(texts: str | list[str], min_len: int = 6) -> list[dict]:
+    """Pairs of near-identical identifiers: [{likely, rare, count_likely, count_rare}], most frequent first."""
+    from collections import Counter
+    corpus = texts if isinstance(texts, str) else "\n".join(texts)
+    seen = Counter(m for m in IDENT.findall(corpus) if len(m) >= min_len)
+    names = sorted(seen)
+    pairs = []
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            if _one_edit(a, b):
+                likely, rare = (a, b) if seen[a] >= seen[b] else (b, a)
+                pairs.append({"likely": likely, "rare": rare, "count_likely": seen[likely], "count_rare": seen[rare]})
+    return sorted(pairs, key=lambda p: (-p["count_likely"], p["likely"]))

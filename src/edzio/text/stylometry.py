@@ -11,7 +11,7 @@ import statistics
 
 from selectolax.parser import HTMLParser
 
-from edzio.text.locales import pack
+from edzio.text.locales import domain, pack
 
 
 
@@ -22,14 +22,18 @@ def visible_text(html: str) -> str:
     return tree.body.text(separator="\n", strip=True) if tree.body else ""
 
 
-def profile(text: str, lang: str = "pl") -> dict:
+def profile(text: str, lang: str = "pl", domains: tuple[str, ...] = ()) -> dict:
+    """Rates per 1,000 words of the language pack's features, plus each domain pack's (locales/packs/), and sentence
+    and word length, exclamations and capitals. A domain feature that shares a name with a language feature
+    replaces it."""
     lp = pack(lang)
     words = lp.WORD.findall(text)
     n = max(len(words), 1)
     sents = [s for s in lp.SENT.split(text) if len(lp.WORD.findall(s)) >= 3]
     lens = [len(lp.WORD.findall(s)) for s in sents] or [0]
     low = text.lower()
-    out = {k: round(len(re.findall(rx, low, flags=re.M)) * 1000 / n, 2) for k, rx in lp.FEATURES.items()}
+    feats = {**lp.FEATURES, **{k: rx for d in domains for k, rx in domain(d).items()}}
+    out = {k: round(len(re.findall(rx, low, flags=re.M)) * 1000 / n, 2) for k, rx in feats.items()}
     out.update({
         "words": len(words), "sentence_len": round(statistics.mean(lens), 2),
         "word_len": round(statistics.mean(len(w) for w in words), 2) if words else 0,
@@ -98,3 +102,15 @@ def inpage_js(lang: str = "pl") -> str:
             "o.word_len=+(W.reduce((a,w)=>a+w.length,0)/n).toFixed(2);o.exclaim=+((t.match(/!/g)||[]).length*1000/n).toFixed(2);"
             "o.caps=+(W.filter(w=>w.length>2&&w===w.toUpperCase()&&w!==w.toLowerCase()).length*1000/n).toFixed(2);"
             "return JSON.stringify({u:location.pathname.slice(0,40),...o})})()")
+
+
+def zscores(profiles: dict[str, dict], keys: list[str]) -> dict[str, dict[str, float]]:
+    """Each text's z-score per feature against the group mean (population standard deviation), at 3 decimals, so
+    one rounding to 1 decimal gives the published figure. A feature with no spread scores 0 for every text."""
+    out = {name: {} for name in profiles}
+    for k in keys:
+        vals = [profiles[n][k] for n in profiles]
+        mean, sd = statistics.fmean(vals), statistics.pstdev(vals)
+        for n in profiles:
+            out[n][k] = round((profiles[n][k] - mean) / sd, 3) if sd else 0.0
+    return out
