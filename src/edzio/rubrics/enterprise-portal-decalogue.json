@@ -1,0 +1,22 @@
+{
+ "id": "enterprise-portal-decalogue",
+ "title": "The enterprise portal Decalogue: ten checks of what a buyer can see of a provider's portal before signing (BRO-284)",
+ "source": "ACHERON whitepaper v17 § 11.3 (a check without its input is UNKNOWN), applied to the public pages of enterprise portals; visibility of system status and user control after Nielsen's heuristics; accessibility after WCAG 2.2",
+ "literature": ["acheron-v17", "nielsen-1994", "wcag-22"],
+ "grade": "C+N+M",
+ "scale": {"type": "verdict", "values": ["PASS", "FAIL", "UNKNOWN"]},
+ "aggregate": "verdicts",
+ "note": "Evaluated per provider from public, signed-out pages only (edzio.lenses.portal_decalogue). FAIL means the public pages don't show it, never that the product lacks it. A check whose evidence was not collected is UNKNOWN.",
+ "items": [
+  {"id": "EP1", "label": "Portal on the sales pages", "check": "the business pages show a portal or dashboard, not only release notes or a tour elsewhere"},
+  {"id": "EP2", "label": "Admin tasks documented", "check": "public help pages document at least five of the nine admin tasks (provision, assign, monitor, alert, bill, report, secure, change, integrate)"},
+  {"id": "EP3", "label": "Self-service first", "check": "no documented task is done only through people (a call, a ticket, an account manager)"},
+  {"id": "EP4", "label": "Usage and spend alerts", "check": "alerts on usage or spend are shown on the business pages or documented in help"},
+  {"id": "EP5", "label": "Invoices and billing", "check": "invoices or billing are shown on the business pages or documented in help"},
+  {"id": "EP6", "label": "Roles and single sign-on", "check": "user roles, permissions or single sign-on are shown anywhere public, release notes included"},
+  {"id": "EP7", "label": "API for customers", "check": "a customer-facing API is shown on the business pages or documented in help"},
+  {"id": "EP8", "label": "Device management", "check": "MDM integration (Jamf, Intune) is shown on the business pages"},
+  {"id": "EP9", "label": "Public prices", "check": "business prices are public, not only on request"},
+  {"id": "EP10", "label": "Accessible pages", "check": "the audited business pages have no serious or critical axe violation (WCAG 2.2 A/AA) at 1440 or 375"}
+ ]
+}
