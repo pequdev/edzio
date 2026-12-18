@@ -43,7 +43,9 @@ def evaluate(cells: dict[str, str] | None, tasks: dict[str, list[str]] | None, a
     else:
         n = sum(bool(tasks.get(t)) for t in TASKS)
         out["EP2"] = (PASS if n >= 5 else FAIL, f"{n} of {len(TASKS)} tasks documented")
-        only_people = sorted(t for t, hows in tasks.items() if hows and all(h == "people" for h in hows))
+        # people-only unless a page shows an explicit alternative: "not said" is no evidence of one
+        only_people = sorted(t for t, hows in tasks.items()
+                             if "people" in hows and not any(h in ("self-service", "both") for h in hows))
         out["EP3"] = (FAIL, "only through people: " + ", ".join(only_people)) if only_people else \
             (PASS, "no task documented as people-only") if any(tasks.values()) else (UNKNOWN, "no task documented")
     out["EP4"] = _either(_shown(cell("Usage and spend alerts")), has("alert"), "alerts")
@@ -55,7 +57,7 @@ def evaluate(cells: dict[str, str] | None, tasks: dict[str, list[str]] | None, a
     out["EP8"] = (UNKNOWN, "no matrix") if mdm is None else (PASS if _shown(mdm) else FAIL, mdm)
     price = cell("Public prices")
     out["EP9"] = (UNKNOWN, "no matrix") if price is None else (PASS if _shown(price) else FAIL, price)
-    out["EP10"] = (UNKNOWN, "pages not audited") if not audit else \
+    out["EP10"] = (UNKNOWN, "pages not audited") if not audit or not audit.get("pages") else \
         (PASS, f"{audit['pages']} pages, no serious violation") if audit["serious"] == 0 else \
         (FAIL, f"serious violations on {audit['serious']} of {audit['pages']} pages")
     return out

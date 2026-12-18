@@ -35,3 +35,14 @@ def test_public_tour_and_clean_audit_pass():
                    {"pages": 3, "serious": 0})
     assert out["EP1"][0] == PASS and out["EP2"][0] == PASS and out["EP3"][0] == PASS
     assert out["EP5"][0] == PASS and out["EP9"][0] == PASS and out["EP10"][0] == PASS
+
+
+def test_not_said_does_not_clear_a_people_only_task():
+    out = evaluate(None, {"alert": ["people", "not said"], "bill": ["self-service"]}, None)
+    assert out["EP3"] == (FAIL, "only through people: alert")
+    out = evaluate(None, {"alert": ["people", "both"]}, None)
+    assert out["EP3"][0] == PASS
+
+
+def test_an_audit_of_no_pages_stays_unknown():
+    assert evaluate(None, None, {"pages": 0, "serious": 0})["EP10"] == (UNKNOWN, "pages not audited")
