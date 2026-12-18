@@ -56,3 +56,42 @@ def coverage(rows: list[dict], requirements: list[dict]) -> list[dict]:
         out.append({"id": req["id"], "text": req["text"], "state": best or "void",
                     "rows": sorted(r["id"] for r in hits)})
     return out
+
+
+# Capability matrix with quote-checked cells (BRO-282). A keyword hit is a lead, not a finding: a cell is "pass"
+# only when its quote is found, verbatim, in the text of the page it names. A hit whose quote is not found is
+# dropped and counted, never shown as a pass. "fail" means the public pages don't show it, never that the product
+# lacks it. A qualifier says where or how it was shown ("release notes", "on request").
+CELL = ("pass", "fail")
+
+
+def cell(hit: dict | None, pages: dict[str, str], qualifier: str | None = None, state: str | None = None) -> dict:
+    """One cell from a keyword hit ({url, quote}) and the captured page texts (url → text). `state` forces a
+    reviewed verdict ("pass" or "fail") but a forced "pass" still needs a found quote."""
+    found = bool(hit) and hit.get("url") in pages and norm(hit["quote"]) in norm(pages[hit["url"]])
+    verdict = state or ("pass" if found else "fail")
+    if verdict not in CELL:
+        raise ValueError(f"cell state must be one of {CELL}, not {verdict!r}")
+    if verdict == "pass" and not found:
+        verdict = "fail"
+    label = f"{verdict} ({qualifier})" if qualifier else verdict
+    return {"state": verdict, "label": label, "qualifier": qualifier, "found": found,
+            "url": hit.get("url") if found else None, "quote": hit["quote"] if found else None,
+            "dropped": bool(hit) and not found}
+
+
+def capability_matrix(hits: dict[str, dict[str, dict | None]], pages: dict[str, str],
+                      review: dict[tuple[str, str], dict] | None = None) -> dict:
+    """hits: provider → capability → {url, quote} or None; review: (provider, capability) → {state, qualifier}.
+    Returns rows per capability with one cell per provider, and how many keyword hits were dropped unconfirmed."""
+    review = review or {}
+    caps = list(dict.fromkeys(c for per in hits.values() for c in per))
+    rows, dropped = [], 0
+    for cap in caps:
+        cells = {}
+        for prov, per in hits.items():
+            r = review.get((prov, cap), {})
+            cells[prov] = cell(per.get(cap), pages, r.get("qualifier"), r.get("state"))
+            dropped += cells[prov]["dropped"]
+        rows.append({"capability": cap, "cells": cells, "passes": sum(c["state"] == "pass" for c in cells.values())})
+    return {"rows": rows, "dropped": dropped}

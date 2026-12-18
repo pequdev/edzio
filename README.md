@@ -86,10 +86,10 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `capture/appstore.py` | Public app-store listings: Apple through the iTunes Lookup API at the root path and the listing page (robots.txt disallows search, `/*/lookup?` and the review feeds, so neither is used); release cadence |
 | `capture/history.py` | A page's public history from the Internet Archive: CDX snapshots, one per year, read through `fetch.py` |
 | `text/nlp.py` | Polish lemmas, fuzzy matching, TF-IDF, k-means |
-| `text/locales/` | Language packs (`pl`, `en`): stylometry features, function words, jargon |
-| `text/stylometry.py` | Feature profiles per language and Burrows' Delta between texts |
+| `text/locales/` | Language packs (`pl`, `en`): stylometry features, function words, jargon; domain lexicon packs in `packs/` (`telecom`) |
+| `text/stylometry.py` | Feature profiles per language, with domain packs; z-scores against a group; Burrows' Delta between texts |
 | `text/readability.py` | Readability (textstat), the text-integrity gate (ported from acheron `text_integrity.py`), plain-language proxies for PEMAT and CDC CCI |
-| `text/claims.py` | Rule-based claim extraction and typing (regulatory, scale, outcome, award, social proof, date), evidence density |
+| `text/claims.py` | Rule-based claim extraction and typing (regulatory, scale, outcome, award, social proof, date), evidence density; identifier variants (one name spelt two ways, such as `SUBSCRITPION_END`) |
 | `text/patterns.py` | Design-pattern detection, also compiled to one in-page line |
 | `text/readable.py` | The readable text of a captured page: headings, paragraphs, lists, tables, quotes, captions; no navigation, forms or hidden nodes |
 | `text/sanitise.py` | Masking before storage: emails, phone numbers, handles, links and names leave user-written text before it is kept (§ 10.8) |
@@ -98,10 +98,11 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `evidence/consistency.py` | Difference constraints, negative cycles, minimal inconsistent subsets with W stated, precision gaps (§ 4.4.2, § 7.3.2) |
 | `evidence/literature.py` | The graded literature register (A/B/C/WP, N, P, M; Appendix H columns); rubrics cite it by key |
 | `evidence/identity.py` | Identity hypotheses as an overlay: names that may denote one organisation are never merged (§ 9.6.1) |
-| `evidence/matrix.py` | The reference matrix: source documents read against themes; a row is backed only by quotes found verbatim |
+| `evidence/matrix.py` | The reference matrix: source documents read against themes; a row is backed only by quotes found verbatim. The capability matrix: a cell passes only when its quote is on the page it names (pass, fail, with a qualifier); unconfirmed keyword hits are dropped and counted |
 | `evidence/public.py` | The public claim set: nothing leaves by default; `edzio export-public <study>` writes the claims a public edition shows |
 | `evidence/validate.py`, `evidence/schemas/` | JSON Schemas (draft-07), `contract.json` (file → schema), `study.schema.json` |
 | `analysis/ia.py`, `analysis/score.py`, `analysis/findings.py` | Category trees as graphs; Nielsen severity, ICE, RICE; one builder for finding records |
+| `analysis/api_map.py` | Public API docs mapped to product capabilities: covered, partial or missing, each need with the sentence that backs it; endpoints and events per page |
 | `analysis/calibration.py` | Calibration figures: the claim extractor's precision, recall and specificity on a frozen labelled set (§ 3.4) |
 | `analysis/costs.py`, `analysis/disclosure.py` | The total cost of an example trade from public pages only (an unpublished part makes the total UNKNOWN); the risk warning judged PASS, FAIL or UNKNOWN |
 | `analysis/tokens.py`, `analysis/components.py` | Observed design tokens (architecture, palette, type, radii, relations between brands) and component fingerprints with the UI-copy register |

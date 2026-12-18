@@ -1,0 +1,11 @@
+{
+  "name": "telecom",
+  "note": "Telecom and enterprise connectivity copy (pequ.dev study 1global, Dec 2026). Rates per 1,000 words; features describe copy, never authors.",
+  "features": {
+    "technical": "\\b(esims?|apis?|sdk|network|5g|4g|lte|roaming|mvno|mno|iccid|sm-dp\\+?|provisioning|coverage|operators?)\\b",
+    "cost":      "\\b(cost\\w*|price\\w*|pricing|sav(e|es|ing|ings)|invoic\\w*|billing|bills?|fees?|budget\\w*|spend\\w*)\\b",
+    "control":   "\\b(control\\w*|manag\\w*|visibility|dashboards?|portal|real[- ]time|insights?|reports?|analytics|self[- ]service)\\b",
+    "security":  "\\b(secur\\w*|complian\\w*|gdpr|encrypt\\w*|sso|permissions?|privacy|iso ?27001)\\b",
+    "travel":    "\\b(travel\\w*|trips?|destinations?|abroad|holidays?|tourists?|countries)\\b"
+  }
+}
