@@ -72,8 +72,9 @@
   {% if f.aside %}<ol class="legend">{% for a in f.aside %}<li><b>{{ a[0] }}</b>{% if a[1] %} {{ a[1] }}{% endif %}</li>{% endfor %}</ol>{% endif %}
   {% if f.caption %}<figcaption>{{ f.caption }}</figcaption>{% endif %}</figure>{% endmacro %}
 {# Ordered content: a section's `blocks` keep sub-headings, text, lists, tables and figures in reading order, so
-   sub-sections flow on the same page instead of each opening a page. #}
-{% macro block(b) %}{% if b.h3 %}<h3>{{ b.h3 }}</h3>{% elif b.p %}<p>{{ b.p }}</p>{% elif b.ul %}<ul class="dots">{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% elif b.table %}{% if b.table.title %}<h3>{{ b.table.title }}</h3>{% endif %}{{ table(b.table) }}{% elif b.figure %}{{ figure(b.figure) }}{% elif b.note %}<p class="note">{{ b.note }}</p>{% endif %}{% endmacro %}
+   sub-sections flow on the same page instead of each opening a page. `html` is one top-level element the caller has
+   already rendered and made safe (a report written in Markdown); the paginator splits between such blocks. #}
+{% macro block(b) %}{% if b.h3 %}<h3>{{ b.h3 }}</h3>{% elif b.p %}<p>{{ b.p }}</p>{% elif b.ul %}<ul class="dots">{% for i in b.ul %}<li>{{ i }}</li>{% endfor %}</ul>{% elif b.table %}{% if b.table.title %}<h3>{{ b.table.title }}</h3>{% endif %}{{ table(b.table) }}{% elif b.figure %}{{ figure(b.figure) }}{% elif b.note %}<p class="note">{{ b.note }}</p>{% elif b.html %}{{ b.html|safe }}{% endif %}{% endmacro %}
 {% macro link_row(links, label) %}{% if links %}<p class="links"><span class="label">{{ label }}</span> {% for l in links %}<a href="{{ l[1] }}">{{ l[0] }}</a>{% if not loop.last %} ▩ {% endif %}{% endfor %}</p>{% endif %}{% endmacro %}
 
 <section class="page cover">
