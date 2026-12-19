@@ -87,6 +87,10 @@ PAGINATE = r"""
       const splittable = rows && rows.children.length > 1;
       const blocks = k.filter(e => !/^H[2-4]$/.test(e.tagName)).length;
       if (!splittable && blocks <= 1) break;      // one block taller than a page, and nothing left to split: leave it
+      if (!splittable && rows && split && split.src === last) {   // the last row joins its copy: no one-row fragment
+        split.body.insertBefore(rows.lastElementChild, split.body.firstElementChild);
+        last.remove(); split = null; moved++; continue;
+      }
       if (splittable) {
         if (!split || split.src !== last) {
           const copy = last.cloneNode(false);

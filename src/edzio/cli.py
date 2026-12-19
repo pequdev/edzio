@@ -154,9 +154,10 @@ def cmd_export_public(args):
     except ValueError as e:
         sys.exit(f"export-public: {e}")
     if args.propose:
-        cands = public.propose(claims, text)
+        lang = args.lang or (allow and allow["publication"].get("lang")) or "en"
+        cands = public.propose(claims, text, lang)
         draft = {"study": args.study, "publication": {"url": args.url or (allow and allow["publication"]["url"]) or "https://",
-                                                      "pdf": pdf},
+                                                      "pdf": pdf, **({"lang": lang} if lang != "en" else {})},
                  "reviewed": {"by": "draft", "at": "0000-00-00"},
                  "items": [{"id": c["id"], "quote": c["quote"]} for c in cands]}
         out = study_out(args.study) / "public-claims-allow.draft.json"
@@ -226,6 +227,7 @@ def main(argv=None):
     e.add_argument("--propose", action="store_true")
     e.add_argument("--pdf")
     e.add_argument("--url")
+    e.add_argument("--lang", choices=["en", "pl"], help="the edition's language (default: the allow-list's, else en)")
     e.add_argument("--out")
     e.set_defaults(fn=cmd_export_public)
     p = sub.add_parser("sample-pdf")

@@ -128,6 +128,7 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `ds_decalogue.py` | § 11.3 | The Design-System Decalogue: from public pages a check can FAIL, never PASS |
 | `trading_decalogue.py` | § 11.3 | The Trading-Surface Decalogue: a check may PASS only on complete evidence |
 | `vendor.py` | § 11.3, § 13.1 | The regulated-vendor Decalogue V1–V9 |
+| `operator.py` | § 10.8, § 12.4 | Operator decision log (first judgement kept, overrides and departures), intuition weight from track record and environment validity (Kahneman and Klein 2009), Brier score, decision records from issue comments |
 | `prompts/` | § 10 | Briefs for the six roles, run as Claude subagents on one frozen snapshot |
 
 Rules carried over:

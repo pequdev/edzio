@@ -70,6 +70,20 @@ def test_signs_are_kept_both_ways():
     assert public.export("demo", [claim("neg", -6.5)], allow, text)["items"][0]["value"] == -6.5
 
 
+def test_polish_number_forms_only_in_a_polish_edition():
+    text = public.normalise("Sklep A ma 21,5 mld zł i 122\u00a0992 ocen. Sklep B traci −2,6%. Ma 140 ocen.")
+    claims = [claim("rev", 21.5), claim("ratings", 122992), claim("growth", -2.6), claim("app", 140)]
+    pl = {c["id"]: c for c in public.propose(claims, text, "pl")}
+    assert pl["rev"]["matched"] == ["21.5"] and pl["ratings"]["matched"] == ["122992"] and pl["app"]["matched"] == ["140"]
+    assert pl["growth"]["matched"] == ["-2.6"]
+    en = {c["id"] for c in public.propose(claims, text)}
+    assert en == {"app"}                         # in English 21,5 is not 21.5 and 122 992 is two numbers
+    allow = {**ALLOW, "publication": {**ALLOW["publication"], "lang": "pl"},
+             "items": [{"id": "rev", "quote": "Sklep A ma 21,5 mld zł i 122 992 ocen."}]}
+    doc = public.export("demo", [claim("rev", 21.5)], allow, text)
+    assert doc["items"][0]["value"] == 21.5 and "lang" not in doc["publication"]
+
+
 @pytest.mark.parametrize("name", ["../private/report.pdf", "/etc/report.pdf", "sub/report.pdf", "report.txt"])
 def test_the_edition_must_be_a_pdf_inside_documents_public(tmp_path, name):
     (tmp_path / "documents" / "public").mkdir(parents=True)
