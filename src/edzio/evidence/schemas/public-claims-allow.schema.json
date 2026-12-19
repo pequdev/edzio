@@ -87,6 +87,13 @@
           "type": "string",
           "description": "the public edition's file name, inside the study's documents/public/ (no path)",
           "pattern": "^[^/\\\\]+\\.pdf$"
+        },
+        "lang": {
+          "enum": [
+            "en",
+            "pl"
+          ],
+          "description": "the edition's language; \"pl\" also reads Polish number forms (21,5 and 122 992). Default en"
         }
       }
     }

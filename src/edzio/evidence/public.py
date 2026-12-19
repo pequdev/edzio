@@ -71,15 +71,24 @@ def edition(folder: Path, pdf: str) -> Path:
     return path
 
 
-def signed_numbers(text: str) -> list[str]:
+# Polish number forms (an edition with publication.lang "pl"): a decimal comma, 21,5, and thousands split by a space,
+# 122 992 (normalise() has already made no-break and thin spaces plain).
+POLISH = re.compile(r"(?<![\w.,])(\d{1,3}(?: \d{3})+(?:,\d+)?|\d+,\d+)(?![\w,])")
+
+
+def signed_numbers(text: str, lang: str = "en") -> list[str]:
     """Numeric tokens with their sign: '-6.5' and '−6.5' stay negative, so a claim of 5 doesn't match a printed -5 and
-    a claim of -5 does. A hyphen after a letter or digit (a range, a date, a word) is not a sign."""
+    a claim of -5 does. A hyphen after a letter or digit (a range, a date, a word) is not a sign. With lang "pl" the
+    Polish forms are added in the guard's spelling (21,5 as 21.5, 122 992 as 122992); the plain tokens stay, so a
+    Polish edition can only match more, never less."""
     text = CITATION.sub(" ", text).replace("\u2212", "-")
     out = []
-    for m in NUMBER.finditer(text):
-        i = m.start()
-        signed = i > 0 and text[i - 1] == "-" and (i < 2 or not (text[i - 2].isalnum() or text[i - 2] in "._"))
-        out.append(("-" if signed else "") + m.group(1))
+    pattern = [(NUMBER, lambda s: s)] + ([(POLISH, lambda s: s.replace(" ", "").replace(",", "."))] if lang == "pl" else [])
+    for rx, spell in pattern:
+        for m in rx.finditer(text):
+            i = m.start()
+            signed = i > 0 and text[i - 1] == "-" and (i < 2 or not (text[i - 2].isalnum() or text[i - 2] in "._"))
+            out.append(("-" if signed else "") + spell(m.group(1)))
     return out
 
 
@@ -90,8 +99,8 @@ def _forms(value) -> set[str]:
     return set(signed_numbers(value)) if isinstance(value, str) else forms(value)
 
 
-def _hits(value, sentence: str) -> set[str]:
-    return _forms(value) & set(signed_numbers(sentence))
+def _hits(value, sentence: str, lang: str = "en") -> set[str]:
+    return _forms(value) & set(signed_numbers(sentence, lang))
 
 
 def prose(sentence: str) -> bool:
@@ -105,14 +114,14 @@ def _rank(hit: set[str], sentence: str) -> tuple:
     return (digits > 1, prose(sentence), digits, -len(sentence))
 
 
-def propose(claims: list[dict], text: str) -> list[dict]:
+def propose(claims: list[dict], text: str, lang: str = "en") -> list[dict]:
     """Candidates for the allow-list: one per claim whose value the public text states, with the sentence that states
     it most specifically (prose before table rows, more digits before fewer). `ambiguous` marks a best match that rests
     on single digits only; `prose` is false when the best match is a table row or heading, which needs a closer look."""
     out = []
     parts = sentences(text)
     for c in claims:
-        found = [(s, h) for s in parts if (h := _hits(c["value"], s))]
+        found = [(s, h) for s in parts if (h := _hits(c["value"], s, lang))]
         if not found:
             continue
         sentence, hit = max(found, key=lambda f: _rank(f[1], f[0]))
@@ -227,7 +236,7 @@ def export(study: str, claims: list[dict], allow: dict, text: str, records: dict
         if quote not in text:
             errors.append(f"{a['id']}: quote not found in the public edition")
             continue
-        if not _hits(c["value"], quote):
+        if not _hits(c["value"], quote, allow["publication"].get("lang", "en")):
             errors.append(f"{a['id']}: the quote doesn't state the value {c['value']!r}")
             continue
         items.append({"id": f"{study}:{c['id']}", "study": study, "check": a.get("check", c["subject"]),
@@ -241,5 +250,6 @@ def export(study: str, claims: list[dict], allow: dict, text: str, records: dict
                 errors.append(str(e))
     if errors:
         raise ValueError(f"{study}: " + "; ".join(errors))
-    return {"study": study, "generated_at": now(), "publication": allow["publication"],
+    publication = {k: v for k, v in allow["publication"].items() if k != "lang"}   # the claims contract has no lang
+    return {"study": study, "generated_at": now(), "publication": publication,
             "reviewed": allow["reviewed"], "items": items}
