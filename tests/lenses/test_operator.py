@@ -15,6 +15,14 @@ def test_first_judgement_is_kept():
     assert log.score("D-1", "done", "hit").first_judgement == "a"
 
 
+def test_prospective_flag_and_expectation_are_kept():
+    log = Log([d("D-1")])
+    with pytest.raises(ValueError):
+        log.add(d("D-1", retro=True))
+    with pytest.raises(ValueError):
+        log.add(d("D-1", p=0.9))
+
+
 def test_bad_score_and_p_rejected():
     with pytest.raises(ValueError):
         Log([d("D-1", score="maybe")])
@@ -64,6 +72,8 @@ def test_brier():
 def test_parse_comments():
     cs = [{"body": "## Decision log: D-022, open inputs answered\n\ntext", "createdAt": "2026-12-19T08:00:00Z"},
           {"body": "a note", "createdAt": "2026-12-19T08:00:00Z"},
+          {"body": "## Decision log: I-09 scored\n", "createdAt": "2026-12-21T15:00:00Z"},
           {"body": "## Decision log\n\nno id", "createdAt": "2026-12-19"}]
     out = parse_comments(cs)
-    assert [(x["id"], x["title"], x["date"]) for x in out] == [("D-022", "open inputs answered", "2026-12-19")]
+    assert [(x["id"], x["title"], x["date"]) for x in out] == [("D-022", "open inputs answered", "2026-12-19"),
+                                                              ("I-09", "scored", "2026-12-21")]

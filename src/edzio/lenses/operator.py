@@ -25,6 +25,8 @@ from dataclasses import dataclass, field, replace
 import numpy as np
 
 SCORES = ("hit", "miss")
+# Fields fixed when a record is made: only the decision, outcome and score may be added later (R-005).
+KEPT = ("date", "first_judgement", "model_proposal", "expected", "check_date", "p", "retrospective", "words")
 
 
 @dataclass(frozen=True)
@@ -68,8 +70,10 @@ class Log:
         if d.p is not None and not 0.0 <= d.p <= 1.0:
             raise ValueError(f"{d.id}: p must be in [0, 1]")
         old = self._d.get(d.id)
-        if old is not None and old.first_judgement != d.first_judgement:
-            raise ValueError(f"{d.id}: the first judgement is kept unchanged (ACHERON v17 § 10.8)")
+        if old is not None:
+            for f in KEPT:
+                if getattr(old, f) != getattr(d, f):
+                    raise ValueError(f"{d.id}: {f} is kept unchanged once recorded (ACHERON v17 § 10.8)")
         self._d[d.id] = d
         return d
 
@@ -126,7 +130,7 @@ def rates(log) -> dict:
             "departure_rate": float(np.mean([d.departure for d in ds])) if ds else None}
 
 
-HEAD = re.compile(r"^##\s*Decision log:?\s*(?P<id>[A-Z]-\d{3,})[ ,:]*(?P<title>[^\n]*)", re.M)
+HEAD = re.compile(r"^##\s*Decision log:?\s*(?P<id>[A-Z]-\d{2,})[ ,:]*(?P<title>[^\n]*)", re.M)
 
 
 def parse_comments(comments) -> list[dict]:
