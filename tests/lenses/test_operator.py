@@ -23,6 +23,17 @@ def test_prospective_flag_and_expectation_are_kept():
         log.add(d("D-1", p=0.9))
 
 
+def test_decision_outcome_and_score_are_written_once():
+    log = Log([d("D-1", dec=None)])
+    log.add(d("D-1", dec="go"))                    # None to a value: allowed
+    with pytest.raises(ValueError):
+        log.add(d("D-1", dec="stop"))              # a value never changes
+    log.score("D-1", "done", "hit")
+    with pytest.raises(ValueError):
+        log.score("D-1", "done", "miss")
+    assert log.score("D-1", "done", "hit").score == "hit"   # the same value again is not a change
+
+
 def test_bad_score_and_p_rejected():
     with pytest.raises(ValueError):
         Log([d("D-1", score="maybe")])

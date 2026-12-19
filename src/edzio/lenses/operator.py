@@ -27,6 +27,8 @@ import numpy as np
 SCORES = ("hit", "miss")
 # Fields fixed when a record is made: only the decision, outcome and score may be added later (R-005).
 KEPT = ("date", "first_judgement", "model_proposal", "expected", "check_date", "p", "retrospective", "words")
+# Added later, then fixed: None may become a value once, a value never changes (R-005 rerun, D-034).
+ONCE = ("decision", "outcome", "score")
 
 
 @dataclass(frozen=True)
@@ -74,6 +76,9 @@ class Log:
             for f in KEPT:
                 if getattr(old, f) != getattr(d, f):
                     raise ValueError(f"{d.id}: {f} is kept unchanged once recorded (ACHERON v17 § 10.8)")
+            for f in ONCE:
+                if getattr(old, f) is not None and getattr(old, f) != getattr(d, f):
+                    raise ValueError(f"{d.id}: {f} is written once; it was {getattr(old, f)!r}")
         self._d[d.id] = d
         return d
 
