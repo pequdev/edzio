@@ -49,6 +49,14 @@ def test_override_and_departure():
     assert r["override_rate"] == 0.5 and r["departure_rate"] == 0.5
 
 
+def test_a_record_without_a_decision_counts_in_no_rate():
+    waiting = d("D-4", dec=None, prop="c")
+    assert waiting.override is None and waiting.departure is None
+    assert rates(Log([waiting])) == {"records": 1, "scored": 0, "override_rate": None, "departure_rate": None}
+    r = rates(Log([waiting, d("D-5", first="a", dec="b", prop="b")]))
+    assert r["override_rate"] == 0.0 and r["departure_rate"] == 1.0
+
+
 def test_validity_zero_kills_weight():
     assert validity(1, 0, 1) == 0
     log = Log([d(f"D-{i}", "hit") for i in range(10)])

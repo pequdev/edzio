@@ -175,6 +175,10 @@ def pdf(template: str, out: Path, landscape: bool = False, size: dict | None = N
         browser = p.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page()
         page.set_content(page_html, wait_until="load")
+        broken = page.evaluate("[...document.images].filter(i => i.getAttribute('src') && !i.naturalWidth).map(i => i.alt || i.src.slice(0, 60))")
+        if broken:   # an unreadable image (an SVG that is not valid XML) would print as an icon and its alt text
+            browser.close()
+            raise ValueError(f"{out.name}: {len(broken)} image(s) did not load: {broken}")
         page.emulate_media(media="print")
         page.evaluate(PRESS)   # press typesetting (scripts/typeset/press.js), before the paginator measures
         for m in page.evaluate(FIT):   # embeds, figure scaling and marks, before the paginator measures
