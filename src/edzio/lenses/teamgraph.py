@@ -5,11 +5,11 @@
 A node is a role, never a person. It declares
 
 - the kinds of work it takes and a capacity c for open uncertainty per period, agreed in advance;
-- optionally a configuration vector Pi in the shape of § 10.4, a software setting for an agent.
+- for a software agent only, a configuration vector Pi in the shape of § 10.4, a setting of that agent.
 
-Its blanket is read from the edges and the routed work: sensory states are what reaches the node,
-active states what it emits. As § 6.1 says of such an analogy, this names an interface and claims no
-conditional independence.
+A node's blanket lists its neighbours in the graph, read from the edges only: the roles whose output
+reaches it and those its own output reaches. "Sensory" and "active" are borrowed from § 6.1 as labels
+for an interface, and claim no conditional independence. Routing doesn't use the edges.
 
 Work items carry a normalised entropy h in [0, 1]. A policy routes each to a node, and
 
@@ -18,11 +18,13 @@ Work items carry a normalised entropy h in [0, 1]. A policy routes each to a nod
     hand-offs  = items routed to a node that doesn't take their kind
     surprise   = sum_i overload_i + hand_off_cost * hand-offs
 
-`surprise` stands in for the gap between plan and flow. It isn't a measured free energy. Every result
-keeps load, overload, items and hand-offs per node, so a total can be traced to the nodes that cause it.
+Adding h across items and comparing the sum with a capacity is an assumption of this planning model.
+§ 11.4 normalises entropy for one projection and doesn't say that such values add. `surprise` stands in
+for the gap between plan and flow. It isn't a measured free energy.
 
-Limits (§ 10.8, Appendix E): declared working models only, nothing inferred from text, voice, video or
-biometrics. A planning aid, not an evaluation of people. Synthetic runs are judgements, not evidence.
+Every result keeps load, overload, items and hand-offs per node, so a total can be traced to its nodes.
+Per-node results carry BOUNDARIES: they describe a role in a planning model, never whoever fills it.
+Code can't tell a role's name from a person's, so keeping people out of `role` is the caller's duty.
 """
 from __future__ import annotations
 
@@ -35,6 +37,12 @@ import numpy as np
 from edzio.lenses.magi import AXES
 
 HAND_OFF_COST = 0.1
+BOUNDARIES = (   # § 10.8, Appendix E; returned with every per-node result
+    "a node is a role in a planning model, and its figures never describe the person who fills it",
+    "declared values only: nothing is inferred from text, voice, video or biometrics",
+    "never used for hiring, pay, promotion, dismissal or any other evaluation of a person",
+    "a synthetic run is a judgement, not evidence about real teams",
+)
 
 
 @dataclass(frozen=True)
@@ -42,7 +50,8 @@ class Node:
     role: str
     kinds: frozenset[str]
     capacity: float
-    pi: tuple[float, ...] | None = None   # declared [DPI, PCS, TTH, PRI, SRV, RAL], never inferred
+    agent: bool = False                   # a software agent, the only kind of node that may carry Pi
+    pi: tuple[float, ...] | None = None   # declared [DPI, PCS, TTH, PRI, SRV, RAL]
 
     def __post_init__(self):
         if isinstance(self.kinds, str):
@@ -51,6 +60,8 @@ class Node:
         if not (math.isfinite(self.capacity) and self.capacity >= 0):
             raise ValueError(f"{self.role}: capacity must be a finite number, 0 or more")
         if self.pi is not None:
+            if not self.agent:
+                raise ValueError(f"{self.role}: Pi is a setting of a software agent (§ 10.4); set agent=True or leave it out")
             object.__setattr__(self, "pi", tuple(self.pi))
             if len(self.pi) != len(AXES):
                 raise ValueError(f"{self.role}: Pi needs {len(AXES)} entries: {', '.join(AXES)}")
@@ -160,12 +171,12 @@ class Routing:
     def surprise(self) -> float:
         return float(self.overload.sum() + self.hand_off_cost * self.hand_offs.sum())
 
-    def explain(self) -> list[dict]:
-        """Per node, the largest overload first: where the total comes from."""
+    def explain(self) -> dict:
+        """Per node, the largest overload first: where the total comes from. With BOUNDARIES."""
         rows = [{"role": n.role, "items": int(self.items[i]), "load": float(self.load[i]), "capacity": n.capacity,
                  "overload": float(self.overload[i]), "hand_offs": int(self.hand_offs[i])}
                 for i, n in enumerate(self.team.nodes)]
-        return sorted(rows, key=lambda r: -r["overload"])
+        return {"nodes": sorted(rows, key=lambda r: -r["overload"]), "boundaries": BOUNDARIES}
 
 
 def route(team: Team, h: Sequence[float], kinds: Sequence[str], policy: str = "matched",
@@ -178,6 +189,8 @@ def route(team: Team, h: Sequence[float], kinds: Sequence[str], policy: str = "m
         raise ValueError("entropy h must lie in [0, 1]")
     if policy not in POLICIES:
         raise ValueError(f"unknown policy {policy!r}; known: {', '.join(POLICIES)}")
+    if not (math.isfinite(hand_off_cost) and hand_off_cost >= 0):
+        raise ValueError("hand_off_cost must be a finite number, 0 or more")
     if policy == "random" and rng is None:
         raise ValueError("the random policy needs a seeded rng")
     fits = {k: team.fit(k) for k in set(kinds)}
@@ -210,14 +223,16 @@ class Run:
         over, hand = self.overload[policy].sum(axis=1), self.hand_offs[policy].sum(axis=1)
         return {"overload": over, "hand_offs": hand, "surprise": over + self.hand_off_cost * hand}
 
-    def by_node(self, policy: str) -> list[dict]:
-        """Per node: mean items, load and overload, how often it is overloaded, and its share of the total overload."""
+    def by_node(self, policy: str) -> dict:
+        """Per node: mean items, load and overload, how often it is overloaded, and its share of the total overload.
+        With BOUNDARIES."""
         total = self.overload[policy].sum()
-        return [{"role": n.role, "capacity": n.capacity, "items": float(self.items[policy][:, i].mean()),
+        rows = [{"role": n.role, "capacity": n.capacity, "items": float(self.items[policy][:, i].mean()),
                  "load": float(self.load[policy][:, i].mean()), "overload": float(self.overload[policy][:, i].mean()),
                  "overloaded": float((self.overload[policy][:, i] > 1e-9).mean()),
                  "share": float(self.overload[policy][:, i].sum() / total) if total else 0.0}
                 for i, n in enumerate(self.team.nodes)]
+        return {"nodes": rows, "boundaries": BOUNDARIES}
 
     def compare(self, a: str, b: str) -> dict[str, float]:
         """Share of periods in which policy `a` has less, equal or greater total overload than `b`, on the same items."""
@@ -229,7 +244,10 @@ class Run:
 def simulate(team: Team, kinds: Sequence[str], periods: int = 2000, items: int = 30, seed: int = 4242,
              h_beta: tuple[float, float] = (2.0, 3.0), policies: Sequence[str] = tuple(POLICIES),
              hand_off_cost: float = HAND_OFF_COST) -> Run:
-    """Synthetic periods: every policy routes the same drawn items (h ~ Beta, kinds uniform)."""
+    """Synthetic periods: every policy routes the same drawn items (h ~ Beta, kinds uniform).
+
+    A run is fixed by the seed, the policy list and its order, and NumPy's generator: the random policy draws from the
+    same stream as the items, so adding or dropping it changes the items of later periods."""
     if periods < 1 or items < 1:
         raise ValueError("periods and items must be 1 or more")
     rng = np.random.default_rng(seed)
