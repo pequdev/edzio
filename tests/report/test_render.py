@@ -101,3 +101,11 @@ def test_fit_scales_a_tall_figure_onto_one_page_and_pins_marks(tmp_path):
     assert len(pages) == 3   # cover, the tall image scaled onto page 2, the screen moved whole to page 3: no blank page
     text = [pg.extract_text().replace(" ", "") for pg in pages]   # vector text survives; pypdf may space letters
     assert "Tall" in text[1] and "Pausenow" in text[2]
+
+@pytest.mark.chrome
+def test_a_broken_image_stops_the_pdf(tmp_path):
+    bad = tmp_path / "cut.svg"
+    bad.write_text("<svg xmlns='http://www.w3.org/2000/svg'><text>cut off")
+    sections = [{"title": "Flow", "blocks": [{"figure": {"src": render.data_uri(bad), "alt": "The flow"}}]}]
+    with pytest.raises(ValueError, match="The flow"):
+        render.pdf("report.html", tmp_path / "r.pdf", **{**CTX, "sections": sections})

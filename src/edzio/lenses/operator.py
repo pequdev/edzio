@@ -36,7 +36,7 @@ class Decision:
     id: str
     date: str
     first_judgement: str
-    decision: str
+    decision: str | None              # None while the record waits for the decision
     model_proposal: str | None = None
     expected: str | None = None
     check_date: str | None = None
@@ -49,13 +49,13 @@ class Decision:
 
     @property
     def override(self) -> bool | None:
-        """True when the decision departs from the model's proposal."""
-        return None if self.model_proposal is None else self.decision.strip() != self.model_proposal.strip()
+        """True when the decision departs from the model's proposal; None without a proposal or a decision yet."""
+        return None if None in (self.model_proposal, self.decision) else self.decision.strip() != self.model_proposal.strip()
 
     @property
-    def departure(self) -> bool:
-        """True when the decision departs from the operator's own first judgement."""
-        return self.decision.strip() != self.first_judgement.strip()
+    def departure(self) -> bool | None:
+        """True when the decision departs from the operator's own first judgement; None before the decision."""
+        return None if self.decision is None else self.decision.strip() != self.first_judgement.strip()
 
 
 class Log:
@@ -130,9 +130,10 @@ def brier(log) -> float | None:
 def rates(log) -> dict:
     ds = list(log)
     ov = [d.override for d in ds if d.override is not None]
+    dep = [d.departure for d in ds if d.departure is not None]
     return {"records": len(ds), "scored": sum(d.score in SCORES for d in ds),
             "override_rate": float(np.mean(ov)) if ov else None,
-            "departure_rate": float(np.mean([d.departure for d in ds])) if ds else None}
+            "departure_rate": float(np.mean(dep)) if dep else None}
 
 
 HEAD = re.compile(r"^##\s*Decision log:?\s*(?P<id>[A-Z]-\d{2,})[ ,:]*(?P<title>[^\n]*)", re.M)
