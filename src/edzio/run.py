@@ -27,6 +27,16 @@ def load(study: str) -> dict:
     return doc
 
 
+def subject(study):
+    """The one site a study is about. None for a survey, whose sites are all `reference`: it compares nobody."""
+    roles = [s["role"] for s in study["sites"]]
+    if roles and set(roles) == {"reference"}:
+        return None
+    if roles.count("subject") != 1:
+        raise SystemExit(f"✖ {study['study']}: needs exactly one subject, or only reference sites (a survey)")
+    return study["sites"][roles.index("subject")]
+
+
 def run(study: str, which: list[str]) -> int:
     doc = load(study)
     steps = doc.get("steps", [])

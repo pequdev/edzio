@@ -14,7 +14,7 @@ from jsonschema import Draft7Validator
 from edzio import rubrics
 from edzio.evidence.validate import registry, schema_for, validate_doc
 from edzio.paths import ROOT, SCHEMAS, TOOLKIT, studies
-from edzio.run import load
+from edzio.run import load, subject
 
 SCHEMA_FILES = sorted(SCHEMAS.glob("*.schema.json"))
 CONTRACT = json.loads((SCHEMAS / "contract.json").read_text())
@@ -49,7 +49,20 @@ def test_study_definitions_validate(study):
     assert doc["study"] == study
     ids = [s["id"] for s in doc["sites"]]
     assert len(ids) == len(set(ids))
-    assert sum(s["role"] == "subject" for s in doc["sites"]) == 1
+    subject(doc)    # exactly one, or a survey of reference sites; anything else exits
+
+
+@pytest.mark.parametrize("roles, expected", [
+    (["subject", "competitor"], "s0"), (["reference", "reference"], None), (["reference", "subject"], "s1")])
+def test_subject_or_survey(roles, expected):
+    found = subject({"study": "toy", "sites": [{"id": f"s{i}", "role": r} for i, r in enumerate(roles)]})
+    assert (found and found["id"]) == expected
+
+
+@pytest.mark.parametrize("roles", [[], ["competitor"], ["reference", "competitor"], ["subject", "subject"]])
+def test_study_without_one_subject_is_rejected(roles):
+    with pytest.raises(SystemExit):
+        subject({"study": "toy", "sites": [{"id": f"s{i}", "role": r} for i, r in enumerate(roles)]})
 
 
 @pytest.mark.parametrize("name", rubrics.names())
