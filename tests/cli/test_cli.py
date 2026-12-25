@@ -58,6 +58,16 @@ def test_runner_rejects_missing_script(tmp_path, monkeypatch):
         run.load("gap")
 
 
+def test_smoke_refuses_a_survey(tmp_path, monkeypatch):
+    from edzio import cli
+    (tmp_path / "survey").mkdir()
+    (tmp_path / "survey" / "study.yaml").write_text(yaml.safe_dump({"study": "survey", "title": {"en": "x"},
+        "sites": [{"id": "a", "name": "A", "url": "https://a.test/", "role": "reference"}]}))
+    monkeypatch.setattr(run, "study_dir", lambda s: tmp_path / s)
+    with pytest.raises(SystemExit, match="survey"):
+        cli.main(["smoke", "survey"])
+
+
 def test_main_in_process(capsys, repo_data):
     """The same commands in-process, so the CLI counts toward coverage."""
     from edzio import cli

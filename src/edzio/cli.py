@@ -11,6 +11,7 @@ from pathlib import Path
 
 from edzio.paths import ROOT, TOOLKIT, study_out
 from edzio.run import load as load_study
+from edzio.run import subject as find_subject
 
 
 def cmd_test(args):
@@ -44,7 +45,9 @@ def cmd_smoke(args):
     from edzio.evidence.manifest import Manifest
 
     study = load_study(args.study)
-    subject = next(s for s in study["sites"] if s["role"] == "subject")
+    subject = find_subject(study)
+    if subject is None:
+        sys.exit(f"✖ {args.study} is a survey: it has no subject site to smoke-test")
     out = study_out(args.study) / "smoke"
     man = Manifest(args.study, "smoke", {"subject": subject["url"]})
     home = subject["url"]
