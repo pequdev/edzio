@@ -2,19 +2,13 @@
 # Chrome; colours and fonts from the tokens file (edzio.paths.TOKENS: the host's, or the bundled pequ.dev look).
 from __future__ import annotations
 
-import json
 from pathlib import Path
 
 from jinja2 import Environment, FileSystemLoader, select_autoescape
 from playwright.sync_api import sync_playwright
 
-from edzio.paths import MERMAID, PRESS, TEMPLATES, TOKENS
-
-
-def tokens() -> dict:
-    t = json.loads(TOKENS.read_text())
-    return {"color": t["color"], "sans": ", ".join(t["fontStack"]["sansSerif"]),
-            "serif": ", ".join(t["fontStack"]["serif"]), "hyphen": t.get("hyphen", " ▩ ")}
+from edzio.paths import MERMAID, PRESS, TEMPLATES
+from edzio.report import style
 
 
 def env() -> Environment:
@@ -23,8 +17,8 @@ def env() -> Environment:
 
 def html(template: str, **context) -> str:
     """Render a template. `tokens` (colours and font stacks) may be passed by the caller, e.g. a host's theme;
-    the default reads edzio.paths.TOKENS."""
-    context.setdefault("tokens", tokens())
+    the default reads edzio.paths.TOKENS. The type of each part comes from edzio.report.style."""
+    context["tokens"] = style.template(template, context.get("tokens"))
     return env().get_template(template).render(**context)
 
 
@@ -39,18 +33,17 @@ PRESS = "(" + "\n".join(ln for ln in _PRESS_SRC.splitlines()
                          if not ln.startswith(("//", "/*"))).strip().rstrip(";") + ")()"   # called, not just defined
 
 
-def mermaid_svg(code: str, out: Path, theme: str = "neutral") -> Path:
-    """Render a Mermaid flowchart to SVG in the installed Chrome with the site's own Mermaid build (BRO-217)."""
+def mermaid_svg(code: str, out: Path) -> Path:
+    """Render a Mermaid diagram to SVG in the installed Chrome with the site's own Mermaid build (BRO-217) and theme."""
     lib = MERMAID.read_text()
     with sync_playwright() as p:
         browser = p.chromium.launch(channel="chrome", headless=True)
         page = browser.new_page()
         page.set_content("<html><body></body></html>")
         page.add_script_tag(content=lib)
-        svg = page.evaluate("""async ([code, theme]) => {
-            mermaid.initialize({startOnLoad: false, theme, securityLevel: "strict",
-                                flowchart: {htmlLabels: false}, fontFamily: "Helvetica, Arial, sans-serif"});
-            return (await mermaid.render("m" + Date.now(), code)).svg; }""", [code, theme])
+        svg = page.evaluate("""async ([code, config]) => {
+            mermaid.initialize(config);
+            return (await mermaid.render("m" + Date.now(), code)).svg; }""", [code, style.mermaid()])
         browser.close()
     out.write_text(svg.replace("<br>", "<br/>"))   # Mermaid emits HTML <br>; an SVG image must be valid XML
     return out
