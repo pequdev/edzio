@@ -26,3 +26,10 @@ def test_open_entry_needs_licence_and_no_reason():
     no_licence = {k: v for k, v in OPEN.items() if k != "licence"}
     assert validate_doc(doc(no_licence), "evidence-manifest.schema.json")
     assert validate_doc(doc({**OPEN, "reason": "x y z"}), "evidence-manifest.schema.json")
+
+
+def test_open_entry_may_say_what_is_empty():
+    assert validate_doc(doc({**OPEN, "content": "blank", "empty_fields": ["items.note"]}), "evidence-manifest.schema.json") == []
+    assert validate_doc(doc({**OPEN, "content": "nothing"}), "evidence-manifest.schema.json")
+    assert validate_doc(doc({**OPEN, "empty_fields": []}), "evidence-manifest.schema.json")
+    assert validate_doc(doc({**HELD, "empty_fields": ["note"]}), "evidence-manifest.schema.json")
