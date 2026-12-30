@@ -19,6 +19,9 @@ The name is a joke that stuck: Edzio is the friendly Polish short form of Edward
 Studies run with EDZIO are published at [pequ.dev/publications](https://pequ.dev/publications/). The study
 definitions and their data are kept in a private repository; this repository holds the engine.
 
+The claims those studies make public can be read in [EDZIO Ledger](https://github.com/pequdev/edzio-ledger), a
+separate web component that pequ.dev loads at runtime. Each claim there carries its quote and its source.
+
 ## Lineage: ACHERON
 
 EDZIO grows out of **ACHERON**, a forensic contradiction engine: a research architecture for finding records
