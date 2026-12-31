@@ -81,7 +81,7 @@ class Fetcher:
         body, meta = self._cache_path(url)
         if self.cache and not refresh and body.exists() and meta.exists():
             m = json.loads(meta.read_text())
-            return Page(url, m["status"], body.read_text(), m["fetched_at"], True)
+            return Page(m.get("url", url), m["status"], body.read_text(), m["fetched_at"], True)   # the address it ended on, as when fetched
         if not self.allowed(url):
             return Page(url, None, "", now(), False, blocked="robots")
         self._wait(urlsplit(url).netloc)

@@ -80,3 +80,22 @@ def links(html: str, base: str, selector: str = "nav a, header a") -> list[dict]
         seen.add((absolute, text))
         out.append({"text": text, "href": absolute})
     return out
+
+
+def hover_texts(html: str) -> dict[str, int]:
+    """Texts a page shows only on hover, with how often: title and tooltip attributes, and elements classed as tooltips.
+    Read from the code, so it says what is there, not whether the styles of the day showed it. Hidden ones are left out."""
+    out: dict[str, int] = {}
+    t = HTMLParser(html)
+    for n in t.css("[title], [data-tooltip], [data-original-title], [class*=tooltip]"):
+        a, up = n.attributes, n
+        while up is not None and "hidden" not in (up.attributes.get("class") or "").split():
+            up = up.parent
+        if up is not None:
+            continue
+        said = a.get("title") or a.get("data-tooltip") or a.get("data-original-title")
+        if not said and "tooltip" in (a.get("class") or ""):
+            said = n.text(separator=" ", strip=True)
+        if said := " ".join((said or "").split()):
+            out[said] = out.get(said, 0) + 1
+    return out

@@ -87,7 +87,7 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `capture/crawl.py`, `capture/extract.py` | Sitemap sampling; JSON-LD and microdata, products and offers, breadcrumbs, links |
 | `capture/bridge.py`, `capture/js/` | The localhost bridge (token and origin allowlist) and the in-page extractors for captures in the researcher's own Chrome |
 | `capture/appstore.py` | Public app-store listings: Apple through the iTunes Lookup API at the root path and the listing page (robots.txt disallows search, `/*/lookup?` and the review feeds, so neither is used); release cadence |
-| `capture/history.py` | A page's public history from the Internet Archive: CDX snapshots, one per year, read through `fetch.py` |
+| `capture/history.py` | A page's public history from the Internet Archive: CDX snapshots, one per year, read through `fetch.py`; a site's pages of one year; a page counts only for the date the archive really served |
 | `text/nlp.py` | Polish lemmas, fuzzy matching, TF-IDF, k-means |
 | `text/locales/` | Language packs (`pl`, `en`): stylometry features, function words, jargon; domain lexicon packs in `packs/` (`telecom`) |
 | `text/stylometry.py` | Feature profiles per language, with domain packs; z-scores against a group; Burrows' Delta between texts |

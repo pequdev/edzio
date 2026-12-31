@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from urllib.parse import urlencode
@@ -80,6 +81,30 @@ def snapshots(fetcher, url: str, year_from: int, year_to: int, base: str = CDX) 
     if page.status != 200:
         return [], f"http-{page.status}"
     return parse_cdx(page.text), None
+
+
+def site_query(prefix: str, year: int, limit: int = 400, base: str = CDX) -> str:
+    """Which pages under an address the archive holds for one year (`example.com/list/*`): a pool to pick pages from."""
+    return base + "?" + urlencode([("url", prefix), ("from", year), ("to", year), ("output", "json"), ("fl", "timestamp,original"),
+                                   ("filter", "statuscode:200"), ("filter", "mimetype:text/html"), ("collapse", "urlkey"), ("limit", limit)])
+
+
+def served(final_url: str) -> Snapshot | None:
+    """The snapshot an archive address stands for. The archive answers with the nearest date it has, so the date asked for
+    proves nothing: only the address it ends on does."""
+    m = re.search(r"/web/(\d{14})(?:id_|if_)?/(.+)$", final_url)
+    return Snapshot(m[1], m[2], "200", "") if m else None
+
+
+def read_in_year(fetcher, timestamp: str, url: str, year: int, base: str = WAYBACK) -> tuple[Snapshot | None, str, str | None]:
+    """(snapshot, html, why not). A page the archive served from another year is not evidence of this one: `other-year`."""
+    page = fetcher.get(f"{base}/{timestamp}id_/{url}")
+    if page.blocked or page.status != 200:
+        return None, "", page.blocked or f"http-{page.status}"
+    snap = served(page.url)
+    if snap is None:
+        return None, "", "no-date"
+    return (snap, page.text, None) if snap.timestamp[:4] == str(year) else (snap, "", "other-year")
 
 
 def to_dict(s: Snapshot) -> dict:
