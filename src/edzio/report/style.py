@@ -116,7 +116,7 @@ def diverging():
 # --- diagrams ---------------------------------------------------------------------------------------------------------
 # A site may outline a label's text so a line can't run through it. A PDF then draws the text twice, once as the outline and
 # once as the fill, and a reader of its text gets "ttooddaayy". In print the label's own box covers the line instead.
-PRINT_LABELS = " .edgeLabel text { stroke: none; } .edgeLabel rect, .edgeLabel .label rect { opacity: 1 !important; fill: #ffffff !important; }"
+PRINT_LABELS = " .edgeLabel text { stroke: none; } .edgeLabel rect, .edgeLabel .label rect { opacity: 1 !important; fill: {white} !important; }"
 
 
 def mermaid() -> dict:
@@ -128,4 +128,4 @@ def mermaid() -> dict:
         css_ = css_.replace("{" + k + "}", v)
     return {"startOnLoad": False, "securityLevel": "strict", "theme": "base", "fontFamily": font, "flowchart": d["flowchart"],
             "themeVariables": {"fontFamily": font, "fontSize": d["fontSize"], **{k: color[v] for k, v in d["colors"].items()}},
-            "themeCSS": css_ + PRINT_LABELS}
+            "themeCSS": css_ + PRINT_LABELS.replace("{white}", color["white"])}
