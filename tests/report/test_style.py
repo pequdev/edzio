@@ -48,3 +48,13 @@ def test_diagram_theme_has_no_unfilled_colour():
     m = style.mermaid()
     assert "{white}" not in m["themeCSS"] and all(v.startswith("#") for k, v in m["themeVariables"].items()
                                                   if k not in ("fontFamily", "fontSize"))
+
+
+def test_a_printed_label_has_no_outline():
+    css = style.mermaid()["themeCSS"]
+    assert css.rindex(".edgeLabel text { stroke: none; }") > css.rfind("stroke-width: 6px")   # last, so it wins
+
+
+def test_a_printed_label_takes_the_hosts_white(monkeypatch):
+    monkeypatch.setitem(style._T["color"], "white", "#fffaf0")
+    assert "fill: #fffaf0 !important" in style.mermaid()["themeCSS"]

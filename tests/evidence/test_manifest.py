@@ -33,3 +33,14 @@ def test_open_entry_may_say_what_is_empty():
     assert validate_doc(doc({**OPEN, "content": "nothing"}), "evidence-manifest.schema.json")
     assert validate_doc(doc({**OPEN, "empty_fields": []}), "evidence-manifest.schema.json")
     assert validate_doc(doc({**HELD, "empty_fields": ["note"]}), "evidence-manifest.schema.json")
+
+
+ERRATUM = {"id": "study-x/errata/1", "study": "study-x", "date": "2026-12-31", "wrong": {"en": "2.7%", "pl": "2,7%"},
+           "found": {"en": "Counted again"}, "now": {"en": "2.6%"}}
+
+
+def test_a_manifest_may_list_errata():
+    schema = "evidence-manifest.schema.json"
+    assert validate_doc({**doc(OPEN), "errata": [ERRATUM]}, schema) == []
+    assert validate_doc({**doc(OPEN), "errata": [{**ERRATUM, "wrong": {"pl": "2,7%"}}]}, schema)   # English is always there
+    assert validate_doc({**doc(OPEN), "errata": [{k: v for k, v in ERRATUM.items() if k != "now"}]}, schema)
