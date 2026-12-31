@@ -71,7 +71,7 @@ src/edzio/
   capture/                     fetching and capture (public pages only)
   text/                        lemmas, stylometry, readability, claims, patterns
   evidence/                    envelope, manifest, ledger, consistency, validation, schemas/
-  analysis/                    IA graphs, scoring, tokens, components, costs, disclosure
+  analysis/                    IA graphs, scoring, tokens, components, costs, disclosure, linear reader
   lenses/                      the ACHERON lenses and the role briefs in prompts/
   rubrics/                     rubrics as data and their scoring
   report/                      Jinja2 → HTML → PDF, templates/, the claims guard
@@ -99,6 +99,7 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `evidence/envelope.py`, `evidence/manifest.py` | Record envelope (origin stage, typed missingness, provenance); run manifest (inputs, digests, versions, git commit) |
 | `evidence/ledger.py` | The bitemporal claim ledger: valid and transaction time, day intervals, append-only versions, `as_of` views, four support states (acheron `clocks.py`, § 4.1.2, § 9.3.1) |
 | `evidence/consistency.py` | Difference constraints, negative cycles, minimal inconsistent subsets with W stated, precision gaps (§ 4.4.2, § 7.3.2) |
+| `evidence/ground.py` | The ground record: what supports a label on a page, what speaks against it, how far that support stands from it for each reader (eye, ear, finger, machine), and why something is missing; "not allowed to look" is never "not there" (§ 4.1.2) |
 | `evidence/literature.py` | The graded literature register (A/B/C/WP, N, P, M; Appendix H columns); rubrics cite it by key |
 | `evidence/identity.py` | Identity hypotheses as an overlay: names that may denote one organisation are never merged (§ 9.6.1) |
 | `evidence/matrix.py` | The reference matrix: source documents read against themes; a row is backed only by quotes found verbatim. The capability matrix: a cell passes only when its quote is on the page it names (pass, fail, with a qualifier); unconfirmed keyword hits are dropped and counted |
@@ -107,6 +108,8 @@ docs/acheron/                  the ACHERON whitepaper, peer review and verificat
 | `analysis/ia.py`, `analysis/score.py`, `analysis/findings.py` | Category trees as graphs; Nielsen severity, ICE, RICE; one builder for finding records |
 | `analysis/api_map.py` | Public API docs mapped to product capabilities: covered, partial or missing, each need with the sentence that backs it; endpoints and events per page |
 | `analysis/calibration.py` | Calibration figures: the claim extractor's precision, recall and specificity on a frozen labelled set (§ 3.4) |
+| `analysis/linear.py` | The linear reader: a page as the stops a screen reader follows, from its accessibility tree; stops and words between a claim and its ground, and their lines on 40 and 20 Braille cells (an estimate of the order, not a recording) (§ 10.4) |
+| `analysis/thenandnow.py` | The then-and-now test: was a dated design rare then, is it common now, was it shown to help; six verdicts, "can't tell" among them (§ 9.3.1) |
 | `analysis/costs.py`, `analysis/disclosure.py` | The total cost of an example trade from public pages only (an unpublished part makes the total UNKNOWN); the risk warning judged PASS, FAIL or UNKNOWN |
 | `analysis/tokens.py`, `analysis/components.py` | Observed design tokens (architecture, palette, type, radii, relations between brands) and component fingerprints with the UI-copy register |
 | `rubrics/` | Rubrics as data (Nielsen, Zhang, MARS, NASSS, PSD, BCT, NICE tier, the Design-System, Trading-Surface, vendor and Agent Decalogues); scoring, EII per item, Krippendorff's α |
